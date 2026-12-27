@@ -151,7 +151,7 @@ work faster. It is to leave work out.
 My browser extension
 [Bookmark Scout](https://github.com/isandrel/bookmark-scout/blob/main/apps/extension/tests/perf/perf.toml)
 is an example. In its test, checking 19,500 links went from 170 to 50 seconds.
-No link is checked faster. The extension now saves results in batches instead of
+The check itself is the same. The extension now saves results in batches instead of
 one at a time, and open pages read them less often.
 
 So above 3 times, I would not ask "how do I make this faster?" I would ask two
