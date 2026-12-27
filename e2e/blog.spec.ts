@@ -51,8 +51,7 @@ test("counters never show a negative number while counting up", async ({
 	await page.goto("/");
 	await expect(page.locator("#total-pageviews")).toHaveText("1.2k");
 	const seen = await page.evaluate(
-		() =>
-			(window as unknown as { seenCounterTexts: string[] }).seenCounterTexts,
+		() => (window as unknown as { seenCounterTexts: string[] }).seenCounterTexts,
 	);
 	expect(seen.length).toBeGreaterThan(1);
 	expect(seen.filter((text) => text.startsWith("-"))).toEqual([]);
