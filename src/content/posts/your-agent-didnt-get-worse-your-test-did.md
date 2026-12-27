@@ -90,16 +90,18 @@ Many evals use a second model to grade the first one. The usual check is whether
 that judge gives the same verdict twice, and that is not enough.
 
 :::stats[One judge on 2,160 customer-service runs]
-- **98.2%** of the time, the judge repeated its own verdict
+- **98.1%** of the time, the judge repeated its own verdict
 - **56.2%** of the time, it agreed with the benchmark's own scoring
-- **10 or 11 of 11** forbidden database changes got a pass from the judge
+- **10 or 11 of 11** confirmed wrong database changes got a pass from the judge
 
-[Sungbin Im](https://arxiv.org/abs/2611.14581), November 2026. The judge was a small model, GPT-4.1 mini. The strongest judge in the study still passed 6 of the 11. The benchmark's own scoring is not perfect either.
+[Sungbin Im](https://arxiv.org/abs/2611.14581), revised December 2026. The judge was a small model, GPT-4.1 mini. The strongest judge in the study still passed 6 of the 11. The benchmark's own scoring is not perfect either.
 :::
 
-A rule without any model caught all 11, because it only asked whether a change
-had been written that should not have been. I would use code for every question
-that code can answer, and keep the judge for the rest.
+A simple rule found those 11. It only compared whether a change was expected with
+whether one was made. Of the 13 runs it flagged for an unexpected change, people
+confirmed 11 as wrong. The rule chose the cases, so this does not show that it
+finds every mistake. Still, I would use code for every question that code can
+answer, and keep the judge for the rest.
 
 ## The harness changes the bill more than the score
 
@@ -113,7 +115,7 @@ often gets the credit when a score goes up.
 | **A different harness** | 13% |
 | **Nothing, only a second run** | 13% |
 
-Medians over pairs of runs on 45 hard tasks. Source: [Liu and Han](https://arxiv.org/abs/2610.04433), revised November 2026.
+Medians over pairs of runs on 45 hard tasks. Source: [Liu and Han](https://arxiv.org/abs/2610.04433), revised December 2026.
 :::
 
 At the median, a new harness changed no more results than running the same one
@@ -192,7 +194,7 @@ machine: 4 CPUs, 8 GB, 30-minute limit
 network: package registry only
 grader: tests, then a judge for style
 pass_rate: 62.5% (runs of 60, 62.5, and 65)
-cost_per_solved_task: $0.41
+cost_per_task: $0.26
 ```
 
 The values are invented. Without these lines, nobody can say what changed when
@@ -229,11 +231,11 @@ cause was in the software around it.
 
 - [On Randomness in Agentic Evals](https://arxiv.org/abs/2602.07150)
 - [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/engineering/infrastructure-noise)
-- [When Evaluators of AI Agents Disagree](https://arxiv.org/abs/2611.14581)
+- [When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench](https://arxiv.org/abs/2611.14581)
 - [What Does a Harness Buy? Tokens, Mostly](https://arxiv.org/abs/2610.04433)
 
 ### Building an eval
 
 - [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [How to evaluate coding agents on your own codebase](https://www.stet.sh/blog/how-to-evaluate-coding-agents-on-your-own-repo)
+- [How to build a coding agent eval on your own repo](https://www.stet.sh/blog/how-to-evaluate-coding-agents-on-your-own-repo)
 - [An update on recent Claude Code quality reports](https://www.anthropic.com/engineering/april-23-postmortem)
