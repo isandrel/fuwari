@@ -94,14 +94,18 @@ export function remarkBlockOptions({ design }: { design: Design }) {
 				const { options, style } = resolve(node, "admonition");
 				const types = options.types as Record<string, string>;
 				const tone = options.tones?.[0] ?? types[node.name];
-				node.attributes = { "data-tone": tone, style };
+				node.attributes = { "data-tone": tone, ...(style && { style }) };
 			}
 		});
 		visit(tree, "leafDirective", (node: LeafDirective) => {
 			if (node.name !== "github") return;
 			const { repo, ...rest } = node.attributes ?? {};
 			const { options, style } = resolve(node, "github", rest);
-			node.attributes = { repo, "data-tone": options.tones[0], style };
+			node.attributes = {
+				repo,
+				"data-tone": options.tones[0],
+				...(style && { style }),
+			};
 		});
 	};
 }
