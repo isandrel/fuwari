@@ -36,17 +36,17 @@ The few points a hurried reader should leave with, near the top of the post.
 What a post responds to, at the top of a post of the kind `reading`: the title with its link in bold, the author and the date, then their point in a sentence or two. The card has no color, because what stands in it is somebody else's.
 
 :::read
-- **[Example Study: Where the Waiting Comes From](https://example.com/study)** Ada Example and Ben Sample, January 2026
+- **[Example Report: Why Work Waits](https://example.com/report)** Ada Example and Ben Sample, January 2026
 
   Most of the waiting came from handovers, not from the work itself.
-- **[Example Handbook](https://example.com/handbook)** Example Collective, 2025
+- **[Example Essay: One Thing at a Time](https://example.com/essay)** Example Collective, 2025
 
   Teams should finish one item before they start the next.
 :::
 
 ````markdown
 :::read
-- **[Example Study: Where the Waiting Comes From](https://example.com/study)** Ada Example and Ben Sample, January 2026
+- **[Example Report: Why Work Waits](https://example.com/report)** Ada Example and Ben Sample, January 2026
 
   Most of the waiting came from handovers, not from the work itself.
 :::
@@ -650,8 +650,7 @@ For a small edit inside one piece of code, mark the lines with `del` and `ins`, 
 
 :::references
 - [Example Survey: Fourteen Teams and One Short Rule](https://example.com/survey)
-- [Example Handbook](https://example.com/handbook)
-- [Example Talk: Nobody Links to Me](https://example.com/talk), a source that the text does not link
+- [Example Handbook](https://example.com/handbook), a source that the text does not link
 - [Example Study: Where the Waiting Comes From](https://example.com/study)
 - [Visual blocks](https://github.com/isandrel/fuwari/blob/main/docs/visual-blocks.md), the guide of this repository
 :::
