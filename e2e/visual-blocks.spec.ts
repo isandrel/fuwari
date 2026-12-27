@@ -76,6 +76,43 @@ test("charts are drawn to scale", async ({ page }) => {
 	).toHaveText(["↓ 13%", "↓ 6%", "↓ 83%"]);
 });
 
+test("a trend is drawn to scale and names its note", async ({ page }) => {
+	await page.goto(examples);
+	const trend = page.locator(".vb-trend").first();
+	const heights = await trend.locator(".vb-dot").evaluateAll((dots) => {
+		const area = dots[0].closest(".vb-area")?.getBoundingClientRect();
+		if (!area) throw new Error("No area");
+		return dots.map((dot) => {
+			const { top, height } = dot.getBoundingClientRect();
+			return (area.bottom - top - height / 2) / area.height;
+		});
+	});
+	// From 0 to 30: Week 1 has 26 hours and Week 8 has 15.
+	expect(heights[0]).toBeCloseTo(26 / 30, 1);
+	expect(heights[7]).toBeCloseTo(15 / 30, 1);
+	await expect(trend.locator(".vb-note")).toBeVisible();
+	await expect(trend.getByRole("listitem").nth(2)).toHaveText(
+		"A limit on open items Week 3 24 h",
+	);
+});
+
+test("a comparison is a table with aligned columns", async ({ page }) => {
+	await page.goto(examples);
+	const table = page.locator(".vb-compare").first().getByRole("table");
+	await expect(table.getByRole("columnheader")).toHaveText(["Small", "Large"]);
+	await expect(table.getByRole("rowheader")).toHaveText([
+		"Median time to merge",
+		"Comments for each review",
+		"Good for",
+	]);
+	const lefts = await table
+		.locator("[data-tone]:nth-child(3)")
+		.evaluateAll((cells) =>
+			cells.map((cell) => cell.getBoundingClientRect().left),
+		);
+	expect(new Set(lefts.map(Math.round)).size).toBe(1);
+});
+
 test("neighbors differ in color and follow the theme color", async ({
 	page,
 }) => {

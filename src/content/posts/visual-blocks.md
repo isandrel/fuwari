@@ -257,6 +257,68 @@ The cost is that a reader no longer sees that a fix is planned.
 :::
 ````
 
+## Compare
+
+Two things, row by row. The first row becomes the large figures.
+
+:::compare[Small or large batches]
+| | Small | Large |
+| --- | --- | --- |
+| Median time to merge | 2.5 h | 21 h |
+| Comments for each review | 3 | 11 |
+| Good for | Changes that can ship alone | A move that cannot be split |
+
+Example figures over one quarter.
+:::
+
+````markdown
+:::compare[Small or large batches]
+| | Small | Large |
+| --- | --- | --- |
+| Median time to merge | 2.5 h | 21 h |
+| Comments for each review | 3 | 11 |
+| Good for | Changes that can ship alone | A move that cannot be split |
+
+Example figures over one quarter.
+:::
+````
+
+## Trend
+
+One value over time, in equal steps. A note marks what happened at one point.
+
+:::trend[Reviews got 11 hours faster in eight weeks]
+| Week | Hours | Note |
+| --- | --- | --- |
+| Week 1 | 26 h | |
+| Week 2 | 27 h | |
+| Week 3 | 24 h | A limit on open items |
+| Week 4 | 21 h | |
+| Week 5 | 19 h | |
+| Week 6 | 19 h | |
+| Week 7 | 16 h | |
+| Week 8 | 15 h | |
+
+Median time from the request to the first answer.
+:::
+
+````markdown
+:::trend[Reviews got 11 hours faster in eight weeks]
+| Week | Hours | Note |
+| --- | --- | --- |
+| Week 1 | 26 h | |
+| Week 2 | 27 h | |
+| Week 3 | 24 h | A limit on open items |
+| Week 4 | 21 h | |
+| Week 5 | 19 h | |
+| Week 6 | 19 h | |
+| Week 7 | 16 h | |
+| Week 8 | 15 h | |
+
+Median time from the request to the first answer.
+:::
+````
+
 ## Steps
 
 A short procedure at a glance. Long steps with commands stay under normal headings.
@@ -364,6 +426,42 @@ Colors, sizes and limits come from the `config` folder. Values in `{}` after the
 :::cards[One below the other]{columns=1 tone="amber violet"}
 - **Now** the item waits.
 - **Later** it moves.
+:::
+````
+
+:::compare[Smaller figures, other colors]{tone="violet rose" figure="1.25rem"}
+| | Now | Later |
+| --- | --- | --- |
+| Open items | 14 | 6 |
+| Limit | None | Two for each person |
+:::
+
+````markdown
+:::compare[Smaller figures, other colors]{tone="violet rose" figure="1.25rem"}
+| | Now | Later |
+| --- | --- | --- |
+| Open items | 14 | 6 |
+| Limit | None | Two for each person |
+:::
+````
+
+:::trend[A flat line, without zero]{zero=false height="6rem"}
+| Month | Share |
+| --- | --- |
+| May | 97.1% |
+| June | 97.4% |
+| July | 97.2% |
+| August | 98.0% |
+:::
+
+````markdown
+:::trend[A flat line, without zero]{zero=false height="6rem"}
+| Month | Share |
+| --- | --- |
+| May | 97.1% |
+| June | 97.4% |
+| July | 97.2% |
+| August | 98.0% |
 :::
 ````
 

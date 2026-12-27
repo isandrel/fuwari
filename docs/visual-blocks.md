@@ -26,6 +26,8 @@ A paragraph after the data is the caption. Name the source here.
 | `split` | The parts of one whole | `\| Part \| Share \|`, and optionally `\| Note \|` |
 | `funnel` | How many are left after each step | `\| Step \| Count \|` |
 | `cards` | Two to four things side by side, or code before and after | `- **Name** what it is` |
+| `compare` | Two things, row by row. The first row becomes the large figures | `\| \| One \| Other \|` |
+| `trend` | One value over time, in equal steps, with one event | `\| Time \| Value \|`, and optionally `\| Note \|` |
 | `steps` | A short procedure | `1. **Do this** why or how` |
 
 Tables need a header row. Wrong data, such as mixed units or shares that miss 100%, stops the build and says why. The RSS feed gets the same data as ordinary tables and lists.
@@ -124,6 +126,10 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `cards` | `min-width` | `"13rem"` | Narrowest card before the row breaks |
 | `cards` | `code-min-width` | `"18rem"` | The same when a card holds code |
 | `cards` | `columns` | `0` | Cards in a row when there is room. `0` fits as many as the width allows, and four go two by two |
+| `compare` | `tones` | `["blue", "amber"]` | One for each column |
+| `compare` | `name` | `"1.0625rem"` | Overrides the size above |
+| `compare` | `figure` | `"1.875rem"` | Text: the values of the first row |
+| `compare` | `padding` | `"1rem 1.125rem"` | Overrides the size above |
 | `funnel` | `tones` | `["blue"]` | Colors in order |
 | `funnel` | `bar` | `"1.25rem"` | Overrides the size above |
 | `funnel` | `share-digits` | `2` | Significant digits of the share between two steps. The number format follows `siteConfig.lang` |
@@ -139,6 +145,10 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `steps` | `tones` | `["blue", "amber", "violet", "rose"]` | Colors in order |
 | `steps` | `marker` | `"1.875rem"` | Circle around the number |
 | `takeaways` | `tones` | `["blue"]` | Colors in order |
+| `trend` | `tones` | `["blue"]` | Colors in order |
+| `trend` | `height` | `"10rem"` | Height of the chart |
+| `trend` | `lines` | `3` | Faint lines across, about this many |
+| `trend` | `zero` | `true` | Start at zero. `false` starts near the smallest value |
 
 Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
 

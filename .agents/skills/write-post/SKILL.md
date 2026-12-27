@@ -60,7 +60,9 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 | Amounts to compare, with a range if known | `:::bars[Title]` | `\| Tokens \| +77% \| 60% \| 96% \|` |
 | The parts of one whole, up to four | `:::split[Title]` | `\| Still open \| 57% \| A note \|` |
 | How many are left after each step | `:::funnel[Title]` | `\| Read the comment \| 1,300 \|` |
-| Two to four things side by side, or code before and after | `:::cards[Title]` | `- **Name** what it is` |
+| Two to four things side by side in words, or code before and after | `:::cards[Title]` | `- **Name** what it is` |
+| Two things, row by row | `:::compare[Title]` | `\| Time to merge \| 2.5 h \| 21 h \|` |
+| One value over time, with one event | `:::trend[Title]` | `\| Week 3 \| 24 h \| A limit on open items \|` |
 | A short procedure at a glance | `:::steps[Title]` | `1. **Do this** why or how` |
 | A flow with branches or a loop | a `mermaid` fence with `accTitle` and `accDescr` | |
 | Many facts about many things | an ordinary table | |
