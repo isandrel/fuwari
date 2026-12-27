@@ -7,6 +7,15 @@ const state: {
 	modulePromise?: Promise<MermaidModule>;
 } = {};
 
+/** A wide diagram shrinks to this share of its size at most, then its box scrolls. */
+const SMALLEST_SCALE = 0.75;
+
+function keepReadable(node: HTMLElement): void {
+	const svg = node.querySelector("svg");
+	if (svg)
+		svg.style.minWidth = `${svg.viewBox.baseVal.width * SMALLEST_SCALE}px`;
+}
+
 async function renderMermaid(): Promise<void> {
 	const nodes = document.querySelectorAll<HTMLElement>(
 		'.mermaid:not([data-processed="true"])',
@@ -49,6 +58,7 @@ async function renderMermaid(): Promise<void> {
 		},
 	});
 	await mermaid.run({ nodes });
+	nodes.forEach(keepReadable);
 }
 
 function scanPage(): void {

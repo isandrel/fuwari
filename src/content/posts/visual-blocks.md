@@ -283,4 +283,18 @@ My own reading of the sources. I have not measured these exact steps.
 
 ## Flows and small edits
 
-Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. For a small edit inside one piece of code, mark the lines with `del` and `ins`, as in [Expressive Code Example](/posts/expressive-code/).
+Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. Draw it from top to bottom (`TB`), so it fits a phone; a wide one keeps its text readable and scrolls sideways in its box.
+
+```mermaid
+flowchart TB
+    accTitle: How an item moves through the queue
+    accDescr: An item is planned, worked on and checked. A failed check sends it back to the work. A reviewer accepts it or sends it back.
+    Plan[Write down what done means] --> Work[Do the work]
+    Work --> Check[Run the checks]
+    Check -- fail --> Work
+    Check -- pass --> Review{Does the reviewer accept it?}
+    Review -- no --> Work
+    Review -- yes --> Done[Done]
+```
+
+For a small edit inside one piece of code, mark the lines with `del` and `ins`, as in [Expressive Code Example](/posts/expressive-code/).

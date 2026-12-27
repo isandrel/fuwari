@@ -15,8 +15,14 @@ export default defineConfig({
 		trace: "retain-on-failure",
 	},
 	projects: [
-		{ name: "phone", use: { ...devices["Pixel 7"] } },
-		{ name: "tablet", use: { viewport: { width: 820, height: 1180 } } },
+		// WebKit is the engine of Safari, which every iPhone and iPad browser uses.
+		{ name: "iphone", use: { ...devices["iPhone 17"], browserName: "webkit" } },
+		{ name: "ipad", use: { ...devices["iPad Pro 11"], browserName: "webkit" } },
+		{
+			name: "ipad-landscape",
+			use: { ...devices["iPad Pro 11 landscape"], browserName: "webkit" },
+		},
+		{ name: "android", use: { ...devices["Pixel 7"] } },
 		{ name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
 	],
 	// The first serves the finished build, so run `bun run build` first.
