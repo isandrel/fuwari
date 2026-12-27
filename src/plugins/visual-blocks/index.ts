@@ -20,6 +20,7 @@ import {
 	type Design,
 	readFrontMatter,
 	resolveBlock,
+	sectionOf,
 } from "./design";
 
 /** Carries the options of a block, and its place for messages, from Markdown to HTML. */
@@ -151,7 +152,9 @@ function draw(
 				"data-hover": options.hover ? "" : undefined,
 			},
 			[
-				label ? h("p", { class: "vb-title" }, label.children) : null,
+				label && !block.ownTitle
+					? h("p", { class: "vb-title" }, label.children)
+					: null,
 				...body,
 				caption.length > 0 ? h("figcaption", caption) : null,
 			],
@@ -171,14 +174,17 @@ export const visualBlocks = (locale: string) =>
 	);
 
 const fence = new RegExp(
-	`^(:{3,})(?:${Object.keys(blocks).join("|")})(?:\\[(.*)\\])?(?:\\{.*\\})?[ \\t]*\\n([\\s\\S]*?)^\\1[ \\t]*$`,
+	`^(:{3,})(${Object.keys(blocks).join("|")})(?:\\[(.*)\\])?(?:\\{.*\\})?[ \\t]*\\n([\\s\\S]*?)^\\1[ \\t]*$`,
 	"gm",
 );
 
 /** For feed readers: the same title, table or list, and caption, without the `:::` lines. */
-export const visualBlocksToMarkdown = (markdown: string) =>
-	markdown.replace(
-		fence,
-		(_match, _colons, title, content) =>
-			`${title ? `**${title}**\n\n` : ""}${content}`,
-	);
+export const visualBlocksToMarkdown = (markdown: string, design: Design) =>
+	markdown.replace(fence, (_match, _colons, name, label, content) => {
+		const title =
+			label ??
+			(name === "references"
+				? sectionOf(design, "references").title
+				: undefined);
+		return `${title ? `**${title}**\n\n` : ""}${content}`;
+	});

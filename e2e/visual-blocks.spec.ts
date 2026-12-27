@@ -199,6 +199,6 @@ test("the feed holds the data as plain tables and lists", async ({
 	const feed = await (await request.get(`${origin}/rss.xml`)).text();
 	expect(feed).toContain("Large batches took longer");
 	expect(feed).not.toMatch(
-		new RegExp(`:::(${Object.keys(blocks).join("|")})\\[`),
+		new RegExp(`:::(${Object.keys(blocks).join("|")})\\b`),
 	);
 });

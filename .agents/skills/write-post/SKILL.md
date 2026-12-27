@@ -47,7 +47,7 @@ grep -rhE '^(tags|category):' src/content/posts | sort | uniq -c
 - Run the commands you publish, or say that they were not run.
 - Replace real domains, account IDs, tokens and paths with obvious placeholders.
 - Never mention the author's employer, or whether the author has one. Describe products by public facts, with a source, and not as recommendations.
-- End with `## References`: links titled with the source's own title.
+- Name sources as described in "Sources and other posts" below.
 
 ### Show it instead of describing it
 
@@ -66,6 +66,7 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 | A short procedure at a glance | `:::steps[Title]` | `1. **Do this** why or how` |
 | A flow with branches or a loop | a `mermaid` fence with `accTitle` and `accDescr` | |
 | Many facts about many things | an ordinary table | |
+| Where the claims come from, at the end | `:::references` | `- [Title of the source](https://…)` |
 
 `src/content/posts/visual-blocks.md` shows each block with its full Markdown. Copy from there. It is a draft, so open it in `bun run dev`.
 
@@ -78,6 +79,24 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - The blocks bring their own colors: a soft fill, with the figure or the point in the same color. Do not add a colored strip to the edge of a card, a gradient border or a glow.
 - In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
+
+### Sources and other posts
+
+1. Link the source on the words that name it or its finding, at the first place that rests on it: `[a study of 24 tasks](https://…)`. The sentence must make sense without opening the link. Link it again only where a reader would ask for it again.
+2. End the post with one list, each link titled with the source's own title:
+
+   ```markdown
+   :::references
+   - [Agent Distraction](https://developers.googleblog.com/agent-distraction/)
+   :::
+   ```
+
+   Numbers, order, the way back and the closed list come from the block. Write no numbers, no `## References` heading and no groups inside it. The address must be the same as in the text.
+3. List what the text rests on. A product's home page or a command's manual that is only a convenience stays a link in the text. Keep an entry that the text does not link only when it is worth reading on its own.
+4. Look for posts here on the same subject (`rg -il "agents.md" src/content/posts`) and link one where it carries the point further, in a sentence that says what the reader finds there: `/posts/agent-distraction/`. One or two are enough. Never add a list of related posts; add a link from the older post when it helps its reader.
+5. Point to another part of the same post with `#its-heading` instead of "see below".
+
+The build stops at a link to a post, a draft or a section that does not exist.
 
 Other Markdown extras, each with a full example in this repository:
 
