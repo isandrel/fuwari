@@ -185,6 +185,10 @@ Other Markdown extras, each with a full example in this repository:
 | Diagram | a `mermaid` fence | `src/content/posts/software-factory-ai-coding-agents.md` |
 | Video | the site's embed code | `src/content/posts/video.md` |
 
+### What AI tools get
+
+Every post also exists as Markdown, for the "Copy as Markdown" button and for tools that ask for it: `/posts/my-post/index.md`. Blocks become titles, tables and lists there by themselves. An `:::embed` only leaves its title and caption, so the caption or the text must say what the sample shows. To leave a post out, or to hide only the button, see `docs/markdown-for-ai.md`.
+
 ## 4. Check
 
 1. Read it in `bun run dev` at phone, tablet and desktop width, light and dark: visual blocks, diagrams, tables, long code lines, links, cover. `e2e/views.spec.ts` checks every published post on an iPhone, an iPad, an Android phone and a desktop, and keeps pictures of the whole page: look at them.

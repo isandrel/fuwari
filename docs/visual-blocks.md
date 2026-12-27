@@ -33,7 +33,7 @@ A paragraph after the data is the caption. Name the source here.
 | `steps` | A short procedure | `1. **Do this** why or how` |
 | `references` | The sources of the post, at its end. See [Sources and links between posts](#sources-and-links-between-posts) | `- [Title of the source](https://…)` |
 
-Tables need a header row. Wrong data, such as mixed units or shares that miss 100%, stops the build and says why. The RSS feed gets the same data as ordinary tables and lists.
+Tables need a header row. Wrong data, such as mixed units or shares that miss 100%, stops the build and says why. The RSS feed and the [Markdown of the post](markdown-for-ai.md) get the same data as ordinary tables and lists.
 
 Every block with its full Markdown is in [`src/content/posts/visual-blocks.md`](../src/content/posts/visual-blocks.md). That post is a draft: run the development server and open `/posts/visual-blocks/` to see it.
 
@@ -58,6 +58,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `theme/motion.toml` | What moves, and how fast |
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
 | `posts/kinds.toml` | The kinds of post: name, icon and color, and the block each opens with |
+| `posts/markdown.toml` | Posts as Markdown. See [Markdown for AI tools](markdown-for-ai.md) |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
 | `elements/table.toml` | Every table of a post |
 | `elements/admonition.toml` | Notes: a tone for each type |

@@ -64,6 +64,18 @@ const kind = z
 	})
 	.strict();
 
+const markdown = z
+	.object({
+		enabled: z.boolean(),
+		button: z.boolean(),
+		label: z.string(),
+		done: z.string(),
+		icon: z.string(),
+		event: z.string(),
+		"on-page": z.string(),
+	})
+	.strict();
+
 const schema = z
 	.object({
 		tones: z.record(tone),
@@ -86,6 +98,7 @@ const schema = z
 		github: element.strict(),
 		link,
 		kinds: z.record(kind),
+		markdown,
 		code: z
 			.object({
 				radius: z.string(),

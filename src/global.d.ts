@@ -4,6 +4,8 @@ declare global {
 	interface Window {
 		// type from '@swup/astro' is incorrect
 		swup: AstroIntegration;
+		// Only with analytics on, and not when a reader blocks them
+		umami?: { track: (event: string) => void };
 		__umamiStatsClient?: {
 			observer: IntersectionObserver;
 			requests: Map<string, Promise<{ pageviews: number; visitors: number }>>;

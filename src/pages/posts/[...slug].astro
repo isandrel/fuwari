@@ -7,12 +7,14 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@utils/content-utils";
+import { getMarkdownUrl, markdownOptions } from "@utils/markdown-utils";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
 import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
 import { licenseConfig } from "src/config";
 import ImageWrapper from "../../components/misc/ImageWrapper.astro";
 import PostKind from "../../components/PostKind.astro";
+import PostMarkdown from "../../components/PostMarkdown.astro";
 import PostMentions from "../../components/PostMentions.astro";
 import PostMetadata from "../../components/PostMeta.astro";
 import { profileConfig, siteConfig } from "../../config";
@@ -79,6 +81,7 @@ const jsonLd = {
 ---
 <MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}></script>
+    {markdownOptions(entry).enabled && <link slot="head" rel="alternate" type="text/markdown" href={new URL(getMarkdownUrl(entry.slug), Astro.site)} />}
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
             {}
@@ -127,6 +130,7 @@ const jsonLd = {
                     <Icon name="material-symbols:person-outline" class="text-sm text-[var(--primary)]" />
                     <span class="post-uv" data-slug={entry.slug}>--</span>
                 </div>
+                <PostMarkdown post={entry} />
             </div>
             
             {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}

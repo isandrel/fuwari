@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getMarkdownUrl, markdownOptions } from "@utils/markdown-utils";
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { enabled, button, label, done, icon, event } = markdownOptions(post);
+---
+<!-- src/scripts/copy-markdown.ts copies the text. Without it, the link opens the Markdown. -->
+{enabled && button && (
+    <a href={getMarkdownUrl(post.slug)} data-copy-markdown data-done={done} data-event={event} data-no-swup
+       class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md transition hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)]">
+        <Icon name={`material-symbols:${icon}`} class="text-sm" />
+        <span role="status">{label}</span>
+    </a>
+)}

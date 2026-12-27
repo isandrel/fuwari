@@ -8,3 +8,11 @@
 /_astro/*
   ! Cache-Control
   Cache-Control: public, max-age=14400
+
+# A tool can get a post as Markdown at the address of its page (functions/posts).
+/posts/*
+  Vary: Accept
+
+# The Markdown of a post is a copy of its page.
+/posts/:slug/index.md
+  Link: </posts/:slug/>; rel="canonical"

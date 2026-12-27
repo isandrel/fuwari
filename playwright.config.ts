@@ -5,6 +5,9 @@ const port = Number(process.env.E2E_PORT ?? 4321);
 /** Port for the development server, the only place that shows drafts. */
 export const draftPort = Number(process.env.E2E_DRAFT_PORT ?? 4322);
 
+/** Port for the build as Cloudflare Pages serves it, with public/_headers and functions/. */
+export const pagesPort = Number(process.env.E2E_PAGES_PORT ?? 4323);
+
 export default defineConfig({
 	testDir: "./e2e",
 	outputDir: "./test-results/playwright",
@@ -27,7 +30,7 @@ export default defineConfig({
 		{ name: "android", use: { ...devices["Pixel 7"] } },
 		{ name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
 	],
-	// The first serves the finished build, so run `bun run build` first.
+	// The first and the last serve the finished build, so run `bun run build` first.
 	webServer: [
 		{
 			command: `bun run preview --port ${port}`,
@@ -38,6 +41,12 @@ export default defineConfig({
 			command: `bun run dev --port ${draftPort}`,
 			url: `http://localhost:${draftPort}/`,
 			reuseExistingServer: !process.env.CI,
+		},
+		{
+			command: `bunx wrangler pages dev dist --port ${pagesPort} --compatibility-date 2026-01-01`,
+			url: `http://localhost:${pagesPort}/`,
+			reuseExistingServer: !process.env.CI,
+			timeout: 120_000,
 		},
 	],
 });

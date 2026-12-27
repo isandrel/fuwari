@@ -88,11 +88,3 @@ export function EmbedComponent(
 		],
 	);
 }
-
-/** Feed readers drop styles, so they get the title, the caption and where to look. */
-export const embedsToMarkdown = (markdown: string) =>
-	markdown.replace(
-		/^(:{3,})embed\[(.*)\]\{.*\}[ \t]*\n([\s\S]*?)^\1[ \t]*$/gm,
-		(_match, _colons, title, caption) =>
-			`**${title}** (drawn on the page of this post)\n\n${caption}`,
-	);

@@ -1,0 +1,9 @@
+# Each post as Markdown, for AI tools and for readers who paste it into one.
+# Guide: docs/markdown-for-ai.md
+enabled = true   # /posts/<name>/index.md, and a line for the post in /llms.txt
+button = true    # the button after the length of the post
+label = "Copy as Markdown"
+done = "Copied"  # on the button, for a moment
+icon = "content-copy-outline-rounded"  # https://icon-sets.iconify.design/material-symbols/
+event = "copy-markdown"  # counted by Umami when it is on. "" counts nothing
+on-page = "drawn on the page"  # links to the page, beside the title of what Markdown cannot show

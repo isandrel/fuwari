@@ -48,6 +48,7 @@ if (sitemap.includes("<sitemapindex")) {
 assert.ok(urls.length, "Sitemap must contain pages");
 assert.equal(new Set(urls).size, urls.length, "Sitemap must not repeat URLs");
 
+const index = await read("llms.txt");
 const titles = new Set();
 let articles = 0;
 for (const address of urls) {
@@ -133,6 +134,21 @@ for (const address of urls) {
 			`Incorrect author URL: ${address}`,
 		);
 		assert.ok(article.datePublished, `Missing publication date: ${address}`);
+		// A post can go without Markdown, but then nothing may lead to it.
+		const markdown = links.find((tag) => tag.type === "text/markdown")?.href;
+		assert.equal(
+			index.includes(`(${address}index.md)`),
+			markdown !== undefined,
+			`llms.txt and the page disagree about the Markdown: ${address}`,
+		);
+		if (markdown) {
+			assert.equal(markdown, `${address}index.md`);
+			const text = await read(new URL(markdown).pathname);
+			assert.ok(
+				text.includes(`\nurl: "${address}"\n`),
+				`Markdown must name its page: ${address}`,
+			);
+		}
 		for (const image of article.image || []) {
 			const imageUrl = new URL(image);
 			if (imageUrl.origin === origin) await read(imageUrl.pathname.slice(1));
@@ -169,6 +185,7 @@ for (const draft of drafts) {
 	const address = `${origin}${draft}`;
 	assert.ok(!urls.includes(address), `Draft is in the sitemap: ${draft}`);
 	assert.ok(!feed.includes(address), `Draft is in the RSS feed: ${draft}`);
+	assert.ok(!index.includes(address), `Draft is in llms.txt: ${draft}`);
 	assert.ok(
 		redirects.includes(`\n${draft} / 302\n`),
 		`Draft address must redirect to the home page: ${draft}`,
@@ -177,6 +194,11 @@ for (const draft of drafts) {
 		read(path.join(draft, "index.html")),
 		{ code: "ENOENT" },
 		`Draft has a public page: ${draft}`,
+	);
+	await assert.rejects(
+		read(path.join(draft, "index.md")),
+		{ code: "ENOENT" },
+		`Draft has public Markdown: ${draft}`,
 	);
 }
 for (const slug of [
