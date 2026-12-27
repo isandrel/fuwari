@@ -5,13 +5,17 @@ description: "A step that takes 30 times its best time spends about 3% of it on 
 image: ""
 tags: [Performance, Debugging, Coding Agents, AI Coding]
 category: "Development"
+kind: idea
 draft: false
 lang: "en"
 ---
 
+:::claim
+The further a step is above its best possible time, the less its own code is worth tuning.
+:::
+
 When a trace shows one step far above the rest, the usual next move is to make
-that step faster. I think that is often the wrong move. The further a step is
-above its best possible time, the less of that time is its own work.
+that step faster. I think that is often the wrong move.
 
 :::takeaways[In short]
 - A step that takes 30 times its best time spends about **3%** of it on real work. A faster version can only cut into that 3%.
@@ -138,16 +142,19 @@ go further. The slowest row shows where. The fastest row often shows why.
 
 Sometimes fast runs are hard to find. At Cloudflare, the delay affected a large
 portion of the requests. Then work the best time out from the size and the
-bandwidth, or from the number of round trips. Use a speed that your own system has reached. A spec sheet usually
-promises more, and then every step looks as if it is waiting.
+bandwidth, or from the number of round trips. Use a speed that your own system
+has reached. A spec sheet usually promises more, and then every step looks as if
+it is waiting.
 
 ## The best objection
 
-Sometimes the step's own code really is the problem. A loop that asks a database
-once for each row can be 100 times too slow, and the fix is in that loop.
+:::cards{columns=1}
+- **Sometimes the step's own code really is the problem**
 
-I agree about the place, but not about the method. The fix is not to do the same
-work faster. It is to leave work out.
+  A loop that asks a database once for each row can be 100 times too slow, and the fix is in that loop.
+
+  I agree about the place, but not about the method. The fix is not to do the same work faster. It is to leave work out.
+:::
 
 My browser extension
 [Bookmark Scout](https://github.com/isandrel/bookmark-scout/blob/main/apps/extension/tests/perf/perf.toml)
@@ -174,7 +181,7 @@ flowchart TB
 
 Fill in the four lines at the top and give this to any AI assistant.
 
-```text title="Working or waiting?"
+```prompt title="Working or waiting?"
 One step of my system looks slow in a trace. Find out if it is working, waiting, or doing work it does not need. Do not suggest fixes yet.
 
 Step: <what it does, in one sentence>
@@ -227,10 +234,3 @@ is about how to ask an agent for that.
 The arithmetic is safe, but the best time is an estimate. If people who tried this
 were usually wrong about the best time by ten times or more, the rule would send
 them the wrong way. Then I would go back to tuning whatever is on top.
-
-:::references
-- [Reducing double spend latency from 40 ms to < 1 ms on privacy proxy](https://blog.cloudflare.com/reducing-double-spend-latency-from-40-ms-to-less-than-1-ms-on-privacy-proxy)
-- [When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM](https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce)
-- [Bookmark Scout: performance measurements](https://github.com/isandrel/bookmark-scout/blob/main/apps/extension/tests/perf/perf.toml)
-- [Chasing that 32 ms tail latency in ClickHouse](https://clickhouse.com/blog/chasing-32ms-tail-latency-clickhouse)
-:::
