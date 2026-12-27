@@ -10,8 +10,9 @@ Isandrel's Blog, live at <https://blog.isandrel.com>. A static [Astro](https://a
 | `src/content/spec/about.md` | The About page |
 | `src/config.ts` | Site title, profile, navigation, analytics |
 | `astro.config.mjs` | The site address (`site`) and Markdown plugins |
+| `src/plugins/` | Markdown extensions, such as the visual blocks (`rehype-component-visual-blocks.mjs`, styled in `src/styles/visual-blocks.css`) |
 | `scripts/` | `new-post.js`, build checks (`check-seo.mjs`), live check (`check-analytics.mjs`) |
-| `e2e/` | Playwright tests for the built site |
+| `e2e/` | Playwright tests for the built site, and for drafts on the development server |
 | `.agents/skills/` | Workflows: `write-post`, `check-analytics`. `.claude/skills` links here |
 
 ## Commands
@@ -26,7 +27,7 @@ bun run test:e2e         # needs a finished build; first time: bunx playwright i
 bun run check:analytics  # reads the live site, adds no visit
 ```
 
-Pull requests run the same checks and keep pictures of the home page at phone, tablet and desktop size in the `page-pictures` artifact. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog. Cloudflare stops CI runners as bots on some addresses, so look at the live page as well.
+Pull requests run the same checks and keep pictures of the home page and the visual blocks at phone, tablet and desktop size in the `page-pictures` artifact. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog. Cloudflare stops CI runners as bots on some addresses, so look at the live page as well.
 
 ## Rules
 

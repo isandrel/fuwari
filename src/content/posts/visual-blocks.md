@@ -1,0 +1,282 @@
+---
+title: Visual Blocks
+published: 2026-12-27
+description: 'Charts, cards and steps for posts, each written as plain Markdown'
+image: ''
+tags: [Example, Markdown, Fuwari]
+category: 'Examples'
+draft: true
+lang: 'en'
+---
+
+Blocks that let a post show a comparison, a flow or a number instead of describing it. All figures and sources on this page are invented.
+
+Each block is a `:::name[Title]` directive around a Markdown table or list, closed by `:::`. A paragraph after the table or list becomes the caption: name the source there, and say when a figure is an estimate or your own arithmetic. Titles, cells and captions can hold links and inline code. A mistake in the data stops the build with a message.
+
+## Takeaways
+
+The few points a hurried reader should leave with, near the top of the post.
+
+:::takeaways[In short]
+- Small batches finished in **half the time** of large ones.
+- Most of the waiting came from the `review` queue, not from the work.
+- I would set a limit on open items first and buy a faster machine second.
+:::
+
+````markdown
+:::takeaways[In short]
+- Small batches finished in **half the time** of large ones.
+- Most of the waiting came from the `review` queue, not from the work.
+- I would set a limit on open items first and buy a faster machine second.
+:::
+````
+
+## Stats
+
+Two to four separate findings. The bold start of every item becomes the large figure, so it can be a number or a few words.
+
+:::stats[What other teams reported]
+- **35 to 65%** of the waiting came from handovers ([Example Study](https://example.com/study))
+- **40% shorter** queues, averaged across 14 teams, after one short rule to finish before starting ([Example Survey](https://example.com/survey))
+- **No change** in the time an item was worked on, when only the machine was replaced (a small test)
+
+Without weekends, the 40% falls to 14%.
+:::
+
+````markdown
+:::stats[What other teams reported]
+- **35 to 65%** of the waiting came from handovers ([Example Study](https://example.com/study))
+- **40% shorter** queues, averaged across 14 teams, after one short rule to finish before starting ([Example Survey](https://example.com/survey))
+- **No change** in the time an item was worked on, when only the machine was replaced (a small test)
+
+Without weekends, the 40% falls to 14%.
+:::
+````
+
+## Bars
+
+Amounts to compare, all in one unit. Two more columns, low and high, draw a range as a line over the bar.
+
+:::bars[Large batches took longer]
+| Batch | Extra time | Low | High |
+| --- | --- | --- | --- |
+| Small | +20% | | |
+| Medium | +77% | 60% | 96% |
+| Large | +105% | 86% | 126% |
+
+Estimates, with the 95% range as a line. Small batches had too few runs for one. Source: [Example Study](https://example.com/study), January 2026.
+:::
+
+````markdown
+:::bars[Large batches took longer]
+| Batch | Extra time | Low | High |
+| --- | --- | --- | --- |
+| Small | +20% | | |
+| Medium | +77% | 60% | 96% |
+| Large | +105% | 86% | 126% |
+
+Estimates, with the 95% range as a line. Small batches had too few runs for one. Source: [Example Study](https://example.com/study), January 2026.
+:::
+````
+
+A row with a label and no value starts a group. A label in bold brings its bar forward.
+
+:::bars[How often the same note was followed]
+| Where | Share of runs |
+| --- | --- |
+| Example Model Small | |
+| **in `NOTES.md`** | 40.3% |
+| in an inline comment | 6.9% |
+| Example Model Large | |
+| **in `NOTES.md`** | 40.3% |
+| in an inline comment | 2.8% |
+
+Share of runs with a detected influence, over 24 tasks.
+:::
+
+````markdown
+:::bars[How often the same note was followed]
+| Where | Share of runs |
+| --- | --- |
+| Example Model Small | |
+| **in `NOTES.md`** | 40.3% |
+| in an inline comment | 6.9% |
+| Example Model Large | |
+| **in `NOTES.md`** | 40.3% |
+| in an inline comment | 2.8% |
+
+Share of runs with a detected influence, over 24 tasks.
+:::
+````
+
+## Split
+
+The parts of one whole, up to four, with an optional note for each.
+
+:::split[Where the delays came from]
+| Cause | Share | Note |
+| --- | --- | --- |
+| Waiting in a queue | 57% | A limit on open items helps. |
+| Doing the work | 41% | A faster machine can help. |
+| Not recorded | 2% | |
+
+The shares are measured. The notes about what helps are mine.
+:::
+
+````markdown
+:::split[Where the delays came from]
+| Cause | Share | Note |
+| --- | --- | --- |
+| Waiting in a queue | 57% | A limit on open items helps. |
+| Doing the work | 41% | A faster machine can help. |
+| Not recorded | 2% | |
+
+The shares are measured. The notes about what helps are mine.
+:::
+````
+
+## Funnel
+
+How many are left after each step. The bars are to scale, and the share between two steps is worked out for you.
+
+:::funnel[Few visits end in an order]
+| Step | Count |
+| --- | --- |
+| Visits to the shop | 10,000 |
+| Put something in the cart | 1,300 |
+| Started to pay | 78 |
+| Finished the order | 65 |
+
+My arithmetic: I read the published percentages as shares of visits and scaled them to 10,000.
+:::
+
+````markdown
+:::funnel[Few visits end in an order]
+| Step | Count |
+| --- | --- |
+| Visits to the shop | 10,000 |
+| Put something in the cart | 1,300 |
+| Started to pay | 78 |
+| Finished the order | 65 |
+
+My arithmetic: I read the published percentages as shares of visits and scaled them to 10,000.
+:::
+````
+
+## Cards
+
+Two to four things side by side. Every item opens with a bold name. A last paragraph that is all bold is the point of the card.
+
+:::cards[Similar delays, different fixes]
+- **Queue**
+
+  The item waits until a worker is free, so more open items mean more waiting.
+
+  **Limit what is open**
+
+- **Handover**
+
+  The item waits for a person to pass it on.
+
+  **Remove a step**
+
+- **Rework**
+
+  The item comes back after it was done.
+
+  **Check at the start**
+
+"Rework" is used as in the [Example Study](https://example.com/study).
+:::
+
+````markdown
+:::cards[Similar delays, different fixes]
+- **Queue**
+
+  The item waits until a worker is free, so more open items mean more waiting.
+
+  **Limit what is open**
+
+- **Handover**
+
+  The item waits for a person to pass it on.
+
+  **Remove a step**
+
+- **Rework**
+
+  The item comes back after it was done.
+
+  **Check at the start**
+
+"Rework" is used as in the [Example Study](https://example.com/study).
+:::
+````
+
+Cards also hold code, for before and after.
+
+:::cards[The same comment, rewritten]
+- **Before: an assignment**
+
+  ```ts
+  // TODO(bug/1234): remove this retry
+  // when the gateway is fixed
+  ```
+
+- **After: a reason**
+
+  ```ts
+  // The gateway can drop the first request
+  // after a cold start, so retry once.
+  ```
+
+The cost is that a reader no longer sees that a fix is planned.
+:::
+
+````markdown
+:::cards[The same comment, rewritten]
+- **Before: an assignment**
+
+  ```ts
+  // TODO(bug/1234): remove this retry
+  // when the gateway is fixed
+  ```
+
+- **After: a reason**
+
+  ```ts
+  // The gateway can drop the first request
+  // after a cold start, so retry once.
+  ```
+
+The cost is that a reader no longer sees that a fix is planned.
+:::
+````
+
+## Steps
+
+A short procedure at a glance. Long steps with commands stay under normal headings.
+
+:::steps[Four steps, in this order]
+1. **Count what is open** Include items that wait for someone else.
+2. **Set the limit a little lower** One or two below the count is enough to notice a change.
+3. **Finish before starting** At the limit, help with an open item instead of taking a new one.
+4. **Look again after two weeks**
+
+My own reading of the sources. I have not measured these exact steps.
+:::
+
+````markdown
+:::steps[Four steps, in this order]
+1. **Count what is open** Include items that wait for someone else.
+2. **Set the limit a little lower** One or two below the count is enough to notice a change.
+3. **Finish before starting** At the limit, help with an open item instead of taking a new one.
+4. **Look again after two weeks**
+
+My own reading of the sources. I have not measured these exact steps.
+:::
+````
+
+## Flows and small edits
+
+Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. For a small edit inside one piece of code, mark the lines with `del` and `ins`, as in [Expressive Code Example](/posts/expressive-code/).

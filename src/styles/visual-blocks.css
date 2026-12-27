@@ -1,0 +1,471 @@
+/* Visual blocks for posts: src/plugins/rehype-component-visual-blocks.mjs
+   Colors come from the theme, so they follow its hue and its dark mode.
+   Layout follows the width of the block, not of the window. */
+.custom-md .vb {
+    --vb-ink: var(--tw-prose-headings);
+    --vb-mark: var(--btn-content);
+    --vb-mark-soft: color-mix(in oklch, var(--vb-mark) 38%, var(--card-bg));
+    --vb-tint: color-mix(in oklch, var(--vb-mark) 9%, var(--card-bg));
+
+    container-type: inline-size;
+    margin: 1.75rem 0;
+
+    ul, ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+    }
+
+    .vb-title {
+        margin: 0 0 0.875rem;
+        color: var(--vb-ink);
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .vb-label, .vb-value, .vb-name {
+        color: var(--vb-ink);
+        line-height: 1.4;
+    }
+
+    .vb-value {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .vb-name {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .vb-body {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    > figcaption {
+        margin-top: 0.875rem;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+
+        p {
+            margin: 0;
+        }
+
+        p + p {
+            margin-top: 0.375rem;
+        }
+    }
+}
+
+/* Panels */
+.custom-md .vb-bars, .custom-md .vb-funnel, .custom-md .vb-split {
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--line-divider);
+    border-radius: 0.75rem;
+}
+
+/* Charts: label and number above the bar on a phone, all in one row when there is room */
+.custom-md .vb-bars, .custom-md .vb-funnel {
+    ul, ol {
+        display: grid;
+        gap: 0.875rem;
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 0.375rem 0.75rem;
+    }
+
+    .vb-track {
+        position: relative;
+        display: block;
+        grid-column: 1 / -1;
+        height: 1rem;
+    }
+
+    .vb-fill {
+        display: block;
+        min-width: 3px;
+        height: 100%;
+        background: var(--vb-mark);
+    }
+}
+
+.custom-md .vb-bars {
+    .vb-fill {
+        border-radius: 0 0.25rem 0.25rem 0;
+    }
+
+    .vb-focused li:not(.vb-focus) .vb-fill {
+        background: var(--vb-mark-soft);
+    }
+
+    li.vb-group {
+        display: block;
+        color: var(--vb-ink);
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    li:not(:first-child).vb-group {
+        margin-top: 0.5rem;
+    }
+
+    .vb-ranged li {
+        grid-template-columns: 1fr auto auto;
+    }
+
+    .vb-low-high {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .vb-ranged .vb-value {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    /* A line from low to high with an end mark on both sides */
+    .vb-range {
+        position: absolute;
+        top: 50%;
+        height: 0.625rem;
+        border: solid var(--vb-ink);
+        border-width: 0 2px;
+        background: linear-gradient(var(--vb-ink), var(--vb-ink)) center / 100% 2px no-repeat;
+        transform: translateY(-50%);
+    }
+
+    @container (min-width: 32rem) {
+        ul {
+            grid-template-columns: fit-content(16rem) 1fr auto;
+            gap: 0.75rem;
+        }
+
+        ul.vb-ranged {
+            grid-template-columns: fit-content(16rem) 1fr auto auto;
+        }
+
+        ul li {
+            grid-column: 1 / -1;
+            grid-template-columns: subgrid;
+        }
+
+        ul .vb-track {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        ul .vb-value {
+            grid-column: 3;
+        }
+
+        ul .vb-low-high {
+            grid-column: 4;
+        }
+    }
+}
+
+.custom-md .vb-funnel {
+    ol {
+        gap: 0.5rem;
+    }
+
+    .vb-track {
+        height: 1.25rem;
+    }
+
+    .vb-fill {
+        margin: 0 auto;
+        border-radius: 0.25rem;
+    }
+
+    .vb-share {
+        position: relative;
+        grid-column: 1 / -1;
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.75rem;
+        text-align: center;
+
+        span {
+            position: relative;
+        }
+    }
+
+    @container (min-width: 32rem) {
+        ol {
+            grid-template-columns: fit-content(16rem) 1fr auto;
+            gap: 0 0.75rem;
+        }
+
+        ol li {
+            grid-column: 1 / -1;
+            grid-template-columns: subgrid;
+            row-gap: 0;
+        }
+
+        ol .vb-track {
+            grid-column: 2;
+        }
+
+        ol .vb-label, ol .vb-value, ol .vb-track {
+            grid-row: 2;
+        }
+
+        ol .vb-share {
+            grid-column: 2;
+            grid-row: 1;
+
+            /* Joins the bar above to the one below */
+            &:before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: var(--vb-tint);
+                clip-path: polygon(
+                    calc(50% - var(--from) / 2) 0,
+                    calc(50% + var(--from) / 2) 0,
+                    calc(50% + var(--to) / 2) 100%,
+                    calc(50% - var(--to) / 2) 100%
+                );
+            }
+        }
+    }
+}
+
+.custom-md .vb-split {
+    .vb-whole {
+        display: flex;
+        gap: 2px;
+        height: 1.5rem;
+        border-radius: 0.25rem;
+        overflow: hidden;
+
+        .vb-shade {
+            flex-basis: 0;
+        }
+    }
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        gap: 0.875rem 1.25rem;
+        margin-top: 1rem;
+    }
+
+    li {
+        line-height: 1.4;
+
+        .vb-shade {
+            display: inline-block;
+            width: 0.75rem;
+            height: 0.75rem;
+            margin-right: 0.375rem;
+            border-radius: 0.1875rem;
+        }
+    }
+
+    .vb-value {
+        font-size: 1.125rem;
+    }
+
+    .vb-body {
+        margin-top: 0.25rem;
+    }
+}
+
+/* One shade per part, the same in the bar and in its key */
+.custom-md .vb-split {
+    .vb-whole .vb-shade:nth-child(1), li:nth-child(1) .vb-shade {
+        background: var(--vb-mark);
+    }
+
+    .vb-whole .vb-shade:nth-child(2), li:nth-child(2) .vb-shade {
+        background: color-mix(in oklch, var(--vb-mark) 60%, var(--card-bg));
+    }
+
+    .vb-whole .vb-shade:nth-child(3), li:nth-child(3) .vb-shade {
+        background: color-mix(in oklch, var(--vb-mark) 35%, var(--card-bg));
+    }
+
+    .vb-whole .vb-shade:nth-child(4), li:nth-child(4) .vb-shade {
+        background: color-mix(in oklch, var(--vb-mark) 18%, var(--card-bg));
+    }
+}
+
+.custom-md .vb-cards, .custom-md .vb-stats {
+    > ul {
+        --vb-card: 12rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vb-card)), 1fr));
+        gap: 0.75rem;
+    }
+
+    /* Code needs wider cards */
+    > ul:has(pre) {
+        --vb-card: 18rem;
+    }
+
+    > ul > li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        padding: 1rem 1.125rem;
+        border: 1px solid var(--line-divider);
+        border-radius: 0.75rem;
+    }
+
+    .vb-body {
+        display: flow-root;
+        flex: 1;
+
+        ul {
+            list-style: disc;
+            padding-left: 1.125rem;
+        }
+
+        .expressive-code {
+            margin: 0.25rem 0 0;
+        }
+    }
+}
+
+.custom-md .vb-cards {
+    > ul > li {
+        border-top: 3px solid var(--vb-mark);
+    }
+
+    .vb-body:has(> .vb-point) {
+        display: flex;
+        flex-direction: column;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .vb-point {
+        margin-top: auto;
+        padding-top: 0.625rem;
+    }
+}
+
+.custom-md .vb-stats {
+    .vb-name {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+}
+
+.custom-md .vb-steps {
+    ol {
+        counter-reset: vb-step;
+    }
+
+    ol > li {
+        position: relative;
+        padding: 0 0 1.125rem 2.75rem;
+        counter-increment: vb-step;
+
+        &:before {
+            content: counter(vb-step);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1.875rem;
+            height: 1.875rem;
+            border-radius: 50%;
+            background: var(--btn-regular-bg);
+            color: var(--btn-content);
+            font-size: 0.9375rem;
+            font-weight: 700;
+            line-height: 1.875rem;
+            text-align: center;
+        }
+
+        /* Leads to the next step */
+        &:not(:last-child):after {
+            content: "";
+            position: absolute;
+            top: 2.125rem;
+            bottom: 0.25rem;
+            left: calc(0.9375rem - 1px);
+            border-left: 2px solid var(--line-divider);
+        }
+
+        &:last-child {
+            padding-bottom: 0;
+        }
+    }
+
+    .vb-name {
+        padding-top: 0.25rem;
+    }
+
+    @container (min-width: 36rem) {
+        ol > li {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.25rem;
+            min-height: 2.5rem;
+        }
+
+        .vb-body {
+            padding-top: 0.25rem;
+        }
+    }
+}
+
+.custom-md .vb-takeaways {
+    padding: 1.125rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--vb-tint);
+
+    .vb-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+
+        &:before {
+            content: "";
+            flex: none;
+            width: 1.125rem;
+            height: 1.125rem;
+            background: var(--vb-mark);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l2 2 4-4M3 17l2 2 4-4M13 7h8M13 17h8'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+    }
+
+    ul {
+        list-style: disc;
+        padding-left: 1.625rem;
+    }
+
+    li + li {
+        margin-top: 0.375rem;
+    }
+}

@@ -46,21 +46,45 @@ grep -rhE '^(tags|category):' src/content/posts | sort | uniq -c
 - Check every version, price, command and limit against its official source on the day of writing. Name the source of any figure, and say when it is the vendor's own claim.
 - Run the commands you publish, or say that they were not run.
 - Replace real domains, account IDs, tokens and paths with obvious placeholders.
+- Never mention the author's employer, or whether the author has one. Describe products by public facts, with a source, and not as recommendations.
 - End with `## References`: links titled with the source's own title.
 
-Markdown extras, each with a full example in this repository:
+### Show it instead of describing it
+
+Text alone is hard to read. Let a visual carry every comparison, flow and set of numbers, and use the text for what it means. Then cut the sentences that only repeat it. Aim for one visual in each main section, and none that only decorates.
+
+| The reader needs | Write | One line |
+|---|---|---|
+| The few points to leave with, at the top | `:::takeaways[Title]` | `- One point` |
+| Two to four separate findings | `:::stats[Title]` | `- **40% lower** what it means` |
+| Amounts to compare, with a range if known | `:::bars[Title]` | `\| Tokens \| +77% \| 60% \| 96% \|` |
+| The parts of one whole, up to four | `:::split[Title]` | `\| Still open \| 57% \| A note \|` |
+| How many are left after each step | `:::funnel[Title]` | `\| Read the comment \| 1,300 \|` |
+| Two to four things side by side, or code before and after | `:::cards[Title]` | `- **Name** what it is` |
+| A short procedure at a glance | `:::steps[Title]` | `1. **Do this** why or how` |
+| A flow with branches or a loop | a `mermaid` fence with `accTitle` and `accDescr` | |
+| Many facts about many things | an ordinary table | |
+
+`src/content/posts/visual-blocks.md` shows each block with its full Markdown. Copy from there. It is a draft, so open it in `bun run dev`.
+
+- Close every block with `:::`. Tables need a header row.
+- Copy each value exactly as the source gives it. All values in one block share a unit.
+- A paragraph after the table or list becomes the caption. Name the source with a link there. Say when a figure is an estimate, a correlation, or the author's own arithmetic, and what a range line stands for.
+- Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
+
+Other Markdown extras, each with a full example in this repository:
 
 | Need | Write | Example |
 |---|---|---|
 | Callout | `:::note`, `:::tip`, `:::important`, `:::warning`, `:::caution`, closed by `:::` | `src/content/posts/markdown-extended.md` |
 | Repository card | `::github{repo="owner/name"}` | `src/content/posts/markdown-extended.md` |
 | Code with a title, marks or folds | fence options | `src/content/posts/expressive-code.md` |
-| Diagram | a `mermaid` fence with `accTitle` and `accDescr` | `src/content/posts/software-factory-ai-coding-agents.md` |
+| Diagram | a `mermaid` fence | `src/content/posts/software-factory-ai-coding-agents.md` |
 | Video | the site's embed code | `src/content/posts/video.md` |
 
 ## 4. Check
 
-1. Read it in `bun run dev` at phone and desktop width, light and dark: diagrams, tables, long code lines, links, cover.
+1. Read it in `bun run dev` at phone and desktop width, light and dark: visual blocks, diagrams, tables, long code lines, links, cover.
 2. Go through both lists in [references/editorial.md](references/editorial.md): "Before publishing" and "Confidentiality check".
 3. Set `draft: false`, then run `bun run check`, `bun run build` and `bun run test:e2e`. A draft is left out of the build, so a build with `draft: true` proves nothing about the post.
 

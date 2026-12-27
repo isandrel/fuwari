@@ -25,12 +25,15 @@ Aim for about two project posts for each view post. An experiment can be a follo
 3. The post's own numbers can be reproduced from a public repository, with the machine and versions stated.
 4. At least one limit or failure is stated.
 5. The owner could defend every claim in a long conversation with an expert.
-6. It does not read like generated text: no filler, no list of generic tips.
+6. Comparisons, flows and numbers are shown in a visual, not told in long prose.
+7. It does not read like generated text: no filler, no list of generic tips.
 
 ## Confidentiality check
 
 Any "yes" stops the post until it is fixed.
 
+- Does it name the author's employer, or say whether the author has one?
+- Does it recommend a product, or describe one by anything other than public facts?
 - Does it name, count, picture or retell anything internal to a workplace? This covers project names, user counts, traffic, success rates, savings, diagrams, datasets and incidents, even with the names removed.
 - Is something seen at work the only evidence for a claim? Rebuild it from public material first.
 - Does it show a real name, e-mail address, computer name, home path, private hostname, account or key? Look in screenshots, code blocks, alt text and commit records too. The public name is Isandrel.
