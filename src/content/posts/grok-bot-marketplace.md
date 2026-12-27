@@ -12,7 +12,7 @@ lang: "en"
 :::takeaways[In short]
 - I would start with two plugins for apps you already use: one where work arrives, such as Gmail, and one where results are kept, such as Notion.
 - Three of the ready-made Bots deserve a closer look. I would read the rest as examples.
-- Every plugin you connect can be read while you are away, so choose by what it can see, not only by what it can do.
+- A Bot may read a connected app while you are away, so choose a plugin by what it can see, not only by what it can do.
 :::
 
 I have not installed or tested any of these. My picks rest on the listings, the
@@ -139,7 +139,7 @@ the Bot.
 :::stats[Two Bots, five days, nobody asking]
 - **31 reads** were attempted while nobody was talking to the Bots
 - **5 apps** were involved: Google Calendar, Gmail, Slack, GitHub and Notion
-- **0 reached the data**, because a security gateway held them all
+- **0 of them** reached the data, because a security gateway held them all
 
 [NewCore](https://newcore.com/blog/grok-bot-unattended-agent-access), November 17, 2026. NewCore makes the gateway that was used.
 :::
