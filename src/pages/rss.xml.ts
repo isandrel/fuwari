@@ -5,6 +5,7 @@ import type { APIContext } from "astro";
 import MarkdownIt from "markdown-it";
 import sanitizeHtml from "sanitize-html";
 import { siteConfig } from "@/config";
+import { visualBlocksToMarkdown } from "@/plugins/rehype-component-visual-blocks.mjs";
 
 const parser = new MarkdownIt();
 
@@ -26,7 +27,9 @@ export async function GET(context: APIContext) {
 		items: blog.map((post) => {
 			const content =
 				typeof post.body === "string" ? post.body : String(post.body || "");
-			const cleanedContent = stripInvalidXmlChars(content);
+			const cleanedContent = stripInvalidXmlChars(
+				visualBlocksToMarkdown(content),
+			);
 			return {
 				title: post.data.title,
 				pubDate: post.data.published,
