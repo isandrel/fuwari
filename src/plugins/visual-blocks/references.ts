@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
 import { h } from "hastscript";
-import { defineBlock, isElement } from "./define";
+import { defineBlock, foldable, isElement } from "./define";
 
 /**
  * A bullet list of links, each with the title of its source. rehypeLinks numbers
@@ -20,15 +20,14 @@ export const references = defineBlock({
 		if (caption.length > 0) fail("holds one list and nothing else");
 		const count = data.children.filter((node) => isElement(node, "li")).length;
 		return [
-			h("details", { open: options.open }, [
-				h("summary", [
-					h("span", title ?? options.title),
-					h("span", { class: "vb-count" }, String(count)),
-				]),
+			foldable(
+				title ?? options.title,
+				count,
+				options.open,
 				h("div", { "data-more": options.more, "data-back": options.back }, [
 					data,
 				]),
-			]),
+			),
 		];
 	},
 });

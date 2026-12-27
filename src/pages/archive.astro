@@ -2,13 +2,21 @@
 import ArchivePanel from "@components/ArchivePanel.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { icons } from "@iconify-json/material-symbols";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { loadDesign } from "@/plugins/visual-blocks/design";
 import { getSortedPostsList } from "../utils/content-utils";
 
 const sortedPostsList = await getSortedPostsList();
+const kinds = Object.fromEntries(
+	Object.entries(loadDesign().kinds).map(([name, { label, tone, icon }]) => [
+		name,
+		{ label, tone, body: icons.icons[icon].body },
+	]),
+);
 ---
 
 <MainGridLayout title={i18n(I18nKey.archive)} description="Browse articles about Cloudflare, developer tools, automation, and software troubleshooting.">
-    <ArchivePanel sortedPosts={sortedPostsList} client:only="svelte"></ArchivePanel>
+    <ArchivePanel sortedPosts={sortedPostsList} kinds={kinds} client:only="svelte"></ArchivePanel>
 </MainGridLayout>
 
