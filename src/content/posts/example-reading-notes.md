@@ -12,6 +12,8 @@ lang: "en"
 
 <!-- All sources and figures on this page are invented. Copy the order, not the words. -->
 
+Notes on a study of where work waits in a team, with one step to try.
+
 :::read
 - **[Example Study: Where the Waiting Comes From](https://example.com/study)** Ada Example and Ben Sample, January 2026
 

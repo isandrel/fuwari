@@ -25,8 +25,8 @@ result passes.
   spec, fast checks, and one check the agent cannot edit**.
 :::
 
-Every number below comes from the company that published it. None has been
-verified by a third party.
+Except for Simon Willison's estimate of \$20,000 a month, every number below comes
+from the company that published it. None has been verified by a third party.
 
 ## Light factory and dark factory
 

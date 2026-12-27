@@ -1,5 +1,5 @@
 ---
-title: "What Grok Bot's Best Practices Get Right, and the Rule I'd Add"
+title: "Grok Bot Best Practices for Automatic Jobs"
 published: 2026-12-27
 description: "Grok Bot's advice on running an always-on agent is sound. I would add one rule: write down when a job is finished and when it calls a person."
 image: ""
@@ -89,8 +89,8 @@ confirmation email does not prove that the booking was saved.
 *Added on December 27, 2026:* a second model is not enough either. In [a study of
 customer-service agents](https://arxiv.org/abs/2611.14581), a small model acting as
 judge approved at least 10 of 11 wrong database changes that a simple rule had
-flagged. I write more about judges in [Your Agent Didn't Get Worse. Your Test
-Did.](/posts/your-agent-didnt-get-worse-your-test-did/)
+flagged. I write more about judges in [Why the Same AI Model Gets
+Different Benchmark Scores](/posts/your-agent-didnt-get-worse-your-test-did/)
 
 ## The rule I would add
 
