@@ -154,6 +154,9 @@ that on every change, because the agent does the extra work.
   there sent every change to full review anyway.
 - **Active review is counted in days.** Part of it may be people waiting for
   each other.
+- **Bug reports did not rise.** The paper found no significant change in Jira
+  bug reports after firms adopted agents. Review may be catching the problems,
+  or the code may be no worse.
 - **The paper is not final.** I found no sign of peer review, and the data comes
   from Jellyfish, a company that sells engineering analytics.
 - **Jira issues are not value.** The authors note that teams may track them less
