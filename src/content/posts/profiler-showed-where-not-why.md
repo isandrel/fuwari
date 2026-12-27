@@ -25,10 +25,10 @@ prompt: the step where the GPUs add up their partial results.
 
 The team almost rewrote that step. Then they worked out how long it should take.
 
-:::bars[The data needed 0.26 ms. The GPUs were 7.81 ms apart.]
+:::bars[The data needed at most 0.26 ms. The GPUs were 7.81 ms apart.]
 | What | Time |
 | --- | --- |
-| Moving the data, at most | 0.26 ms |
+| Moving the data | 0.26 ms |
 | **From the first GPU to the last** | 7.81 ms |
 
 At most 39 MB has to move, and a clean run on the same machine reaches 150 to 240 GB/s. That makes 0.16 to 0.26 ms. Source: [AMD](https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce).
@@ -54,7 +54,7 @@ The 460 is how much the gap shrank. It is not how much faster the system became.
 ## A big gap has more than one cause
 
 AMD's gap was waiting. I would not assume that every time. In these four cases, a
-step took much longer than it needed, each time for another reason.
+step took longer than it needed, each time for another reason.
 
 :::cards[Four reasons for a gap]
 - **A late partner**
