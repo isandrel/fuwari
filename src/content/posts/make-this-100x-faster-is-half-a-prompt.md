@@ -11,7 +11,7 @@ lang: "en"
 
 :::takeaways[In short]
 - Lauren Tan's advice that prompts "should feel a little delusional" can work. In two small tests, asking for 100x gave far more speed than asking for "faster."
-- The bold number only helps if something can show that the result is real and still correct.
+- I think the bold number only helps if something can show that the result is real and still correct.
 - I would write the check first and ask for 100x second.
 :::
 
