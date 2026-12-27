@@ -108,6 +108,13 @@ test("closed lines open, and the copy button brings them all", async ({
 	const button = code.getByRole("button", { name: "Copy code" });
 	await code.hover();
 	await expect(button).not.toHaveCSS("opacity", "0");
+	const [bar, inside] = await Promise.all([
+		code.locator(".header").boundingBox(),
+		button.boundingBox(),
+	]);
+	if (!bar || !inside)
+		throw new Error("The title bar or the button is missing");
+	expect(inside.y + inside.height).toBeLessThanOrEqual(bar.y + bar.height);
 	if (browserName !== "chromium") return; // the others hide the clipboard
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await button.click();
