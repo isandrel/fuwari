@@ -853,6 +853,10 @@
     color: oklch(var(--vb-code-word-is) var(--vb-hue));
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+
+    span {
+        color: inherit;
+    }
 }
 
 /* The kind of a post, beside its length, and as an icon in the archive */

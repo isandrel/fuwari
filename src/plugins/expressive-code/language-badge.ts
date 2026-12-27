@@ -52,7 +52,7 @@ export function pluginLanguageBadge() {
         }
         @media (min-width: 768px) {
           & .ec-line:first-child .code {
-            padding-inline-end: 9.5rem;
+            padding-inline-end: 10rem;
           }
         }
       }

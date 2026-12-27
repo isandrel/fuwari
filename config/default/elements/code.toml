@@ -34,8 +34,8 @@ mark-edge = [0.75, 0.1]
 # Marked lines: degrees of the color wheel, not from the theme color
 [marks]
 del = 0
-ins = 180
-mark = 250
+ins = 210
+mark = 290
 
 # Kinds of word. Each takes a tone from theme/tones.toml, or none to stay quiet.
 # scopes: names from the grammars, https://macromates.com/manual/en/language_grammars

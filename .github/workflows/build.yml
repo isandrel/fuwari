@@ -54,7 +54,7 @@ jobs:
         run: bunx playwright install --with-deps chromium webkit
 
       - name: Run end-to-end tests
-        run: bunx playwright test look.spec.ts --project=iphone --project=ipad --project=desktop; for f in look/*.jpg; do echo "PIC $f"; base64 -w 4000 "$f"; echo END; done
+        run: bun run test:e2e
 
       - name: Keep the page pictures
         if: ${{ !cancelled() }}

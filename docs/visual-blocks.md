@@ -200,7 +200,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `code` | `prompt.tone` | `"amber"` | A part of a prompt that the reader fills in |
 | `code` | `light`, `dark` | `surface`, `bar`, `edge`, `text`, `quiet`, `word`, `mark`, `mark-edge` | How light each part is and how much color it has. The hue is the theme color |
 | `code` | `syntax.<kind>` | `tone`, `scopes`, `style` | A kind of word, such as `keyword`: its tone, the names it has in the grammars, and `italic` or `bold` |
-| `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
+| `code` | `marks` | `del` 0, `ins` 210, `mark` 290 | Hue of marked lines |
 | `code` | `terminal` | `red` 25, `green` 150 and so on | Hue of colored output in an `ansi` fence |
 
 `posts/kinds.toml` has one table for each kind, by the name that the front matter uses:
