@@ -38,7 +38,11 @@ A full calendar is easy to see, and a finished item is not. When the easy number
 
 ## The strongest objection
 
-An idle hour costs money, and somebody has to watch it. I agree, and I would still ask about it second. An idle hour is often the one in which someone answers a question and an item can close.
+:::cards{columns=1}
+- **An idle hour costs money, and somebody has to watch it**
+
+  I agree, and I would still ask about it second. An idle hour is often the one in which someone answers a question, and an item can close.
+:::
 
 ## The rule I would use
 

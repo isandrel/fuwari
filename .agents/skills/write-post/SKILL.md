@@ -74,7 +74,7 @@ A post shows the owner's own thinking. It is not a retelling.
 **My take (`kind: idea`)**
 
 1. `:::claim` holds one sentence that a well-informed reader could disagree with and that no source of the post makes. The title says the same thing shorter.
-2. Then the argument, an example or a drawing, and the strongest objection with an honest answer.
+2. Then the argument, an example or a drawing, and the strongest objection with an honest answer: `:::cards{columns=1}`, with the objection as the bold name and the answer under it.
 3. Sources are evidence, linked in the sentence that needs them. There is no list at the end.
 
 **Both**
