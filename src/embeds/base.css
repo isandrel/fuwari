@@ -37,6 +37,23 @@ ul, ol {
     }
 }
 
+h4 {
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+/* Two things to compare: one above the other on a phone, side by side when there is room */
+.columns {
+    display: grid;
+    gap: 1.25rem;
+}
+
+@container (min-width: 32rem) {
+    .columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
 .muted {
     color: var(--muted);
 }
@@ -52,6 +69,7 @@ ul, ol {
     align-items: center;
     gap: 0.5rem;
     min-width: 0;
+    margin-bottom: 1rem;
 
     legend {
         float: left;

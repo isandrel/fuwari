@@ -2,7 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { draftPort } from "../playwright.config";
 import { umamiConfig } from "../src/config";
 
-const post = "/posts/change-the-answer-not-the-buttons/";
+const post = "/posts/your-ai-product-gets-one-surprise/";
 /** The examples are a draft, so they come from the development server. */
 const example = `http://localhost:${draftPort}/posts/visual-blocks/`;
 
@@ -51,6 +51,7 @@ function inspect(page: Page) {
 			const edge = host.getBoundingClientRect();
 			for (const node of root.querySelectorAll(":not(style)")) {
 				const box = node.getBoundingClientRect();
+				if (box.width === 0) continue;
 				if (box.left < edge.left - 1 || box.right > edge.right + 1)
 					outside.push(`${node.tagName}: ${node.textContent?.trim()}`);
 				if (
@@ -108,7 +109,7 @@ test("a sample follows the switch between light and dark", async ({ page }) => {
 		localStorage.theme ??= "light";
 	});
 	await page.goto(post);
-	const text = sample(page, "The same question").locator(".answer");
+	const text = sample(page, "One question, two shapes").locator(".answer");
 	const light = await color(text);
 	await page.locator("#scheme-switch").click();
 	await expect.poll(() => color(text)).not.toBe(light);
@@ -123,7 +124,9 @@ test("a sample is there after a change of page without a reload", async ({
 	});
 	await page.locator(`main a[href="${post}"]`).first().click();
 	await expect(
-		sample(page, "Starting a new chat").getByText("Before: New chat takes one tap"),
+		sample(page, "What one hidden button costs").getByText(
+			"Before: New chat takes one tap",
+		),
 	).toBeVisible();
 	await expect(page.locator(".vb-embed template")).toHaveCount(0);
 	await expect(page.locator("body")).toHaveAttribute("data-same-load", "yes");
@@ -131,12 +134,12 @@ test("a sample is there after a change of page without a reload", async ({
 
 test("a tick stays while the rest of the answer arrives", async ({ page }) => {
 	await page.goto(post);
-	const answer = sample(page, "An answer that you can use before it ends");
+	const answer = sample(page, "A tick must survive the rest of the answer");
 	const { height } = (await answer.boundingBox()) ?? { height: 0 };
 	const jacket = answer.getByLabel("Rain jacket");
 	await expect(jacket).toBeHidden();
 	await answer.getByLabel("Water").check();
-	await answer.getByText("All of it").click();
+	await answer.getByText("All", { exact: true }).click();
 	await expect(jacket).toBeVisible();
 	await expect(answer.getByLabel("Water")).toBeChecked();
 	expect((await answer.boundingBox())?.height).toBeCloseTo(height, 0);
@@ -144,7 +147,7 @@ test("a tick stays while the rest of the answer arrives", async ({ page }) => {
 
 test("the number of guests changes by keyboard", async ({ page }) => {
 	await page.goto(post);
-	const plans = sample(page, "Two parts, one number");
+	const plans = sample(page, "Two lines, one number");
 	const apart = plans.getByText("75 g apart", { exact: true });
 	await expect(apart).toBeVisible();
 	await plans.getByRole("radio", { name: "5" }).focus();
@@ -158,7 +161,7 @@ test.describe("without JavaScript", () => {
 
 	test("the samples are there and work", async ({ page }) => {
 		await page.goto(post);
-		const plans = sample(page, "Two parts, one number");
+		const plans = sample(page, "Two lines, one number");
 		await plans.getByText("6", { exact: true }).click();
 		await expect(plans.getByText("They agree, by luck")).toBeVisible();
 	});
@@ -166,7 +169,7 @@ test.describe("without JavaScript", () => {
 
 test("the feed names a sample and holds its caption", async ({ request }) => {
 	const feed = await (await request.get("/rss.xml")).text();
-	expect(feed).toContain("Two parts, one number");
+	expect(feed).toContain("Two lines, one number");
 	expect(feed).toContain("With six, both versions look right");
-	expect(feed).not.toContain(":::embed[Two parts");
+	expect(feed).not.toContain(":::embed[Two lines");
 });

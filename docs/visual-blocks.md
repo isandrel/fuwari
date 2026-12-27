@@ -251,7 +251,7 @@ The caption. Say here that it is a mock-up, and what to try.
 
 The title is required, and screen readers read it as the name of the figure. The file goes into the page when the site is built, in a [declarative shadow root](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode). Compared with an `iframe`, it is as tall as its content from the start, follows the light and dark mode without a script, loads nothing extra and works without JavaScript. Its styles stay inside, and those of the blog stay outside, so class names and ids can be short.
 
-- Start from [`src/embeds/example.html`](../src/embeds/example.html): a `<style>` and one `<div class="frame">`. `src/embeds/base.css` comes before every sample and holds the colors (`--ink`, `--muted`, `--line`, `--surface`, `--tint`, `--accent`), the frame and a row of choices (`.switch`).
+- Start from [`src/embeds/example.html`](../src/embeds/example.html): a `<style>` and one `<div class="frame">`. `src/embeds/base.css` comes before every sample and holds the colors (`--ink`, `--muted`, `--line`, `--surface`, `--tint`, `--accent`), the frame, a row of choices (`.switch`) and two things side by side (`.columns`).
 - A sample has no script. Radio buttons and checkboxes with `:has(:checked)` show and hide its parts, so touch and keyboard work by themselves. When the parts differ in height, use `visibility: hidden` and not `display: none`, so the text below does not jump.
 - Follow the width of the sample, not of the window: `@container (min-width: 32rem)`.
 - Scripts, pictures, frames and addresses of other sites stop the build.

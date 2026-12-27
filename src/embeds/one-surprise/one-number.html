@@ -1,28 +1,8 @@
 <style>
-    .switch {
-        margin-bottom: 1rem;
-    }
-
-    .versions {
-        display: grid;
-        gap: 0.75rem;
-    }
-
-    @container (min-width: 32rem) {
-        .versions {
-            grid-template-columns: 1fr 1fr;
-        }
-    }
-
     .plan {
         padding: 1rem;
         border-radius: 0.875rem;
         background: var(--tint);
-    }
-
-    h4 {
-        margin-bottom: 0.625rem;
-        font-size: 0.9375rem;
     }
 
     dl {
@@ -59,7 +39,7 @@
         <label><input type="radio" name="guests" value="5" checked>5</label>
         <label><input type="radio" name="guests" value="6">6</label>
     </fieldset>
-    <div class="versions" aria-live="polite">
+    <div class="columns" aria-live="polite">
         <section class="plan">
             <h4>The number is written twice</h4>
             <dl>

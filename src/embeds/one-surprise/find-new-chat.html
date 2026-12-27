@@ -1,0 +1,133 @@
+<style>
+    .phone {
+        display: grid;
+        height: 15.5rem;
+        padding: 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: 1.375rem;
+        background: var(--surface);
+    }
+
+    /* All three screens share one place, so the phone keeps its size. */
+    .screen {
+        display: grid;
+        grid-area: 1 / 1;
+        align-content: start;
+        gap: 0.75rem;
+    }
+
+    .frame:has([value="1"]:checked) [data-answer]:not([data-answer="1"]),
+    .frame:has([value="2"]:checked) [data-answer]:not([data-answer="2"]),
+    .frame:has([value="3"]:checked) [data-answer]:not([data-answer="3"]) {
+        visibility: hidden;
+    }
+
+    .new, .dots {
+        width: fit-content;
+        padding: 0.375rem 0.875rem;
+        border-radius: 1.125rem;
+        background: var(--tint);
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    .end {
+        justify-self: end;
+    }
+
+    .low {
+        align-self: end;
+        grid-area: 1 / 1;
+    }
+
+    table {
+        width: 100%;
+        border-spacing: 0;
+        text-align: left;
+    }
+
+    :is(th, td) {
+        padding: 0.375rem 0.5rem 0.375rem 0;
+        border-bottom: 1px solid var(--line);
+        font-weight: 400;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.375rem 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    li::before {
+        content: "";
+        width: 0.875rem;
+        height: 0.875rem;
+        border: 1.5px solid var(--accent);
+        border-radius: 50%;
+    }
+
+    .big {
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+</style>
+<div class="frame">
+    <fieldset class="switch">
+        <legend>Answer:</legend>
+        <label><input type="radio" name="answer" value="1" checked>1</label>
+        <label><input type="radio" name="answer" value="2">2</label>
+        <label><input type="radio" name="answer" value="3">3</label>
+    </fieldset>
+    <div class="columns">
+        <section>
+            <h4>Everything may change</h4>
+            <div class="phone">
+                <div class="screen" data-answer="1">
+                    <span class="new end">New chat</span>
+                    <p>Take the Lake loop. It is almost flat.</p>
+                    <table>
+                        <tr><td></td><th scope="col">Lake</th><th scope="col">Ridge</th></tr>
+                        <tr><th scope="row">Length</th><td>6 km</td><td>9 km</td></tr>
+                        <tr><th scope="row">Climb</th><td>40 m</td><td>420 m</td></tr>
+                    </table>
+                </div>
+                <div class="screen" data-answer="2">
+                    <p>Pack light.</p>
+                    <ul><li>Water</li><li>Map</li></ul>
+                    <span class="new">New chat</span>
+                    <ul><li>Rain jacket</li></ul>
+                </div>
+                <div class="screen" data-answer="3">
+                    <p class="big">1 h 30</p>
+                    <p>That is the usual time for the loop.</p>
+                </div>
+                <span class="dots low" data-answer="3" role="img" aria-label="Menu with three dots">•••</span>
+            </div>
+        </section>
+        <section>
+            <h4>Only the answer may change</h4>
+            <div class="phone">
+                <div class="screen" data-answer="1">
+                    <p>Take the Lake loop. It is almost flat.</p>
+                    <table>
+                        <tr><td></td><th scope="col">Lake</th><th scope="col">Ridge</th></tr>
+                        <tr><th scope="row">Length</th><td>6 km</td><td>9 km</td></tr>
+                        <tr><th scope="row">Climb</th><td>40 m</td><td>420 m</td></tr>
+                    </table>
+                </div>
+                <div class="screen" data-answer="2">
+                    <p>Pack light.</p>
+                    <ul><li>Water</li><li>Map</li><li>Rain jacket</li></ul>
+                </div>
+                <div class="screen" data-answer="3">
+                    <p class="big">1 h 30</p>
+                    <p>That is the usual time for the loop.</p>
+                </div>
+                <span class="new low">New chat</span>
+            </div>
+        </section>
+    </div>
+</div>

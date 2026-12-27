@@ -21,11 +21,18 @@ const FORBIDDEN =
 /** The content of each sample, by its path below src/embeds. */
 type Embeds = Record<string, string>;
 
+const listFiles = (folder = ""): string[] =>
+	readdirSync(`${FOLDER}/${folder}`, { withFileTypes: true }).flatMap(
+		(entry) =>
+			entry.isDirectory()
+				? listFiles(`${folder}${entry.name}/`)
+				: `${folder}${entry.name}`,
+	);
+
 export function loadEmbeds(): Embeds {
 	const shared = readFileSync(`${FOLDER}/base.css`, "utf8");
-	const names = readdirSync(FOLDER, { recursive: true, encoding: "utf8" });
 	return Object.fromEntries(
-		names
+		listFiles()
 			.filter((name) => name.endsWith(".html"))
 			.map((name) => {
 				const html = readFileSync(`${FOLDER}/${name}`, "utf8");
