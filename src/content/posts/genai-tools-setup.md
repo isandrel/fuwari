@@ -65,13 +65,13 @@ Every name links to the official docs. "Not documented" means that I did not fin
 
 ### CLI Coding Agents
 
-| Tool | User-level config | Project config | Notes |
-| ---- | ----------------- | -------------- | ----- |
-| [**Gemini CLI**](https://developers.google.com/gemini-code-assist/docs/gemini-cli) | `~/.gemini/settings.json` | `.gemini/settings.json` / `GEMINI.md` | Extension docs add commands, skills, hooks, and MCP |
-| [**Aider**](https://aider.chat/docs/usage.html) | `~/.aider.conf.yml` | `.aider.conf.yml` | Terminal-first |
-| [**Tabby**](https://tabby.tabbyml.com/docs) | `~/.tabby/` | N/A | Self-hosting and local models are part of the appeal |
-| [**OpenCode**](https://opencode.ai/docs/) | `~/.opencode/` | N/A | Open source |
-| [**Codex**](https://developers.openai.com/codex/plugins) | `~/.codex/config.toml` | N/A | I am not claiming a separate project config path here |
+| Tool | Where its settings live | Notes |
+| ---- | ----------------------- | ----- |
+| [**Gemini CLI**](https://developers.google.com/gemini-code-assist/docs/gemini-cli) | User: `~/.gemini/settings.json`<br>Project: `.gemini/settings.json` / `GEMINI.md` | Extension docs add commands, skills, hooks, and MCP |
+| [**Aider**](https://aider.chat/docs/usage.html) | User: `~/.aider.conf.yml`<br>Project: `.aider.conf.yml` | Terminal-first |
+| [**Tabby**](https://tabby.tabbyml.com/docs) | User: `~/.tabby/`<br>Project: N/A | Self-hosting and local models are part of the appeal |
+| [**OpenCode**](https://opencode.ai/docs/) | User: `~/.opencode/`<br>Project: N/A | Open source |
+| [**Codex**](https://developers.openai.com/codex/plugins) | User: `~/.codex/config.toml`<br>Project: N/A | I am not claiming a separate project config path here |
 
 ### MCP and Extension Ecosystems
 

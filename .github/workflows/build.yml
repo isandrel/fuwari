@@ -60,7 +60,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           cd test-results/pictures
-          for f in iphone/{genai,cloudflare-526,rclone,using-matt,setting-up,deploy-cloudflare,laptop}*-light-*.jpg ipad/{genai,cloudflare-526,rclone,using-matt,setting-up,laptop}*-dark-*.jpg desktop/{genai,cloudflare-526,rclone,using-matt,setting-up,deploy-cloudflare}*-light-*.jpg; do
+          for f in iphone/genai*-light-1.jpg iphone/using-matt*-dark-1.jpg iphone/make-it*-light-*.jpg iphone/coding-agents*-light-*.jpg desktop/genai*-light-*.jpg; do
             echo "PIC $f"; base64 -w 4000 "$f"; echo "END"
           done
 

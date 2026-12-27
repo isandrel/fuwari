@@ -235,6 +235,42 @@ for (const address of posts) {
 	}
 }
 
+test("a diagram follows the switch between light and dark", async ({
+	page,
+}) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.addInitScript(() => {
+		localStorage.theme ??= "light";
+	});
+	await page.goto("/posts/software-factory-ai-coding-agents/");
+	const shape = page.locator(".mermaid .node rect, .mermaid .node polygon");
+	const fills = () =>
+		shape.evaluateAll((shapes) => [
+			...new Set(shapes.map((node) => getComputedStyle(node).fill)),
+		]);
+	const light = ["rgb(237, 233, 254)"];
+	const dark = ["rgb(49, 46, 129)"];
+	const drawn = page.locator(".mermaid > svg");
+	const diagrams = await page.locator(".mermaid").count();
+	await expect(drawn).toHaveCount(diagrams);
+	expect(await fills()).toEqual(light);
+	const names = await page.locator(".mermaid").allInnerTexts();
+
+	// The button goes from light to dark to System and back to light.
+	const button = page.locator("#scheme-switch");
+	await button.click();
+	await expect.poll(fills, "dark").toEqual(dark);
+	await button.click();
+	await expect.poll(fills, "System on a light device").toEqual(light);
+	await page.emulateMedia({ colorScheme: "dark" });
+	await expect.poll(fills, "System on a dark device").toEqual(dark);
+	await button.click();
+	await expect.poll(fills, "light on a dark device").toEqual(light);
+
+	await expect(drawn).toHaveCount(diagrams);
+	expect(await page.locator(".mermaid").allInnerTexts()).toEqual(names);
+});
+
 test("the menu works by touch", async ({ page, hasTouch }) => {
 	test.skip(!hasTouch, "no touch screen");
 	await page.goto(posts[0]);

@@ -119,7 +119,7 @@ prompt when it detects one. It records the selected skills and their source in
 `skills-lock.json`. Review the installed files before committing them because
 skills run with the agent's permissions.
 
-:::caution[Use a space after --skill]
+:::caution[Use a space after `--skill`]
 The installer still has an open bug in which `--skill=<name>` can ignore the
 filter and install the entire repository. Use the documented space-separated form
 `--skill <name>` and verify the installed list afterward.

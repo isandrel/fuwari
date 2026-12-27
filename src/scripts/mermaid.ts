@@ -5,7 +5,13 @@ export {};
 const state: {
 	hookedSwup?: Window["swup"];
 	modulePromise?: Promise<MermaidModule>;
-} = {};
+	/** Drawing waits for the drawing before it, because mermaid has one theme at a time. */
+	queue: Promise<void>;
+	drawn: number;
+} = { queue: Promise.resolve(), drawn: 0 };
+
+/** What each diagram was drawn from, and whether for dark mode. */
+const drawings = new WeakMap<HTMLElement, { source: string; dark: boolean }>();
 
 /** A wide diagram shrinks to this share of its size at most, then its box scrolls. */
 const SMALLEST_SCALE = 0.75;
@@ -17,14 +23,14 @@ function keepReadable(node: HTMLElement): void {
 }
 
 async function renderMermaid(): Promise<void> {
-	const nodes = document.querySelectorAll<HTMLElement>(
-		'.mermaid:not([data-processed="true"])',
+	const isDark = document.documentElement.classList.contains("dark");
+	const nodes = [...document.querySelectorAll<HTMLElement>(".mermaid")].filter(
+		(node) => drawings.get(node)?.dark !== isDark,
 	);
 	if (nodes.length === 0) return;
 
 	state.modulePromise ??= import("mermaid");
 	const { default: mermaid } = await state.modulePromise;
-	const isDark = document.documentElement.classList.contains("dark");
 	mermaid.initialize({
 		startOnLoad: false,
 		securityLevel: "strict",
@@ -57,13 +63,32 @@ async function renderMermaid(): Promise<void> {
 			htmlLabels: true,
 		},
 	});
-	await mermaid.run({ nodes });
-	nodes.forEach(keepReadable);
+	for (const node of nodes) {
+		const source = drawings.get(node)?.source ?? node.textContent ?? "";
+		drawings.set(node, { source, dark: isDark });
+		state.drawn += 1;
+		try {
+			// Keep the height, so that the text below does not jump.
+			node.style.minHeight = `${node.offsetHeight}px`;
+			// Drawn inside its box, because the text is measured with the styles there.
+			const { svg } = await mermaid.render(
+				`mermaid-${state.drawn}`,
+				source,
+				node,
+			);
+			node.innerHTML = svg;
+			keepReadable(node);
+		} catch (error: unknown) {
+			console.error("Unable to render Mermaid diagram", error);
+		} finally {
+			node.style.minHeight = "";
+		}
+	}
 }
 
 function scanPage(): void {
-	void renderMermaid().catch((error: unknown) => {
-		console.error("Unable to render Mermaid diagram", error);
+	state.queue = state.queue.then(renderMermaid).catch((error: unknown) => {
+		console.error("Unable to load Mermaid", error);
 	});
 }
 
@@ -78,6 +103,10 @@ function initialize(): void {
 	scanPage();
 }
 
+// The colors are part of the drawing, so a switch between light and dark draws it again.
+new MutationObserver(scanPage).observe(document.documentElement, {
+	attributeFilter: ["class"],
+});
 document.addEventListener("swup:enable", initialize);
 if (document.readyState === "loading") {
 	document.addEventListener("DOMContentLoaded", initialize, { once: true });
