@@ -59,6 +59,11 @@
         }
     }
 
+    /* The theme's inline-block links break badly in narrow cells */
+    a {
+        display: inline;
+    }
+
     > figcaption {
         margin-top: 0.875rem;
         font-size: 0.8125rem;
@@ -354,6 +359,11 @@
 
         .expressive-code {
             margin: 0.25rem 0 0;
+
+            /* A card has no room to spare for line numbers and the language badge */
+            .gutter, [data-language]:before {
+                display: none;
+            }
         }
     }
 }
@@ -370,11 +380,11 @@
         p {
             margin: 0;
         }
-    }
 
-    .vb-point {
-        margin-top: auto;
-        padding-top: 0.625rem;
+        .vb-point {
+            margin-top: auto;
+            padding-top: 0.625rem;
+        }
     }
 }
 
