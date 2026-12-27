@@ -1,0 +1,3 @@
+# What a post responds to: :::read
+tones = ["blue"]
+title = "What I read"  # when the block has no [Title] of its own
