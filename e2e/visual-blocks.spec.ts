@@ -182,7 +182,9 @@ test("a prompt wraps, and the copy button gives its lines back", async ({
 	test.skip(browserName !== "chromium", "only Chromium lets a test read it");
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.goto(examples);
-	const prompt = page.locator("figure.frame", { hasText: "review queue" });
+	const prompt = page.locator("figure.frame", {
+		hasText: "what are we waiting for",
+	});
 	await prompt.first().hover();
 	await prompt.first().locator(".copy-btn").click();
 	const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -193,6 +195,9 @@ test("a prompt wraps, and the copy button gives its lines back", async ({
 		.locator("pre")
 		.evaluate((box) => box.scrollWidth <= box.clientWidth + 1);
 	expect(fits).toBe(true);
+	await expect(prompt.first().locator(".prompt-blank")).toHaveText(
+		"<your review queue>",
+	);
 });
 
 test.describe("without JavaScript", () => {
@@ -222,4 +227,19 @@ test("the feed holds the data as plain tables and lists", async ({
 	expect(feed).not.toMatch(
 		new RegExp(`:::(${Object.keys(blocks).join("|")})(\\[|\\n)`),
 	);
+});
+
+test("a folded table opens under its title and shows its rows", async ({
+	page,
+}) => {
+	await page.goto(examples);
+	const table = page.locator(".vb-table:has(.vb-fold)");
+	const row = table.locator("tbody tr").last();
+	await expect(table.locator("summary")).toHaveText(/Every folder.*5/);
+	await expect(row).toBeHidden();
+	await table.locator("summary").focus();
+	await page.keyboard.press("Enter");
+	await expect(row).toBeVisible();
+	await table.locator("summary").click();
+	await expect(row).toBeHidden();
 });

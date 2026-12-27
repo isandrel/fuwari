@@ -2,11 +2,13 @@
 
 **Reader:** an engineer who gives the page two minutes. Write in English, in the first person, in plain words.
 
-## Two kinds of post
+## What a post holds
+
+The layout of each kind is in the skill, under "Whose thought it is".
 
 **Own project.** Cover, in this order: the problem, the constraint, what was tried, the numbers, what broke, what I would change.
 
-**A view on someone else's work.** Five parts:
+**Reading notes, a view on someone else's work.** Five parts:
 
 1. My conclusion, in one sentence.
 2. What the original says, in my own words, with its link, date and authors. Quote a sentence or two at most.
@@ -27,6 +29,7 @@ Aim for about two project posts for each view post. An experiment can be a follo
 5. The owner could defend every claim in a long conversation with an expert.
 6. Comparisons, flows and numbers are shown in a visual, not told in long prose.
 7. It does not read like generated text: no filler, no list of generic tips.
+8. The title or the first two sentences hold a claim of the owner, and a reader can tell it from what the sources say.
 
 ## Confidentiality check
 

@@ -5,12 +5,17 @@ description: "Once an answer can look like anything, the buttons around it must 
 image: ""
 tags: [GenAI, AI, Generative UI, UX]
 category: "Development"
+kind: idea
 draft: false
 lang: "en"
 ---
 
-Once an answer can look like anything, nothing around it may move. People can
-take one surprise on a screen, and an AI product should spend it on the answer.
+:::claim
+Once an answer can look like anything, nothing around it may move.
+:::
+
+People can take one surprise on a screen, and an AI product should spend it on the
+answer.
 
 ChatGPT spent it well at first. In October, its answers
 [began to take any shape](https://openai.com/index/gpt-6-for-everyone/). Then came a
@@ -61,20 +66,15 @@ to know it first.
 
 ### The best objection
 
-A redesign usually annoys people at first. In
-[a reader poll by Android Authority](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/)
-on this one, 70% said they hate it and switched back, but I would guess that
-annoyed readers are more likely to vote. OpenAI removed the button to make the app
-simpler, and some users like the cleaner look. By spring, the anger may be gone.
+:::cards{columns=1}
+- **A redesign usually annoys people at first, and then they get used to it**
 
-That is fair, and I still disagree. [Lell Blog](https://lell.blog/posts/chatgpt-hid-new-chat/)
-has argued that the new app is tidier, not simpler. My reason is a different one.
-In an app that always looks the same, hiding a button can work, because people
-learn its new place once. Here, the rest of the screen has just stopped looking
-the same. The few buttons that stay put are now all that people can know by heart.
+  In [a reader poll by Android Authority](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/) on this one, 70% said they hate it and switched back, but I would guess that annoyed readers are more likely to vote. OpenAI removed the button to make the app simpler, and some users like the cleaner look. By spring, the anger may be gone.
 
-OpenAI may not be sure either. The article by Android Authority says Bleuel hinted
-that the button may come back.
+  That is fair, and I still disagree. [Lell Blog](https://lell.blog/posts/chatgpt-hid-new-chat/) has argued that the new app is tidier, not simpler. My reason is a different one. In an app that always looks the same, hiding a button can work, because people learn its new place once. Here, the rest of the screen has just stopped looking the same. The few buttons that stay put are now all that people can know by heart.
+
+  OpenAI may not be sure either. The article by Android Authority says Bleuel hinted that the button may come back.
+:::
 
 ## Two things inside the answer must stay put too
 
@@ -165,7 +165,7 @@ learn again.
 The first one checks an interface that you already have. Give it to a coding
 agent in your repository, or to a chat with a few screenshots.
 
-```text title="Find the wrong surprises" showLineNumbers=false
+```prompt title="Prompt: find the wrong surprises"
 Review the AI interface in the attached screenshots or code. My rule: only the answer may surprise people. Find what else can.
 
 Check five points:
@@ -175,7 +175,7 @@ Check five points:
 4. Parts: every component looks right with no options set, so any two answers look related.
 5. Order: each answer starts with its conclusion.
 
-For each problem, give the place, what you saw, whom it hurts and the smallest fix. Mark what you infer. If a point cannot be checked from what you have, write "not checked" and say what you need.
+For each problem, give the place, what you saw, whom it hurts and the smallest fix. List only problems that you can point to in the material, without guessing about the rest. If a point holds, say so in a few words. An empty table is a good result. If a point cannot be checked from what you have, write "not checked" and say what you need.
 
 Return one table with at most seven problems, ranked by how many people meet the problem and how badly it stops them. Do not praise the interface and do not suggest a redesign.
 ```
@@ -183,7 +183,7 @@ Return one table with at most seven problems, ranked by how many people meet the
 The second one goes into the system prompt of your own product. Change the
 shapes to those that your app can draw.
 
-```text title="Let the answer take the right shape" showLineNumbers=false
+```prompt title="Prompt: let the answer take the right shape"
 Choose the shape of each answer by the question:
 - One fact: one sentence.
 - Two to four things compared: your pick in one sentence, then one table with a column for each thing.

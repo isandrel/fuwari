@@ -53,6 +53,16 @@ const link = element
 	})
 	.strict();
 
+const kind = z
+	.object({
+		label: z.string(),
+		icon: z.string(),
+		tone: z.string(),
+		opens: z.string(),
+		without: z.array(z.string()),
+	})
+	.strict();
+
 const schema = z
 	.object({
 		tones: z.record(tone),
@@ -74,11 +84,13 @@ const schema = z
 		admonition,
 		github: element.strict(),
 		link,
+		kinds: z.record(kind),
 		code: z
 			.object({
 				radius: z.string(),
 				"font-size": z.string(),
 				"line-height": z.string(),
+				prompt: z.object({ tone: z.string() }).strict(),
 				marks: z
 					.object({ del: z.number(), ins: z.number(), mark: z.number() })
 					.strict(),
@@ -153,6 +165,9 @@ export function readDesign(layers: Layer[]): Design {
 		checkTones(sectionOf(design, name).tones ?? [], name, "tones");
 	for (const [type, name] of Object.entries(data.admonition.types))
 		checkTones([name], "admonition", "types", type);
+	checkTones([data.code.prompt.tone], "code", "prompt", "tone");
+	for (const [name, { tone }] of Object.entries(data.kinds))
+		checkTones([tone], "kinds", name, "tone");
 	for (const [shape, name] of Object.entries(data.diagram.shapes))
 		checkTones([name], "diagram", "shapes", shape);
 	return design;
@@ -188,12 +203,24 @@ export function loadDesign(folders = ["config/default", "config/site"]) {
 	);
 }
 
+/** The kind of a post, by the `kind` of its front matter. */
+export function kindOf(design: Design, name: string) {
+	const kind = Object.hasOwn(design.kinds, name) && design.kinds[name];
+	if (!kind)
+		throw new Error(
+			`no kind of post is called "${name}"; there are ${Object.keys(design.kinds).join(", ")}`,
+		);
+	return { name, ...kind };
+}
+
 /** What a post sets under `design` in its front matter. */
 export function readFrontMatter(place: string, file: VFile): Layer {
 	const from = `${place}, design in the front matter`;
 	const values: unknown = file.data.astro?.frontmatter?.design ?? {};
 	if (!isTable(values)) throw new Error(`${from}: must hold sections`);
-	const shared = ["tones", "colors", "code"].find((name) => name in values);
+	const shared = ["tones", "colors", "code", "kinds"].find(
+		(name) => name in values,
+	);
 	if (shared)
 		throw new Error(
 			`${from}: ${shared}: only for the whole site, in config/site`,

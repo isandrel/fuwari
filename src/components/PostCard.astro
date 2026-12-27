@@ -6,6 +6,7 @@ import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 import { getDir } from "../utils/url-utils";
 import ImageWrapper from "./misc/ImageWrapper.astro";
+import PostKind from "./PostKind.astro";
 import PostMetadata from "./PostMeta.astro";
 
 interface Props {
@@ -66,6 +67,7 @@ const { remarkPluginFrontmatter } = await entry.render();
 
         <!-- word count, read time and page views -->
         <div class="text-sm text-black/60 dark:text-white/60 flex gap-2 transition items-center flex-wrap mt-2" data-post-slug={entry.slug}>
+            <PostKind name={entry.data.kind} />
             <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] border border-black/5 dark:border-white/10">
                 <Icon name="material-symbols:notes-rounded" class="text-sm text-[var(--primary)]" />
                 <span>{remarkPluginFrontmatter.words} {i18n(remarkPluginFrontmatter.words === 1 ? I18nKey.wordCount : I18nKey.wordsCount)}</span>

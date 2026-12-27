@@ -31,6 +31,41 @@ The few points a hurried reader should leave with, near the top of the post.
 :::
 ````
 
+## What I read
+
+What a post responds to, at the top of a post of the kind `reading`: the title with its link in bold, the author and the date, then their point in a sentence or two. The card has no color, because what stands in it is somebody else's.
+
+:::read
+- **[Example Report: Why Work Waits](https://example.com/report)** Ada Example and Ben Sample, January 2026
+
+  Most of the waiting came from handovers, not from the work itself.
+- **[Example Essay: One Thing at a Time](https://example.com/essay)** Example Collective, 2025
+
+  Teams should finish one item before they start the next.
+:::
+
+````markdown
+:::read
+- **[Example Report: Why Work Waits](https://example.com/report)** Ada Example and Ben Sample, January 2026
+
+  Most of the waiting came from handovers, not from the work itself.
+:::
+````
+
+## Claim
+
+The one sentence that a post of the kind `idea` argues for, at its top.
+
+:::claim
+A team that measures how busy people are will get busy people, and not finished work.
+:::
+
+````markdown
+:::claim
+A team that measures how busy people are will get busy people, and not finished work.
+:::
+````
+
 ## Stats
 
 Two to four separate findings. The bold start of every item becomes the large figure, so it can be a number or a few words.
@@ -513,6 +548,26 @@ Press a column name to sort.
 :::
 ````
 
+A long table that only some readers need folds under its title. The number is the count of its rows:
+
+:::table[Every folder, one by one]{fold=true}
+| Folder | Files | Size | Last change |
+| --- | --- | --- | --- |
+| Handover log | 38 | 2.4 MB | 2026-11-02 |
+| Archive | 1,204 | 310 MB | 2025-06-30 |
+| Queue notes | 9 | 0.1 MB | 2026-12-19 |
+| Drafts | 57 | 4.8 MB | 2026-12-20 |
+| Templates | 12 | 0.6 MB | 2026-08-14 |
+:::
+
+````markdown
+:::table[Every folder, one by one]{fold=true}
+| Folder | Files | Size | Last change |
+| --- | --- | --- | --- |
+| Handover log | 38 | 2.4 MB | 2026-11-02 |
+:::
+````
+
 :::note
 A note, from `:::note` or `> [!NOTE]`.
 :::
@@ -569,10 +624,10 @@ Most of the waiting came from [handovers](https://example.com/study).
 
 ## Prompts to copy
 
-A prompt or a checklist for the reader goes in a `text` fence with a title and without line numbers. Long lines wrap, also on a phone, and the copy button gives them back as they were written:
+A prompt or a checklist for the reader goes in a `prompt` fence with a title. Long lines wrap, also on a phone, and the copy button gives them back as they were written. What stands in `<angle brackets>` is marked as a part to fill in.
 
-```text title="Prompt" showLineNumbers=false
-Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+```prompt title="Prompt: what are we waiting for?"
+Read the last ten items in <your review queue>. For each one, say in one line what it waits for: a person, a check, or a decision.
 
 - Name the item and the day it was opened.
 - Do not change or close anything.
@@ -580,8 +635,8 @@ Read the last ten items in our review queue. For each one, say in one line what 
 ```
 
 ````markdown
-```text title="Prompt" showLineNumbers=false
-Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+```prompt title="Prompt: what are we waiting for?"
+Read the last ten items in <your review queue>. For each one, say in one line what it waits for: a person, a check, or a decision.
 ```
 ````
 

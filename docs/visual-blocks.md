@@ -20,9 +20,11 @@ A paragraph after the data is the caption. Name the source here.
 
 | Block | Shows | Holds |
 | --- | --- | --- |
+| `read` | What a post responds to, at its top. See [Kinds of post](#kinds-of-post) | `- **[Title](https://…)** author, date`, then their point |
+| `claim` | The one sentence that a post argues for, at its top | One paragraph |
 | `takeaways` | The few points to leave with. Needs a title | `- One point` |
 | `stats` | Two to four separate findings | `- **40% lower** what it means` |
-| `bars` | Amounts to compare, with a range if known | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
+| `bars` | Amounts to compare, with a range if known. A row without a value starts a group, so pairs stand together | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
 | `split` | The parts of one whole | `\| Part \| Share \|`, and optionally `\| Note \|` |
 | `funnel` | How many are left after each step | `\| Step \| Count \|` |
 | `cards` | Two to four things side by side, or code before and after | `- **Name** what it is` |
@@ -55,6 +57,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `theme/sizes.toml` | Spacing, corners, height of bars, size of text |
 | `theme/motion.toml` | What moves, and how fast |
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
+| `posts/kinds.toml` | The kinds of post: name, icon and color, and the block each opens with |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
 | `elements/table.toml` | Every table of a post |
 | `elements/admonition.toml` | Notes: a tone for each type |
@@ -93,7 +96,7 @@ design:
     tones: [violet, rose]
 ```
 
-This takes every section except `tones` and `colors`, which are for the whole site.
+This takes every section except `tones`, `colors`, `code` and `kinds`, which are for the whole site.
 
 ### For one block
 
@@ -141,6 +144,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `cards` | `min-width` | `"13rem"` | Narrowest card before the row breaks |
 | `cards` | `code-min-width` | `"18rem"` | The same when a card holds code |
 | `cards` | `columns` | `0` | Cards in a row when there is room. `0` fits as many as the width allows, and four go two by two |
+| `claim` | `tones` | `["blue"]` | Not visible: the sentence has the color of a heading |
+| `claim` | `name` | `"1.375rem"` | Overrides the size above |
 | `compare` | `tones` | `["blue", "amber"]` | One for each column |
 | `compare` | `name` | `"1.0625rem"` | Overrides the size above |
 | `compare` | `figure` | `"1.875rem"` | Text: the values of the first row |
@@ -149,6 +154,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `funnel` | `bar` | `"1.25rem"` | Overrides the size above |
 | `funnel` | `share-digits` | `2` | Significant digits of the share between two steps. The number format follows `siteConfig.lang` |
 | `funnel` | `share-prefix` | `"↓ "` | Before that share |
+| `read` | `tones` | `["blue"]` | Not visible: the card has an outline and no color |
+| `read` | `title` | `"What I read"` | When the block has no title of its own |
 | `references` | `tones` | `["blue"]` | Under the pointer |
 | `references` | `title` | `"References"` | When the block has no title of its own |
 | `references` | `more` | `"Further reading"` | Over the sources that the text does not link |
@@ -180,6 +187,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `table` | `padding` | `"0.625rem 0.875rem"` | Inside a cell |
 | `table` | `pin` | `true` | The first column stays while a wide table scrolls |
 | `table` | `sortable` | `false` | A press on a column name sorts the rows |
+| `table` | `fold` | `false` | Closed under its title, with the count of its rows. Needs a title |
 | `admonition` | `types` | `note` blue, `tip` cyan, `important` violet, `warning` amber, `caution` rose | The tone of each type |
 | `admonition` | `padding` | `"0.875rem 1.125rem 0.875rem 1.5rem"` | Inside a note |
 | `github` | `tones` | `["blue"]` | Color of the card |
@@ -192,7 +200,18 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `link` | `mentions` | `true`, on this site `false` | The posts that link to a post are listed at its end |
 | `link` | `mentions-title` | `"Mentioned in"` | Over them |
 | `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
+| `code` | `prompt.tone` | `"amber"` | A part of a prompt that the reader fills in |
 | `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
+
+`posts/kinds.toml` has one table for each kind, by the name that the front matter uses:
+
+| Key | `reading` | `idea` | What it does |
+| --- | --- | --- | --- |
+| `label` | `"Reading notes"` | `"My take"` | The words beside the length of the post |
+| `icon` | `"menu-book-outline-rounded"` | `"lightbulb-outline-rounded"` | A name from [Material Symbols](https://icon-sets.iconify.design/material-symbols/) |
+| `tone` | `"blue"` | `"amber"` | Color of both |
+| `opens` | `"read"` | `"claim"` | The block that must stand first |
+| `without` | `["claim"]` | `["read", "references"]` | Blocks that stop the build |
 
 Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four that blocks use are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
 
@@ -234,6 +253,22 @@ These touch files of the theme, so look here after an update from upstream Fuwar
 
 All styles are in `src/styles/visual-blocks.css`.
 
+## Kinds of post
+
+`kind` in the front matter says what a post is. Its name shows beside the length of the post, on the post and in the lists, and as an icon in the archive.
+
+| | `kind: reading` | `kind: idea` |
+| --- | --- | --- |
+| For | I read something, understood it, and have my own view of it | A thought of my own |
+| Opens with | `:::read`: what I read, and their point | `:::claim`: the sentence I argue for |
+| Then | `:::takeaways[My reading]`, then the post | Argument, example, drawing, objection |
+| Sources | `:::references` at the end | Few, linked in the sentence. No list |
+| Example | `src/content/posts/example-reading-notes.md` | `src/content/posts/example-my-take.md` |
+
+A post without `kind`, such as a guide, looks as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
+
+`src/components/PostKind.astro` draws the label. These files of the theme show it: `src/components/PostCard.astro`, `src/components/ArchivePanel.svelte`, `src/pages/archive.astro` and `src/pages/posts/[...slug].astro`.
+
 ## Sources and links between posts
 
 Link the words of the text to the source, and put one list at the end:
@@ -264,15 +299,15 @@ The files are `references.ts` (the list), `links.ts` (numbers, checks and the ca
 
 ## Prompts to copy
 
-A `text` fence is enough, also for a longer prompt: lines wrap to the width of the screen, and the copy button returns them as they were written.
+A `prompt` fence holds a prompt or a checklist that the reader copies. Lines wrap to the width of the screen, the copy button returns them as they were written, and `<angle brackets>` mark what the reader fills in.
 
 ````markdown
-```text title="Prompt" showLineNumbers=false
-Read AGENTS.md. For each rule, name the file that proves it is still true.
+```prompt title="Prompt: find the stale rules"
+Read AGENTS.md in <your repository>. For each rule, name the file that proves it is still true.
 ```
 ````
 
-`collapse={8-20}` folds lines of a very long one. Corners and size of text are in `config/default/elements/code.toml`.
+The color of the blanks is `prompt.tone` in `config/default/elements/code.toml`. `collapse={8-20}` folds lines of a very long one. The code is in `src/plugins/expressive-code/prompt.ts`.
 
 ## Diagrams
 
@@ -308,7 +343,7 @@ The caption. Say here that it is a mock-up, and what to try.
 The title is required, and screen readers read it as the name of the figure. The file goes into the page when the site is built, in a [declarative shadow root](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode). Compared with an `iframe`, it is as tall as its content from the start, follows the light and dark mode without a script, loads nothing extra and works without JavaScript. Its styles stay inside, and those of the blog stay outside, so class names and ids can be short.
 
 - Start from [`src/embeds/example.html`](../src/embeds/example.html): a `<style>` and one `<div class="frame">`. `src/embeds/base.css` comes before every sample and holds the colors (`--ink`, `--muted`, `--line`, `--surface`, `--tint`, `--accent`), the frame, a row of choices (`.switch`) and two things side by side (`.columns`).
-- A sample has no script. Radio buttons and checkboxes with `:has(:checked)` show and hide its parts, so touch and keyboard work by themselves. When the parts differ in height, use `visibility: hidden` and not `display: none`, so the text below does not jump.
+- A sample has no script. Radio buttons and checkboxes with `:has(:checked)` show and hide its parts, so touch and keyboard work by themselves. Write each selector in full: Safari does not notice a change under a rule that is nested in `:has()`. When the parts differ in height, use `visibility: hidden` and not `display: none`, so the text below does not jump.
 - Follow the width of the sample, not of the window: `@container (min-width: 32rem)`.
 - Scripts, pictures, frames and addresses of other sites stop the build.
 - The feed gets the title and the caption.
