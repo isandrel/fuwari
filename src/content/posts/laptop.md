@@ -21,7 +21,7 @@ I'm running a **MacBook Pro (14-inch, 2024)** with the **Apple M4 Max** chip.
 | Spec              | Value                                     |
 | ----------------- | ----------------------------------------- |
 | **OS**            | macOS Sequoia 15.7.4 (24G503) arm64       |
-| **Host**          | MacBook Pro (14-inch, 2024, Three Thund)  |
+| **Host**          | MacBook Pro (14-inch, 2024)               |
 | **Kernel**        | Darwin 24.6.0                             |
 | **Packages**      | 208 (brew), 54 (brew-cask)                |
 | **Shell**         | zsh 5.9                                   |
