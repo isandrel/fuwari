@@ -317,18 +317,13 @@ git diff -- skills-lock.json
 Re-run the catalog listing when a workflow refers to a skill you do not have. Install
 that skill and its companions explicitly with the space-separated `--skill` form.
 
-## References
-
-### Matt Pocock's collection
-
+:::references
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 - [Promoted catalog and installation guide](https://github.com/mattpocock/skills/blob/main/README.md)
 - [In-progress skills](https://github.com/mattpocock/skills/blob/main/skills/in-progress/README.md)
 - [Repository setup skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills)
-
-### Installer
-
 - [vercel-labs/skills](https://github.com/vercel-labs/skills)
 - [`--skill=<name>` installer issue](https://github.com/vercel-labs/skills/issues/2039)
+:::
 
 *Updated on December 27, 2026: three skills moved to Engineering, three beta skills are new, `resolving-merge-conflicts` and `setup-pre-commit` are gone, and `CONTEXT.md` is now `GLOSSARY.md`.*

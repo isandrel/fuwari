@@ -1271,10 +1271,7 @@ wrangler email routing rules get "$ROOT_DOMAIN" catch-all
 
 Confirm that no old provider MX records remain, then inspect the Worker error tail.
 
-## References
-
-### Project documentation
-
+:::references
 - [cloudflare_temp_email upstream repository](https://github.com/dreamhunter2333/cloudflare_temp_email)
 - [Official Temp Mail documentation](https://temp-mail-docs.awsl.uk/en/)
 - [Official quick start](https://temp-mail-docs.awsl.uk/en/guide/quick-start.html)
@@ -1283,9 +1280,6 @@ Confirm that no old provider MX records remain, then inspect the Worker error ta
 - [Official GitHub Actions auto-update guide](https://temp-mail-docs.awsl.uk/en/guide/actions/auto-update)
 - [Official Worker variable reference](https://temp-mail-docs.awsl.uk/en/guide/worker-vars)
 - [Official troubleshooting FAQ](https://temp-mail-docs.awsl.uk/en/guide/common-issues)
-
-### Cloudflare platform
-
 - [Cloudflare D1 Wrangler commands](https://developers.cloudflare.com/d1/wrangler-commands/)
 - [Cloudflare Workers secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 - [Cloudflare Workers permissions](https://developers.cloudflare.com/workers/authorization/workers/)
@@ -1294,18 +1288,13 @@ Confirm that no old provider MX records remain, then inspect the Worker error ta
 - [Cloudflare catch-all update API](https://developers.cloudflare.com/api/resources/email_routing/subresources/rules/subresources/catch_alls/methods/update/)
 - [Cloudflare Email Service domain configuration](https://developers.cloudflare.com/email-service/configuration/domains/)
 - [Cloudflare Email Routing rules](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/)
-
-### GitHub Actions
-
 - [GitHub CLI: `gh secret set`](https://cli.github.com/manual/gh_secret_set)
 - [GitHub CLI: `gh workflow`](https://cli.github.com/manual/gh_workflow)
 - [GitHub Actions workflow cancellation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/cancel-a-workflow-run)
-
-### Tooling
-
 - [Homebrew `cloudflare-wrangler` formula](https://formulae.brew.sh/formula/cloudflare-wrangler)
 - [Wrangler installation](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
 - [Wrangler login, keyring, and logout](https://developers.cloudflare.com/workers/wrangler/commands/general/)
 - [mise Bun support](https://mise.jdx.dev/lang/bun.html)
+:::
 
 *Updated on December 27, 2026: added the token for upstream syncs that change workflow files.*

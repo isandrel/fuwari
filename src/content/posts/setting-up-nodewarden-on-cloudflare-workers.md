@@ -136,7 +136,8 @@ quick-deploy path does not ask you to upload SQL manually.
 The build command runs at build time; `JWT_SECRET` belongs in the Worker's
 **runtime** Variables and Secrets, not in a build variable or a GitHub file.
 Cloudflare manages the build token for its Git connection. This route does not
-require a separate GitHub Actions deployment workflow.
+require a [separate GitHub Actions deployment
+workflow](/posts/deploy-cloudflare-temp-email-with-github-actions/).
 
 ## Using the CLI
 
@@ -330,20 +331,15 @@ deliberate production configuration change rather than an assumed feature.
   checked for this article calls `wrangler deploy` directly and has no
   `ensure-d1.cjs`; its D1 binding has no checked-in database ID.
 
-## References
-
-### Project documentation
-
+:::references
 - [NodeWarden README and deployment commands](https://github.com/shuaiplus/NodeWarden#readme)
 - [NodeWarden Quick Start](https://nodewarden.app/guide/quick-start)
 - [NodeWarden configuration and secret lifecycle](https://nodewarden.app/guide/deployment/configuration)
 - [NodeWarden backup scope](https://nodewarden.app/guide/backup/scope)
-
-### GitHub and Cloudflare
-
 - [GitHub: fork a repository](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
 - [GitHub: sync a fork](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork)
 - [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
 - [Cloudflare Wrangler automatic provisioning](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning)
 - [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 - [Bitwarden client server selection](https://bitwarden.com/help/change-client-environment/)
+:::

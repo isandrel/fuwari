@@ -112,8 +112,7 @@ Treat the paths in this post as typical entry points, not universal truth, unles
 
 MCP support also varies in practice. In some tools it is a first-class part of the product. In others it is only one extension path among several.
 
-## Further Reading
-
+:::references
 - [Grok Build Docs](https://docs.grok.com/build)
 - [Devin Desktop Docs](https://docs.devin.ai/desktop)
 - [Claude Code Docs](https://code.claude.com/docs/)
@@ -121,5 +120,6 @@ MCP support also varies in practice. In some tools it is a first-class part of t
 - [Continue Docs](https://docs.continue.dev)
 - [OpenCode Docs](https://opencode.ai/docs/)
 - [Codex CLI Getting Started](https://help.openai.com/en/articles/11096431)
+:::
 
 *Updated on December 27, 2026: new names for Cursor and Windsurf, end dates for Gemini Code Assist, Cody and Amazon Q Developer, Antigravity CLI in place of Gemini CLI, and corrected paths for OpenCode, Codex and Continue. Supermaven is gone from the list, because its makers [announced its end in November 2025](https://supermaven.com/blog/sunsetting-supermaven).*
