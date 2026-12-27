@@ -3,6 +3,7 @@ import { cards } from "./cards";
 import { compare } from "./compare";
 import type { Block } from "./define";
 import { funnel } from "./funnel";
+import { references } from "./references";
 import { split } from "./split";
 import { stats } from "./stats";
 import { steps } from "./steps";
@@ -16,6 +17,7 @@ export const blocks: Record<string, Block> = {
 	cards,
 	compare,
 	funnel,
+	references,
 	split,
 	stats,
 	steps,

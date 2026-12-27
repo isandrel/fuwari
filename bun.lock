@@ -6,6 +6,7 @@
       "name": "fuwari",
       "dependencies": {
         "@astrojs/check": "^0.9.6",
+        "@astrojs/markdown-remark": "6.3.7",
         "@astrojs/rss": "^4.0.14",
         "@astrojs/sitemap": "^3.6.0",
         "@astrojs/svelte": "7.2.3",
@@ -54,7 +55,6 @@
         "unist-util-visit": "^5.0.0",
       },
       "devDependencies": {
-        "@astrojs/markdown-remark": "6.3.7",
         "@astrojs/ts-plugin": "^1.10.6",
         "@biomejs/biome": "2.2.5",
         "@playwright/test": "^1.66.1",

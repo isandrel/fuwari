@@ -155,7 +155,7 @@ const drawn = '.mermaid[data-live="drawn"] > svg';
 function weakestContrast(page: Page) {
 	return page
 		.locator(
-			".markdown-content a:not(.no-styling, .anchor), .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
+			".markdown-content a:not(.no-styling, .anchor), .vb-cite a, .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
 		)
 		.evaluateAll((texts) => {
 			const context = Object.assign(document.createElement("canvas"), {

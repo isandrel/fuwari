@@ -535,6 +535,46 @@ Something with a cost, here in another color: `:::caution{tone="violet"}`.
 
 ::github{repo="isandrel/fuwari"}
 
+## Sources
+
+Link the words of the text to the source, as in any Markdown. `:::references` at the end of the post holds one list of links, each with the title of its source, and does the rest:
+
+- Every link to a listed source gets a small number. A press on it, or a pointer that rests on it, shows the title and the site, with a way to the list.
+- The list is closed until a reader opens it. It follows the order of the text, and an arrow leads back to each place. A source that the text does not link stands under "Further reading".
+
+A link to one section of a listed page counts as well, such as [the method of the study](https://example.com/study#method). The list of this page is at its end.
+
+````markdown
+Most of the waiting came from [handovers](https://example.com/study).
+
+:::references
+- [Example Study: Where the Waiting Comes From](https://example.com/study)
+- [Example Handbook](https://example.com/handbook)
+:::
+````
+
+## Prompts to copy
+
+A prompt or a checklist for the reader goes in a `text` fence with a title and without line numbers. Long lines wrap, also on a phone, and the copy button gives them back as they were written:
+
+```text title="Prompt" showLineNumbers=false
+Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+
+- Name the item and the day it was opened.
+- Do not change or close anything.
+- If you cannot tell, write "unknown" and what you would need to see.
+```
+
+````markdown
+```text title="Prompt" showLineNumbers=false
+Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+```
+````
+
+## Links between posts
+
+A link to another post is written with its address, as in [the example of code blocks](/posts/expressive-code/). A pointer or the Tab key shows its title, description and date. A link to a section of the same post is written with `#`, as in [Tables and notes](#tables-and-notes). A post, a draft or a section that is not there stops the build.
+
 ## Flows and small edits
 
 Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. Draw it from top to bottom (`TB`), so it fits a phone. It is drawn again when the screen turns, and a wide one can be zoomed.
@@ -552,3 +592,10 @@ flowchart TB
 ```
 
 For a small edit inside one piece of code, mark the lines with `del` and `ins`, as in [Expressive Code Example](/posts/expressive-code/).
+
+:::references
+- [Example Survey: Fourteen Teams and One Short Rule](https://example.com/survey)
+- [Example Handbook](https://example.com/handbook), a source that the text does not link
+- [Example Study: Where the Waiting Comes From](https://example.com/study)
+- [Visual blocks](https://github.com/isandrel/fuwari/blob/main/docs/visual-blocks.md), the guide of this repository
+:::
