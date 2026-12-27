@@ -46,4 +46,8 @@ jobs:
         run: bun run check:analytics
 
       - name: Check that the deploy shows at once
-        run: bun run check:cache
+        # Cloudflare stops this machine as a bot at the site's own address, and not at the
+        # address of the project, which serves the same deploy.
+        run: |
+          bun run check:cache
+          bun run check:cache https://isandrel-blog.pages.dev
