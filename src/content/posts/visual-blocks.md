@@ -31,27 +31,6 @@ The few points a hurried reader should leave with, near the top of the post.
 :::
 ````
 
-## What I read
-
-What a post responds to, at the top of a post of the kind `reading`: the title with its link in bold, the author and the date, then their point in a sentence or two. The card has no color, because what stands in it is somebody else's.
-
-:::read
-- **[Example Report: Why Work Waits](https://example.com/report)** Ada Example and Ben Sample, January 2026
-
-  Most of the waiting came from handovers, not from the work itself.
-- **[Example Essay: One Thing at a Time](https://example.com/essay)** Example Collective, 2025
-
-  Teams should finish one item before they start the next.
-:::
-
-````markdown
-:::read
-- **[Example Report: Why Work Waits](https://example.com/report)** Ada Example and Ben Sample, January 2026
-
-  Most of the waiting came from handovers, not from the work itself.
-:::
-````
-
 ## Claim
 
 The one sentence that a post of the kind `idea` argues for, at its top.

@@ -14,12 +14,6 @@ lang: "en"
 
 Notes on a study of where work waits in a team, with one step to try.
 
-:::read
-- **[Example Study: Where the Waiting Comes From](https://example.com/study)** Ada Example and Ben Sample, January 2026
-
-  Most of the waiting came from handovers between teams. They suggest fewer handovers.
-:::
-
 :::takeaways[My reading]
 - The study shows where work waits. It does not show that fewer handovers would shorten the wait.
 - I would first give each handover one owner, because that is cheaper to try and to undo.
@@ -51,5 +45,5 @@ List the items in <your board> that changed teams in the last two weeks. For eac
 ```
 
 :::references
-- [Example Study: Where the Waiting Comes From](https://example.com/study)
+- [Example Study: Where the Waiting Comes From](https://example.com/study), Ada Example and Ben Sample, January 2026
 :::

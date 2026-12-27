@@ -20,7 +20,6 @@ A paragraph after the data is the caption. Name the source here.
 
 | Block | Shows | Holds |
 | --- | --- | --- |
-| `read` | What a post responds to, at its top. See [Kinds of post](#kinds-of-post) | `- **[Title](https://…)** author, date`, then their point |
 | `claim` | The one sentence that a post argues for, at its top | One paragraph |
 | `takeaways` | The few points to leave with. Needs a title | `- One point` |
 | `stats` | Two to four separate findings | `- **40% lower** what it means` |
@@ -57,7 +56,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `theme/sizes.toml` | Spacing, corners, height of bars, size of text |
 | `theme/motion.toml` | What moves, and how fast |
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
-| `posts/kinds.toml` | The kinds of post: name, icon and color, and the block each opens with |
+| `posts/kinds.toml` | The kinds of post: name, icon and color, and the blocks it needs or goes without |
 | `posts/markdown.toml` | Posts as Markdown. See [Markdown for AI tools](markdown-for-ai.md) |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
 | `elements/table.toml` | Every table of a post |
@@ -155,8 +154,6 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `funnel` | `bar` | `"1.25rem"` | Overrides the size above |
 | `funnel` | `share-digits` | `2` | Significant digits of the share between two steps. The number format follows `siteConfig.lang` |
 | `funnel` | `share-prefix` | `"↓ "` | Before that share |
-| `read` | `tones` | `["blue"]` | Not visible: the card has an outline and no color |
-| `read` | `title` | `"What I read"` | When the block has no title of its own |
 | `references` | `tones` | `["blue"]` | Under the pointer |
 | `references` | `title` | `"References"` | When the block has no title of its own |
 | `references` | `more` | `"Further reading"` | Over the sources that the text does not link |
@@ -211,9 +208,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `label` | `"Reading notes"` | `"My take"` | The words beside the length of the post |
 | `icon` | `"menu-book-outline-rounded"` | `"lightbulb-outline-rounded"` | A name from [Material Symbols](https://icon-sets.iconify.design/material-symbols/) |
 | `tone` | `"blue"` | `"amber"` | Color of both |
-| `opens` | `"read"` | `"claim"` | The block at the top |
-| `intro` | `1` | `0` | How many paragraphs may stand before that block |
-| `without` | `["claim"]` | `["read", "references"]` | Blocks that stop the build |
+| `opens` | | `"claim"` | The block at the very top, if the kind needs one |
+| `without` | `["claim"]` | `["references"]` | Blocks that stop the build |
 
 Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four that blocks use are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
 
@@ -262,12 +258,12 @@ All styles are in `src/styles/visual-blocks.css`.
 | | `kind: reading` | `kind: idea` |
 | --- | --- | --- |
 | For | Notes on one text or a few | A view of my own that I argue for |
-| Opens with | One or two sentences on what the post covers, if needed. Then `:::read`: what I read, and their point | `:::claim`: the sentence I argue for |
+| Opens with | One or two sentences on what the post covers | `:::claim`: the sentence I argue for |
 | Then | `:::takeaways[My reading]`, or `[In short]` without a view of my own, then the post | Argument, example, drawing, objection |
-| Sources | `:::references` at the end | Few, linked in the sentence. No list |
+| Sources | Named in the sentence that uses them. `:::references` at the end, with author and date | Few, linked in the sentence. No list |
 | Example | `src/content/posts/example-reading-notes.md` | `src/content/posts/example-my-take.md` |
 
-Most posts, such as explainers and guides, need no `kind` and look as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
+Most posts, such as explainers and guides, need no `kind` and look as before. The build stops when a post does not open with the block that its kind needs. A new kind needs only a table in `config/site/posts/kinds.toml`.
 
 `src/components/PostKind.astro` draws the label. These files of the theme show it: `src/components/PostCard.astro`, `src/components/ArchivePanel.svelte`, `src/pages/archive.astro` and `src/pages/posts/[...slug].astro`.
 

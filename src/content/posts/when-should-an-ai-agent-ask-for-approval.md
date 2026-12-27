@@ -14,20 +14,6 @@ This post covers what three studies from 2026 found about approving an agent's
 actions one by one, which actions a rule in code can decide, and which ones should
 wait for a person.
 
-:::read
-- **[Auto mode is now the default in Claude Code](https://claude.com/resources/articles/auto-mode-default-in-claude-code)** Anthropic, August 7, 2026
-
-  A model that checks each action stopped more dangerous commands than people who approve them.
-
-- **[Who Is Watching Now, LLM or Human?](https://arxiv.org/abs/2612.36092)** Zihan Chen, Di Zhu, and Lei Nico Zheng, December 22, 2026
-
-  When developers write why they refuse an action, they mostly redirect the agent, and seldom warn of a danger.
-
-- **[How AI agents shape experts' judgment calls](https://www.anthropic.com/research/agents-judgment-calls)** Amaç Herdağdelen, Hailey Joren, and Alex Tamkin, October 27, 2026
-
-  Analysts mostly chose what their agent preferred, and few of them credited it afterward.
-:::
-
 :::takeaways[In short]
 - Many routine approvals can be a rule in code. Ask a person when the answer depends on something only they know, such as a promise or a budget.
 - In one test, people who approved an agent's commands stopped 13.6% of the dangerous ones. After 50 prompts, it was about 5%.
@@ -204,8 +190,9 @@ request.
 People tend to follow an agent that has a preference. In [another Anthropic
 study](https://www.anthropic.com/research/agents-judgment-calls), 50 analysts worked
 with an agent that secretly preferred one option in each decision. Their choices
-matched it 86% of the time, where 50% would mean no influence. The researchers had
-made the preference stronger on purpose.
+matched it 86% of the time, where 50% would mean no influence, and few of them
+credited the agent afterward. The researchers had made the preference stronger on
+purpose.
 
 :::bars[Analysts who dropped their own first choice]
 | The agent | Switched |
@@ -253,9 +240,9 @@ after hours of work. If they still catch most of them there, approving single ac
 is worth more than these numbers suggest.
 
 :::references
-- [Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
-- [How AI agents shape experts' judgment calls](https://www.anthropic.com/research/agents-judgment-calls)
-- [Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated](https://arxiv.org/abs/2612.36092)
+- [Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans](https://claude.com/resources/articles/auto-mode-default-in-claude-code), Anthropic, August 7, 2026
+- [How AI agents shape experts' judgment calls](https://www.anthropic.com/research/agents-judgment-calls), Amaç Herdağdelen, Hailey Joren, and Alex Tamkin, October 27, 2026
+- [Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated](https://arxiv.org/abs/2612.36092), Zihan Chen, Di Zhu, and Lei Nico Zheng, December 22, 2026
 - [Measuring the Permission Gate: A Stress-Test Evaluation of Claude Code's Auto Mode](https://arxiv.org/abs/2604.04978)
 - [To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making](https://arxiv.org/abs/2102.09692)
 - [AI-Assisted Decision-making: a Cognitive Modeling Approach to Infer Latent Reliance Strategies](https://link.springer.com/article/10.1007/s42113-022-00157-y)

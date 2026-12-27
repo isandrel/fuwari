@@ -84,10 +84,10 @@ A post needs no opinion. A clear explanation is enough reason to publish.
 
 **Reading notes (`kind: reading`)**
 
-1. One paragraph of one or two sentences may come first and say what the post covers. Then `:::read` says what was read: title, author, date, link, and their point in one or two sentences. Everything in this card is theirs.
+1. One paragraph of one or two sentences says what the post covers. Do not open with a list or a card of what was read: the reader wants the point first. Name each source where its finding comes up, and put author and date in `:::references`.
 2. `:::takeaways[My reading]` says what the owner makes of it. When the owner has given no view, write `:::takeaways[In short]` with what the source shows.
 3. The rest explains the source: what it shows, what it does not show, and what a reader can do with it.
-4. `:::references` at the end.
+4. `:::references` at the end, each entry with author and date: `- [Title](https://…), Author, January 31, 2026`.
 
 **My take (`kind: idea`)**
 
@@ -101,7 +101,6 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 
 | The reader needs | Write | One line |
 |---|---|---|
-| What the post responds to, at the top of reading notes | `:::read` | `- **[Title](https://…)** author, date` |
 | The sentence that the post argues for, at the top of a take | `:::claim` | One paragraph |
 | The few points to leave with, at the top | `:::takeaways[Title]` | `- One point` |
 | Two to four separate findings | `:::stats[Title]` | `- **40% lower** what it means` |

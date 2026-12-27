@@ -58,8 +58,7 @@ const kind = z
 		label: z.string(),
 		icon: z.string(),
 		tone: z.string(),
-		opens: z.string(),
-		intro: z.number().int().min(0),
+		opens: z.string().optional(),
 		without: z.array(z.string()),
 	})
 	.strict();
