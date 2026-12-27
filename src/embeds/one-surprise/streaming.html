@@ -55,16 +55,14 @@
         background: var(--line);
     }
 
-    .frame:has([value="first"]:checked) .second,
-    .frame:has([value="first"]:checked) .third,
-    .frame:has([value="half"]:checked) .third {
-        > * {
-            visibility: hidden;
-        }
+    .frame:has([value="first"]:checked) .part label,
+    .frame:has([value="half"]:checked) .third label {
+        visibility: hidden;
+    }
 
-        &::after {
-            display: block;
-        }
+    .frame:has([value="first"]:checked) .part::after,
+    .frame:has([value="half"]:checked) .third::after {
+        display: block;
     }
 </style>
 <div class="frame">
@@ -78,8 +76,8 @@
         <h4>Packing for the Lake loop</h4>
         <p>Pack light. It takes an hour and a half.</p>
         <ul>
-            <li class="part second"><label><input type="checkbox">Water</label></li>
-            <li class="part second"><label><input type="checkbox">Map</label></li>
+            <li class="part"><label><input type="checkbox">Water</label></li>
+            <li class="part"><label><input type="checkbox">Map</label></li>
             <li class="part third"><label><input type="checkbox">Rain jacket</label></li>
             <li class="part third"><label><input type="checkbox">Something to eat</label></li>
         </ul>

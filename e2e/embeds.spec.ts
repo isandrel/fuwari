@@ -145,6 +145,21 @@ test("a tick stays while the rest of the answer arrives", async ({ page }) => {
 	expect((await answer.boundingBox())?.height).toBeCloseTo(height, 0);
 });
 
+test("each choice shows its own answer", async ({ page }) => {
+	await page.goto(post);
+	const phones = sample(page, "Find New chat three times");
+	const time = phones.getByText("That is the usual time for the loop.");
+	const list = phones.getByText("Pack light.");
+	for (const [choice, shown, hidden] of [
+		["2", list, time],
+		["3", time, list],
+	] as const) {
+		await phones.locator(".switch label", { hasText: choice }).click();
+		await expect(shown.first()).toBeVisible();
+		await expect(hidden.first()).toBeHidden();
+	}
+});
+
 test("the number of guests changes by keyboard", async ({ page }) => {
 	await page.goto(post);
 	const plans = sample(page, "Two lines, one number");
