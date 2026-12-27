@@ -53,7 +53,7 @@ Cards, stats and steps take one color each, in the order of `colors`, and start 
 | `hue` | Degrees from the theme color. `0` is the theme color, so a new `siteConfig.themeColor.hue` moves the whole palette |
 | `light`, `dark` | How light the bars are in each mode, from 0 to 1 |
 
-Every item keeps its own color, and the words say the same without it. Color goes in the fill, the figure or the name. Do not add a colored strip or bar to the edge of a card, a gradient border or a glow: they carry no meaning and make a page look generated. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, and `light` at 0.66 or less, `dark` at 0.55 or more, so that bars stand out from the page.
+Every item keeps its own color, and the words say the same without it. Color goes in the fill, the figure or the point of a card. Do not add a colored strip or bar to the edge of a card, a gradient border or a glow: they carry no meaning and make a page look generated. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, and `light` at 0.66 or less, `dark` at 0.55 or more, so that bars stand out from the page.
 
 ## Change the look
 
@@ -63,9 +63,9 @@ For corners, spacing and the strength of the tints, edit the variables at the to
 | --- | --- |
 | `--vb-mark` | Bars and the parts of a split |
 | `--vb-mark-soft` | Bars beside one that is brought forward |
-| `--vb-accent` | Large figures, names of cards, numbers of steps |
+| `--vb-accent` | Large figures, the point of a card, numbers of steps |
 | `--vb-tint` | Behind cards and takeaways, and between the steps of a funnel |
-| `--vb-edge` | Outlines of cards, and the line between steps |
+| `--vb-edge` | The line between steps |
 | `--vb-ink` | Titles, labels and values |
 | `--vb-line`, `--vb-radius` | Outlines of charts, and corners |
 | `--vb-space` | Space above and below a block |
