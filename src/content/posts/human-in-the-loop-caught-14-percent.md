@@ -17,7 +17,7 @@ lang: "en"
 
 - **[Who Is Watching Now, LLM or Human?](https://arxiv.org/abs/2612.36092)** Zihan Chen, Di Zhu, and Lei Nico Zheng, December 22, 2026
 
-  When developers refuse an action, they mostly redirect the agent, and seldom warn of a danger.
+  When developers write why they refuse an action, they mostly redirect the agent, and seldom warn of a danger.
 
 - **[How AI agents shape experts' judgment calls](https://www.anthropic.com/research/agents-judgment-calls)** Amaç Herdağdelen, Hailey Joren, and Alex Tamkin, October 27, 2026
 
