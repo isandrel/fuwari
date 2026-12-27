@@ -171,6 +171,27 @@ The shape sets the color, so the color never says something on its own: `[a box]
 
 `config/default/elements/diagram.toml` holds these tones, the text size and the room between boxes.
 
+## Diagrams
+
+A `mermaid` fence becomes a diagram in the same palette:
+
+````markdown
+```mermaid
+flowchart TB
+    accTitle: How an item moves
+    accDescr: The checks run, and a person accepts or returns the item.
+    Work[Do the work] --> Checks{Do the checks pass?}
+    Checks -->|yes| Store[(Database)]
+    Checks -->|no| Work
+```
+````
+
+[Pele](https://pele.run) draws it twice: at build time, so the post has its diagrams without JavaScript and a mistake stops the build, and in the browser, so it fits the screen, follows a turn of the phone and can be zoomed when it is wide. The script loads only on pages with a diagram. `accTitle` and `accDescr` are read by screen readers.
+
+The shape sets the color, so the color never says something on its own: `[a box]` takes the first color of the palette, `{a decision}` or `(a rounded box)` the second, and `[(stored data)]` the third.
+
+`diagramOptions` in `src/config.ts` holds the text size and the room between boxes, with [any other option of Pele](https://pele.run/api). The colors are under "Diagrams" in `src/styles/visual-blocks.css`.
+
 ## Add or remove a block
 
 To add one:
