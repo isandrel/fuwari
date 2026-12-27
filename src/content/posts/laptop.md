@@ -10,7 +10,13 @@ draft: false
 
 ## The Machine
 
-I'm running a **MacBook Pro (14-inch, 2024)** with the **Apple M4 Max** chip — **16** CPU cores at **4.51 GHz**, **40**-core GPU, and **48 GB** unified memory.
+I'm running a **MacBook Pro (14-inch, 2024)** with the **Apple M4 Max** chip.
+
+:::stats
+- **16 cores** CPU at 4.51 GHz
+- **40 cores** GPU
+- **48 GB** unified memory
+:::
 
 | Spec              | Value                                     |
 | ----------------- | ----------------------------------------- |
