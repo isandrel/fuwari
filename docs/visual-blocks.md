@@ -1,6 +1,6 @@
 # Visual blocks
 
-Charts, cards and steps for posts, written as plain Markdown. They are drawn when the site is built, need no JavaScript, and follow the theme's color and dark mode. Their colors, sizes and limits are in the `config` folder.
+Charts, cards and steps for posts, written as plain Markdown. They are drawn when the site is built, read the same without JavaScript, and follow the theme's color and dark mode. Their colors, sizes and limits are in the `config` folder.
 
 ## Write one
 
@@ -52,6 +52,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `theme/tones.toml` | The colors. One table for each |
 | `theme/colors.toml` | How strong a color is in a fill, a figure, a line, in light and in dark mode |
 | `theme/sizes.toml` | Spacing, corners, height of bars, size of text |
+| `theme/motion.toml` | What moves, and how fast |
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
 
@@ -114,6 +115,14 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `body` | `"0.9375rem"` | Text: under a name |
 | `caption` | `"0.875rem"` | Text: caption, and range beside a value |
 
+`theme/motion.toml`, which a block and a post can set again too:
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `enter` | `true` | Bars grow and a line draws once, when they come into view |
+| `hover` | `true` | What is under the pointer, a finger or the keyboard stands out, and the points of a trend can be read one by one |
+| `duration` | `"700ms"` | Time for `enter`. A hover takes a quarter of it |
+
 `blocks/*.toml`:
 
 | Block | Key | Default | What it does |
@@ -142,6 +151,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `stats` | `padding` | `"1rem 1.125rem"` | Overrides the size above |
 | `stats` | `min-width` | `"13rem"` | Narrowest card before the row breaks |
 | `stats` | `columns` | `0` | Cards in a row when there is room. `0` fits as many as the width allows, and four go two by two |
+| `stats` | `count` | `true` | Figures count up once, when they come into view |
 | `steps` | `tones` | `["blue", "amber", "violet", "rose"]` | Colors in order |
 | `steps` | `marker` | `"1.875rem"` | Circle around the number |
 | `takeaways` | `tones` | `["blue"]` | Colors in order |
@@ -151,6 +161,10 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `trend` | `zero` | `true` | Start at zero. `false` starts near the smallest value |
 
 Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
+
+## How motion is used
+
+Every value can be read without it, so a block is complete without JavaScript, on paper and in a feed. A hover also works as a tap, and the points of a trend with the arrow keys. Nothing moves for a reader who asks the device for less motion. To switch an effect off everywhere, write it in `config/site/theme/motion.toml`; for one block, `{enter=false hover=false}`.
 
 ## How color is used
 

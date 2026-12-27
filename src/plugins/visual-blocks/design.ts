@@ -5,7 +5,7 @@ import type { RenderOptions } from "pele";
 import { parse } from "smol-toml";
 import type { VFile } from "vfile";
 import { blocks } from "./blocks";
-import { sizes } from "./define";
+import { motion, sizes } from "./define";
 
 const share = z.number().min(0).max(1);
 const strength = z.tuple([share, z.number().min(0)]);
@@ -28,6 +28,7 @@ export const blockOptions = Object.fromEntries(
 	Object.entries(blocks).map(([name, { options }]) => [
 		name,
 		sizes
+			.merge(motion)
 			.partial()
 			.extend({ tones: z.array(z.string()).min(1), ...options })
 			.strict(),
@@ -39,6 +40,7 @@ const schema = z
 		tones: z.record(tone),
 		colors: z.object({ light: colors, dark: colors }).strict(),
 		sizes,
+		motion,
 		diagram: z
 			.object({
 				space: z.string(),
@@ -166,10 +168,11 @@ export function readFrontMatter(place: string, file: VFile): Layer {
 /** The options of one block after the post has its say, and the CSS for what it changes. */
 export function resolveBlock(design: Design, name: string, ...post: Layer[]) {
 	const changed = readDesign([...design.layers, ...post]);
-	const options = sectionOf(changed, name);
+	const options = { ...changed.motion, ...sectionOf(changed, name) };
+	const before = { ...design.motion, ...sectionOf(design, name) };
 	const style = [
-		declareSizes({ tones: [], ...changed.sizes }, design.sizes),
-		declareSizes(options, sectionOf(design, name)),
+		declareSizes(changed.sizes, design.sizes),
+		declareSizes(options, before),
 	];
 	return { options, style: style.filter(Boolean).join(";") };
 }
@@ -182,22 +185,24 @@ const declare = (values: Record<string, unknown>) =>
 const sectionOf = (design: Design, name: string) =>
 	(design as unknown as Record<string, BlockOptions>)[name];
 
-/** The sizes among these options as CSS variables, without those already set to the same. */
-const declareSizes = (options: BlockOptions, set: Partial<BlockOptions> = {}) =>
+const cssKeys = [...Object.keys(sizes.shape), "duration"];
+
+/** The CSS values among these options as variables, without those already set to the same. */
+const declareSizes = (options: Values, set: Values = {}) =>
 	declare(
 		Object.fromEntries(
 			Object.entries(options).filter(
-				([key, value]) => key in sizes.shape && value !== set[key],
+				([key, value]) => cssKeys.includes(key) && value !== set[key],
 			),
 		),
 	);
 
 /** The variables that src/styles/visual-blocks.css is written with. */
 export function designToCss(design: Design): string {
-	const { tones, colors, sizes, diagram } = design;
+	const { tones, colors, sizes, motion, diagram } = design;
 	const { shapes, ...box } = diagram;
 	const rules = [
-		`:root{${declare({ ...colors.light, ...sizes })}}`,
+		`:root{${declare({ ...colors.light, ...sizes, duration: motion.duration })}}`,
 		...Object.keys(blocks).map(
 			(name) => `.vb-${name}{${declareSizes(sectionOf(design, name))}}`,
 		),

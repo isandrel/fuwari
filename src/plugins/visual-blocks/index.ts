@@ -108,6 +108,8 @@ function draw(
 				class: `vb vb-${name}`,
 				style: style || undefined,
 				"aria-label": label && textOf(label),
+				"data-enter": options.enter ? "" : undefined,
+				"data-hover": options.hover ? "" : undefined,
 			},
 			[
 				label ? h("p", { class: "vb-title" }, label.children) : null,

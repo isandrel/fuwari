@@ -4,3 +4,4 @@ name = "1.875rem"
 padding = "1rem 1.125rem"
 min-width = "13rem"  # narrowest card before the row breaks
 columns = 0          # cards in a row when there is room; 0 fits as many as the width allows
+count = true         # figures count up once, when they come into view

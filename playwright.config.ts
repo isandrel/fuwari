@@ -13,6 +13,8 @@ export default defineConfig({
 		baseURL: `http://localhost:${port}`,
 		browserName: "chromium",
 		trace: "retain-on-failure",
+		// Pictures of a whole page need its blocks drawn. The tests of motion turn it on.
+		contextOptions: { reducedMotion: "reduce" },
 	},
 	projects: [
 		// WebKit is the engine of Safari, which every iPhone and iPad browser uses.

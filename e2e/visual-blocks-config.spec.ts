@@ -65,6 +65,16 @@ test("a value comes from the block, the post, the site, then the defaults", asyn
 	expect(block).toContain('style="--vb-radius:2rem"');
 });
 
+test("each effect can be switched off", async () => {
+	expect(await write(cards())).toMatch(/data-enter="" data-hover=""/);
+	const still = await write(cards("{enter=false hover=false}"));
+	expect(still).not.toMatch(/data-enter|data-hover/);
+	const stats = (options: string) =>
+		write(`:::stats${options}\n- **5** a\n:::`);
+	expect(await stats("")).toContain("data-count");
+	expect(await stats("{count=false}")).not.toContain("data-count");
+});
+
 test("the number format follows the language", async () => {
 	const markdown = table("funnel{share-digits=1}", "A | 80", "B | 10");
 	expect(await write(markdown, { locale: "tr" })).toContain("↓ %10");

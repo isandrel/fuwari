@@ -1,7 +1,13 @@
 import { z } from "astro/zod";
 import { h } from "hastscript";
 import { toString as textOf } from "mdast-util-to-string";
-import { defineBlock, readAmount, readRows, requireOneUnit } from "./define";
+import {
+	defineBlock,
+	percent,
+	readAmount,
+	readRows,
+	requireOneUnit,
+} from "./define";
 
 /** `| Part | Share |` or `| Part | Share | Note |`: one bar for the whole. */
 export const split = defineBlock({
@@ -22,35 +28,27 @@ export const split = defineBlock({
 		if (shares[0].unit === "%" && Math.abs(total - 100) > tolerance)
 			fail(`adds up to ${total}%, not 100%`);
 
-		return [
-			h(
-				"div",
-				{ class: "vb-whole", "aria-hidden": "true" },
-				shares.map(({ value }, index) =>
-					paint(
-						h("span", { class: "vb-part", style: `flex-grow:${value}` }),
-						index,
-					),
-				),
-			),
-			h(
-				"ul",
-				parts.map(({ label, share, note }, index) =>
-					h("li", [
-						paint(
-							h("span", { class: "vb-part", "aria-hidden": "true" }),
-							index,
-						),
-						h("span", { class: "vb-value" }, share.text),
-						" ",
-						h("span", { class: "vb-label" }, label.children),
-						" ",
-						note && textOf(note).trim()
-							? h("div", { class: "vb-body" }, note.children)
-							: null,
-					]),
-				),
-			),
-		];
+		// Each part of the bar sits in the item that explains it, so both stand out
+		// together.
+		let start = 0;
+		const items = parts.map(({ label, share, note }, index) => {
+			const place = `left:${percent(start, total)};width:${percent(share.value, total)}`;
+			start += share.value;
+			return paint(
+				h("li", [
+					h("span", { class: "vb-part", style: place, "aria-hidden": "true" }),
+					h("span", { class: "vb-swatch", "aria-hidden": "true" }),
+					h("span", { class: "vb-value" }, share.text),
+					" ",
+					h("span", { class: "vb-label" }, label.children),
+					" ",
+					note && textOf(note).trim()
+						? h("div", { class: "vb-body" }, note.children)
+						: null,
+				]),
+				index,
+			);
+		});
+		return [h("ul", items)];
 	},
 });

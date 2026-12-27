@@ -62,7 +62,7 @@ test("charts are drawn to scale", async ({ page }) => {
 	expect(await share(".vb-bars", 1, ".vb-fill")).toBeCloseTo(77 / 126, 2);
 	expect(await share(".vb-bars", 1, ".vb-range")).toBeCloseTo(36 / 126, 2);
 	expect(await share(".vb-funnel", 1, ".vb-fill")).toBeCloseTo(0.13, 2);
-	const parts = page.locator(".vb-whole").first().locator("span");
+	const parts = page.locator(".vb-split").first().locator(".vb-part");
 	const widths = await parts.evaluateAll((parts) =>
 		parts.map((part) => part.getBoundingClientRect().width),
 	);
