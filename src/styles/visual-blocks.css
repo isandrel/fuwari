@@ -23,7 +23,7 @@
     /* Bars and the parts of a split */
     --vb-mark: oklch(var(--vb-light) 0.14 var(--vb-hue));
     /* Bars beside one that is brought forward */
-    --vb-mark-soft: color-mix(in oklch, var(--vb-mark) 38%, var(--card-bg));
+    --vb-mark-soft: color-mix(in oklab, var(--vb-mark) 38%, var(--card-bg));
     /* Large figures, names of cards, numbers of steps (4.5:1 or more on the tint) */
     --vb-accent: oklch(0.5 0.13 var(--vb-hue));
     /* Behind cards, steps and takeaways, and between the steps of a funnel */
