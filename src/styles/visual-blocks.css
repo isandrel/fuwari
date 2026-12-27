@@ -901,6 +901,12 @@
         opacity: 0.8;
     }
 
+    .custom-md .frame:is(.has-title, .is-terminal) .copy-btn {
+        top: 0.25rem;
+        height: 1.75rem;
+        width: 1.75rem;
+    }
+
     .custom-md .frame:not(.has-title, .is-terminal) .ec-line:first-child .code {
         padding-inline-end: 3rem;
     }
