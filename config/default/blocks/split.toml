@@ -1,0 +1,4 @@
+# The parts of one whole: :::split[Title]
+tones = ["blue", "amber", "violet", "rose"]  # one for each part, so also the most parts
+bar = "1.5rem"
+tolerance = 2  # published shares are rounded, so their sum may miss 100% by this many points

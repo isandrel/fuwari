@@ -281,6 +281,106 @@ My own reading of the sources. I have not measured these exact steps.
 :::
 ````
 
+## One value for one block
+
+Colors, sizes and limits come from the `config` folder. Values in `{}` after the title change them for that block only. `tone` takes one color, or a list with one for each item.
+
+:::takeaways[In violet]{tone="violet"}
+- One color for the whole block.
+:::
+
+````markdown
+:::takeaways[In violet]{tone="violet"}
+- One color for the whole block.
+:::
+````
+
+:::stats[Smaller figures, all in one color]{tone="rose" name="1.25rem"}
+- **12 of 14** teams kept the rule
+- **3 days** less waiting
+:::
+
+````markdown
+:::stats[Smaller figures, all in one color]{tone="rose" name="1.25rem"}
+- **12 of 14** teams kept the rule
+- **3 days** less waiting
+:::
+````
+
+:::bars[Thinner bars]{bar="0.5rem" tone="violet"}
+| Batch | Extra time |
+| --- | --- |
+| Small | +20% |
+| Large | +105% |
+:::
+
+````markdown
+:::bars[Thinner bars]{bar="0.5rem" tone="violet"}
+| Batch | Extra time |
+| --- | --- |
+| Small | +20% |
+| Large | +105% |
+:::
+````
+
+:::split[Room for shares that add up to 96%]{tolerance=5 tone="violet rose"}
+| Cause | Share |
+| --- | --- |
+| Waiting | 60% |
+| Working | 36% |
+:::
+
+````markdown
+:::split[Room for shares that add up to 96%]{tolerance=5 tone="violet rose"}
+| Cause | Share |
+| --- | --- |
+| Waiting | 60% |
+| Working | 36% |
+:::
+````
+
+:::funnel[One digit is enough]{share-digits=1}
+| Step | Count |
+| --- | --- |
+| Read the page | 900 |
+| Wrote back | 77 |
+:::
+
+````markdown
+:::funnel[One digit is enough]{share-digits=1}
+| Step | Count |
+| --- | --- |
+| Read the page | 900 |
+| Wrote back | 77 |
+:::
+````
+
+:::cards[One below the other]{columns=1 tone="amber violet"}
+- **Now** the item waits.
+- **Later** it moves.
+:::
+
+````markdown
+:::cards[One below the other]{columns=1 tone="amber violet"}
+- **Now** the item waits.
+- **Later** it moves.
+:::
+````
+
+:::steps[Larger circles]{marker="2.5rem" tone="blue"}
+1. **Count** what is open.
+2. **Set** the limit.
+:::
+
+````markdown
+:::steps[Larger circles]{marker="2.5rem" tone="blue"}
+1. **Count** what is open.
+2. **Set** the limit.
+:::
+````
+
+See [the guide](https://github.com/isandrel/fuwari/blob/main/docs/visual-blocks.md) for every value, and for changing one post or the whole site.
+
 ## Flows and small edits
 
 Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. Draw it from top to bottom (`TB`), so it fits a phone. It is drawn again when the screen turns, and a wide one can be zoomed.
