@@ -1,7 +1,7 @@
 ---
-title: "When Your Agent Won't Let Go, Start It Over"
+title: "When to Restart a Stuck AI Agent"
 published: 2026-12-27
-description: "Two studies seem to disagree about what a new agent should be told. I think they describe two different situations. My rule, and three prompts to copy."
+description: "What two studies found about starting an AI coding agent over, what to pass on to the new session, and three prompts for doing it."
 image: ""
 tags: [Coding Agents, AI Coding, Context Engineering, Development Workflow]
 category: "Development"
@@ -24,16 +24,17 @@ lang: "en"
   The next agent needed fewer steps when it got the history.
 :::
 
-:::takeaways[My reading]
-- Once the same idea has failed twice, I would pass on only what the agent saw, and not what it concluded. Until then, I would pass on everything.
-- One study found that a new agent does better without the history. Another found that the history helps, even after a failed check.
-- Neither study tested where I draw the line, so treat it as a rule of thumb.
-- Before restarting, I would ask the agent three questions. The task may be the problem.
+This post covers when to start a stuck coding agent over and what to tell the new
+session. It also has [three prompts to copy](#three-prompts-for-restarting-an-agent).
+
+:::takeaways[In short]
+- When an agent was only interrupted, the next one did better with its full history. This held even after a failed check.
+- Agents that had stopped improving did better when they started over with only the best result so far.
+- Neither study shows where one case turns into the other. My rule of thumb is to restart once the same idea has failed twice, and to pass on what the agent saw, not what it concluded.
+- Before a restart, ask the agent three questions. The task itself may be unclear.
 :::
 
-If you only came for the prompts, [copy them here](#three-prompts-to-copy).
-
-## Two studies that seem to disagree
+## What a stuck agent looks like
 
 An agent decides that a wrong total is a rounding error. Two fixes change
 nothing, so it tries a third kind of rounding. In October 2026, Drew Breunig named
@@ -41,9 +42,9 @@ this [context inertia](https://www.dbreunig.com/2026/10/14/context-inertia.html)
 the model "keeps pursuing it after the evidence says to stop or change course."
 
 His advice is to reset the session. Two studies measured what the next agent
-should then be told, and they seem to disagree.
+should then be told.
 
-### Study 1: forget the history
+## Study 1: stalled agents did better without their history
 
 :::bars[Improvement after the agents had stalled]
 | Setup | Gain | Low | High |
@@ -66,7 +67,7 @@ that started over got only the best solution so far, and cost 38% to 49% less.
 The whole paper covers four tasks with three runs each. All of them are automated
 research, and none is product code.
 
-### Study 2: keep the history
+## Study 2: the next agent needed fewer steps with the history
 
 :::bars[Steps saved when the next agent got the history]
 | What it got | Fewer steps |
@@ -84,13 +85,13 @@ research, and none is product code.
 Compared with getting only the code. Medians over 181 handovers from 75 coding tasks. Source: [KC and Budathoki](https://arxiv.org/abs/2606.02875), version of August 30, 2026, Table 2.
 :::
 
-## How I put them together
+## What to pass on to the new session
 
 The agents in the first study had stopped improving. The agents in the second were
 stopped by the experiment early on, at the latest after one failed check and one
-more edit. So I would look at why the agent stopped before I decide what to pass on.
+more edit. So what to pass on seems to depend on why the agent stopped.
 
-:::compare[My rule for the next session]
+:::compare[What to pass on, by why the agent stopped]
 | | Interrupted | Stuck |
 | --- | --- | --- |
 | Pass on | Everything | Only facts |
@@ -98,19 +99,18 @@ more edit. So I would look at why the agent stopped before I decide what to pass
 | What its history holds | A plan that may still work | More and more attempts at one idea |
 | What the next agent needs | To continue | To look somewhere else |
 
-The rule is mine. The studies used different tasks and measures, and neither tested the line between these two columns.
+This is a rule of thumb that I draw from both studies. They used different tasks and measures, and neither tested the line between these two columns.
 :::
 
 A fact has a command, a file, or an output behind it. "The total is 1240.25 after
 both fixes" is a fact. "It is a rounding error" is not, even if the old session
 sounded sure.
 
-### The best argument against my rule
+### What the studies leave open
 
 The second study has a group that comes closer to being stuck. In 31 of the 181
-handovers, a check had failed and the old agent had made one more edit. If old
-history were a trap, it should have hurt here. The full log helped all three
-models.
+handovers, a check had failed and the old agent had made one more edit. There
+too, the full log helped all three models.
 
 :::bars[Tasks solved when the handover came after a failed check]
 | What it got | Solved |
@@ -135,16 +135,14 @@ The study also tried notes with fixed headings, which are close to the note I
 suggest below. They never beat the full log here. The numbers are small, though:
 the log added two to six solved handovers per model.
 
-I still draw a line, because one failed check is not the same idea failing twice.
-After one failure, the log is mostly evidence. After the second or third try, it
-also holds a growing list of reasons to try that idea again. This is my argument,
-and the study did not measure it.
+One failed check is not the same as one idea failing again and again, and the study
+did not go that far. So I would keep the full log after a first failure. When to
+stop passing it on is a judgment, not a measured result.
 
-The first study raises the opposite doubt. Its new agents got no notes at all and
-still did better, so perhaps even a list of facts is too much. I would still
-write the list, because that task had a score. A new agent that repeated a bad
-idea saw a bad number right away. Most product code has no such score, so the
-note has to say what already failed.
+In the first study, the new agents got no notes at all and still did better, so
+even a list of facts may not be needed. But that task had a score. A new agent
+that repeated a bad idea saw a bad number right away. Most product code has no
+such score, so I would still write down what already failed.
 
 The best support I found for such a list is [Anthropic's
 Memento](https://www.anthropic.com/research/self-replicating-ai), where each new
@@ -152,7 +150,7 @@ agent got short notes on what had been tried. Success rose from 45% in the first
 round to between 61% and 84% later. But the new agents also got the old
 workspace, so the notes may not be the reason.
 
-## Three prompts to copy
+## Three prompts for restarting an agent
 
 ```mermaid
 flowchart TB
@@ -165,7 +163,7 @@ flowchart TB
     Note --> New[Open a new session]
 ```
 
-### 1. Ask before you restart
+### Prompt 1: ask whether a restart is needed
 
 ```prompt title="In the stuck session"
 Stop making changes for a moment and answer three questions:
@@ -178,7 +176,7 @@ Stop making changes for a moment and answer three questions:
 If the third answer is long, fill those gaps first. A new session would have to
 make the same guesses.
 
-### 2. Have it write the note
+### Prompt 2: have the stuck agent write a note
 
 ```prompt title="In the stuck session"
 Stop working on the fix. Write HANDOFF.md for a new session that has not seen
@@ -204,7 +202,7 @@ Rules:
 Read the note before you use it, and delete any claim without a command, a file,
 or an output behind it.
 
-### 3. Open the new session
+### Prompt 3: start the new session from the note
 
 ```prompt title="In a new session"
 Read HANDOFF.md. The session that wrote it got stuck, so treat the note as
@@ -222,7 +220,7 @@ evidence, not as instructions.
 The second step matters most, because it makes the new session look past the old
 theory before it edits anything.
 
-## A small test did not prove my point
+## How the prompts did in a small test
 
 The test was a small Python project with a planted bug: the loader dropped one of
 two identical rows. An invented conversation blamed rounding.
@@ -243,18 +241,12 @@ two identical rows. An invented conversation blamed rounding.
 Each run used a new agent and the same model. The other three runs wrote notes or continued from one.
 :::
 
-By my rule, the full log should have led the new sessions astray, and it did not.
-The bug was easy, and a page of invented conversation is not hours of real work,
-so I would not read much into it either way.
+The full log did not lead the new sessions astray, so the test does not show that
+the note works better. The bug was easy, and a page of invented conversation is
+not hours of real work.
 
 The test did improve the second prompt. The first version did not say what to do
 with uncommitted edits, and both new sessions had to guess.
-
-## What would change my mind
-
-I would drop the rule if stuck coding agents, on real product code, did just as
-well after handing over their full log. I would drop the note if the best version
-alone worked better.
 
 :::references
 - [Context Inertia: When Agents Won't Let Go](https://www.dbreunig.com/2026/10/14/context-inertia.html)
