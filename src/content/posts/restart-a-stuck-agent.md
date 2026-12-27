@@ -10,8 +10,9 @@ lang: "en"
 ---
 
 :::takeaways[In short]
-- An agent that is stuck should hand over less than an agent that was interrupted: what it saw, and not what it concluded.
-- One study found that a new agent does better without the history. Another found that it works faster with it. I think both are right.
+- Once the same idea has failed twice, I would pass on only what the agent saw, and not what it concluded. Until then, I would pass on everything.
+- One study found that a new agent does better without the history. Another found that the history helps, even after a failed check.
+- Neither study tested where I draw the line, so treat it as a rule of thumb.
 - Before restarting, I would ask the agent three questions. The task may be the problem.
 :::
 
@@ -23,8 +24,6 @@ An agent decides that a wrong total is a rounding error. Two fixes change
 nothing, so it tries a third kind of rounding. In October 2026, Drew Breunig named
 this [context inertia](https://www.dbreunig.com/2026/10/14/context-inertia.html):
 the model "keeps pursuing it after the evidence says to stop or change course."
-It is the opposite of [agent distraction](/posts/agent-distraction/), where the
-agent wanders off to other work.
 
 His advice is to reset the session. Two studies measured what the next agent
 should then be told, and they seem to disagree.
@@ -73,18 +72,18 @@ Compared with getting only the code. Medians over 181 handovers from 75 coding t
 ## How I put them together
 
 The agents in the first study had stopped improving. The agents in the second were
-stopped by the experiment in the middle of their work. So I would look at why the
-agent stopped before I decide what to pass on.
+stopped by the experiment early on, at the latest after one failed check and one
+more edit. So I would look at why the agent stopped before I decide what to pass on.
 
 :::compare[My rule for the next session]
 | | Interrupted | Stuck |
 | --- | --- | --- |
 | Pass on | Everything | Only facts |
-| Why it stopped | Time ran out, or someone else took over | The same idea failed twice |
-| What its history holds | A plan that was working | More and more attempts at one idea |
+| Why it stopped | Time ran out, or one attempt failed | The same idea failed twice |
+| What its history holds | A plan that may still work | More and more attempts at one idea |
 | What the next agent needs | To continue | To look somewhere else |
 
-The rule is mine. The studies used different tasks and measures, and neither compared the two cases.
+The rule is mine. The studies used different tasks and measures, and neither tested the line between these two columns.
 :::
 
 A fact has a command, a file, or an output behind it. "The total is 1240.25 after
@@ -93,14 +92,46 @@ sounded sure.
 
 ### The best argument against my rule
 
-In the first study, the new agents got no notes at all and still did better. So
-perhaps even a list of facts is too much.
+The second study has a group that comes closer to being stuck. In 31 of the 181
+handovers, a check had failed and the old agent had made one more edit. If old
+history were a trap, it should have hurt here. The full log helped all three
+models.
 
-I would still write the list, because that task had a score. A new agent that
-repeated a bad idea saw a bad number right away. Most product code has no such
-score, so the note has to say what already failed.
+:::bars[Tasks solved when the handover came after a failed check]
+| What it got | Solved |
+| --- | --- |
+| Qwen took over | |
+| only the code | 35.5% |
+| **the full log** | 48.4% |
+| a short summary | 45.2% |
+| Gemma took over | |
+| only the code | 38.7% |
+| **the full log** | 45.2% |
+| a short summary | 32.3% |
+| Devstral took over | |
+| only the code | 19.4% |
+| **the full log** | 38.7% |
+| a short summary | 38.7% |
 
-The closest evidence I found is [Anthropic's
+Each bar is 31 handovers, run once. Source: [KC and Budathoki](https://arxiv.org/abs/2606.02875), Table 9.
+:::
+
+The study also tried notes with fixed headings, which are close to the note I
+suggest below. They never beat the full log here. The numbers are small, though:
+the log added two to six solved handovers per model.
+
+I still draw a line, because one failed check is not the same idea failing twice.
+After one failure, the log is mostly evidence. After the second or third try, it
+also holds a growing list of reasons to try that idea again. This is my argument,
+and the study did not measure it.
+
+The first study raises the opposite doubt. Its new agents got no notes at all and
+still did better, so perhaps even a list of facts is too much. I would still
+write the list, because that task had a score. A new agent that repeated a bad
+idea saw a bad number right away. Most product code has no such score, so the
+note has to say what already failed.
+
+The best support I found for such a list is [Anthropic's
 Memento](https://www.anthropic.com/research/self-replicating-ai), where each new
 agent got short notes on what had been tried. Success rose from 45% in the first
 round to between 61% and 84% later. But the new agents also got the old
