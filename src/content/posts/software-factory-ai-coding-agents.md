@@ -16,10 +16,14 @@ implementation work and people supply the intent. Engineers write specs and
 acceptance criteria. Agents write the code, run the checks, and repeat until the
 result passes.
 
-The term covers a wide range. At one end, a person still approves every change.
-At the other end, nobody reads the code at all. This post explains the range,
-looks at two teams that run a factory and one that builds the harness under it,
-and lists the practices that transfer to a small team.
+:::takeaways[In short]
+- The term covers a wide range: a person still approves every change at one end,
+  and nobody reads the code at the other.
+- StrongDM shows how far that can go. Uber shows what it costs to run at scale.
+  Kiro shows how much engineering the harness needs.
+- A small team does not have to remove review to benefit. Start with **a clear
+  spec, fast checks, and one check the agent cannot edit**.
+:::
 
 Every number below comes from the company that published it. None has been
 verified by a third party.
@@ -33,22 +37,21 @@ driving automation.
 
 <!-- markdownlint-disable MD013 -->
 
-| Level | What the person does                                                        |
-| ----- | --------------------------------------------------------------------------- |
-| 0     | Writes all the code. AI offers the occasional suggestion                    |
-| 1     | Writes the important code and hands small, discrete tasks to AI             |
-| 2     | Pairs with AI and delegates routine work, but stays in charge of the code   |
-| 3     | Manages. Most of the day goes to reviewing the code that AI produces        |
-| 4     | Writes specs and plans, leaves the agent unattended, then checks the result |
-| 5     | Stays out of the process. Specs go in and software comes out                |
+| Level | What the person does | In this post |
+| --- | --- | --- |
+| 0 | Writes all the code. AI offers the occasional suggestion | |
+| 1 | Writes the important code and hands small, discrete tasks to AI | |
+| 2 | Pairs with AI and delegates routine work, but stays in charge of the code | |
+| 3 | Manages. Most of the day goes to reviewing the code that AI produces | **Light factory** |
+| 4 | Writes specs and plans, leaves the agent unattended, then checks the result | **Light factory** |
+| 5 | Stays out of the process. Specs go in and software comes out | **Dark factory** |
 
 <!-- markdownlint-enable MD013 -->
 
-Level 5 is the **dark factory**. The name comes from lights-out manufacturing
-plants, where robots work without people on the floor. This post uses **light
-factory** for the same pipeline with a person still approving changes, which is
-roughly levels 3 and 4. The term is informal, and none of the sources below use
-it.
+The name **dark factory** comes from lights-out manufacturing plants, where
+robots work without people on the floor. **Light factory** is an informal name
+for the same pipeline with a person still approving changes, roughly levels 3
+and 4. None of the sources below use it.
 
 ## The loop inside a factory
 
@@ -56,7 +59,7 @@ Whatever the level, the loop has the same parts. The difference is who sits at
 the review step.
 
 ```mermaid
-flowchart LR
+flowchart TB
     accTitle: Software factory loop
     accDescr: A spec drives agents that write code, which checks either reject or pass on to review and shipping.
     Spec[Spec and acceptance criteria] --> Agents[Coding agents]
@@ -74,20 +77,28 @@ flowchart LR
 for level 5. The team started on July 14, 2025, with three people, and works
 under two rules: people do not write code, and people do not review code.
 
-Removing review means something else has to catch bad output. StrongDM describes
-three mechanisms.
+:::cards[What catches bad output when nobody reviews]
+- **Scenarios instead of tests**
 
-- **Scenarios instead of tests.** A scenario is an end-to-end user story, often
-  stored outside the codebase. An agent that cannot see the scenario cannot write
-  code that only satisfies the check. The idea is the same as a holdout set in
-  machine learning.
-- **Satisfaction instead of a green build.** The team does not ask whether every
-  test passed. It asks what fraction of the observed runs through all scenarios
-  would likely satisfy a user. The answer is a probability, not a yes or no.
-- **A Digital Twin Universe.** Agents built behavioral clones of the third-party
-  services the product depends on: Okta, Jira, Slack, Google Docs, Google Drive,
-  and Google Sheets. Scenarios can then run at a volume, and with failure
-  conditions, that the live services would not allow.
+  A scenario is an end-to-end user story, often stored outside the codebase. The
+  idea is the same as a holdout set in machine learning.
+
+  **An agent that cannot see the scenario cannot write code that only satisfies the check**
+
+- **Satisfaction instead of a green build**
+
+  The team asks what fraction of the observed runs through all scenarios would
+  likely satisfy a user.
+
+  **The answer is a probability, not a yes or no**
+
+- **A Digital Twin Universe**
+
+  Agents built behavioral clones of the third-party services the product depends
+  on: Okta, Jira, Slack, Google Docs, Google Drive, and Google Sheets.
+
+  **Scenarios run at a volume, and with failure conditions, that the live services would not allow**
+:::
 
 For one product, the spec is the release.
 [Simon Willison reports](https://simonwillison.net/2026/Feb/7/software-factory/)
@@ -96,10 +107,13 @@ that the repository for
 agent, holds Markdown specs and no code. You give the specs to your own agent
 and let it build the implementation.
 
-The cost is high. StrongDM says a factory has room to improve if it spends less
-than \$1,000 on tokens per engineer per day. Willison notes that this could reach
-about \$20,000 per engineer per month, and that the budget turns the approach
-into a business-model question.
+:::stats[The cost is high]
+- **\$1,000** on tokens per engineer per day. StrongDM says a factory that spends
+  less has room to improve.
+- **\$20,000** per engineer per month is about what
+  [Willison notes](https://simonwillison.net/2026/Feb/7/software-factory/) this
+  could reach. The budget turns the approach into a business-model question.
+:::
 
 ## Uber: a light factory at scale
 
@@ -109,21 +123,28 @@ Uber's
 repair, end-to-end pull requests, on-call triage, and code maintenance. People
 still review and can take over.
 
-Uber reports these figures:
+:::stats[What Uber reports]
+- **Over 70%** of pull requests are attributed to local or cloud agents
+- **Over 3,600** agent skills built by engineers, with more than 30,000 skill
+  executions per day
+- **9.4×** weekly agentic requests from February to August 2026, while weekly
+  active users grew 7×
+- **52% lower** cost per session than its June peak, with one model held fixed for
+  the measurement
 
-- More than 70% of pull requests are attributed to local or cloud agents.
-- Engineers built over 3,600 agent skills, with more than 30,000 skill
-  executions per day.
-- From February to August 2026, weekly active users grew 7 times and weekly
-  agentic requests grew 9.4 times.
-- With one model held fixed for the measurement, cost per session fell 52% from
-  its June peak.
+Source: [Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/), August 27, 2026.
+:::
 
 The useful part is how the cost fell. Uber models total spend as a chain of
-factors: users, sessions per user, turns per session, requests per turn, tokens
-per request, and price per token. Most techniques target one of them. Because
-the 52% was measured on a fixed model, it does not include gains from model
-selection.
+factors, and most techniques target one of them:
+
+```text
+total spend = users × sessions per user × turns per session
+            × requests per turn × tokens per request × price per token
+```
+
+Because the 52% was measured on a fixed model, it does not include gains from
+model selection.
 
 <!-- markdownlint-disable MD013 -->
 
@@ -150,8 +171,19 @@ Amazon's Kiro is a coding agent product, so its team builds a harness instead of
 running a factory on someone else's. Two of its posts show what that takes.
 
 [One agent, every surface](https://kiro.dev/blog/one-agent/) (August 3, 2026)
-describes replacing three harnesses, one each for the IDE, the CLI, and the web,
-with a single server process. Clients talk to it over the Agent Client Protocol.
+describes replacing three harnesses, one for each client, with a single server
+process.
+
+```mermaid
+flowchart TB
+    accTitle: One harness for every client
+    accDescr: The IDE, the CLI and the web client all talk to one Kiro server process over the Agent Client Protocol.
+    IDE --> ACP[Agent Client Protocol]
+    CLI --> ACP
+    Web --> ACP
+    ACP --> Server[One harness process]
+```
+
 Permissions use one capability model in which a deny rule always wins. Features
 such as global hooks then reached every client with no client changes.
 
@@ -163,34 +195,27 @@ reviewed the theorem statements, and Lean checked the proofs. Two of the
 properties: a subagent's permissions are never looser than its parent's, and
 tool output entering the context always stays under its size cap.
 
-Of 96 candidate properties, Lean proved 70 and 2 more passed bounded checks.
-Another 18 were falsified, and each of those was reproduced as a bug in the real
-code. The remaining 6 gave partial results. The team notes the limit: a proof
-covers the Lean model, and the link between model and code rests on sampled
-tests.
+:::split[What came of 96 candidate properties]
+| Result | Count | Note |
+| --- | --- | --- |
+| Proved | 70 | By Lean, for the model of the code |
+| Falsified | 18 | Each was reproduced as a bug in the real code |
+| Partial | 6 | Proved only in part, or an observation |
+| Bounded | 2 | Passed bounded checks |
+
+The limit, as the team notes it: a proof covers the Lean model, and the link
+between model and code rests on sampled tests.
+:::
 
 ## What the three have in common
 
-**The harness is worth engineering.** Uber cut cost per session by half on a
-fixed model. Kiro found 18 bugs in the code around the model, across its
-harness, CLI, and Crew.
-
-**Verification needs an anchor the agent did not produce.** StrongDM keeps
-scenarios outside the codebase where it can. Kiro lets an agent write the
-proofs, but Lean checks them and people review the theorem statements. Uber
-measures its review agent against real pull requests with known bugs.
-
-**Context is a budget.** Tool schemas, long sessions, and raw tool output all
-consume tokens before the agent does anything useful. Tool search, compaction,
-and code mode exist to protect that budget.
-
-**Skills are how practice scales.** Uber's engineers built 3,600 skills, which
-run more than 30,000 times a day. Writing a process down once replaces prompting
-for it again.
-
-**Specs move to the front.** StrongDM released Attractor as specs. Kiro builds
-its workflow around specs. When agents write the code, the spec is where
-the engineering judgment goes.
+| Shared idea | Where it shows |
+| --- | --- |
+| **The harness is worth engineering** | **Uber** cut cost per session by half on a fixed model. **Kiro** found 18 bugs in the code around the model. |
+| **Verification needs an anchor the agent did not produce** | **StrongDM** keeps scenarios outside the codebase where it can. **Kiro** has Lean check the proofs and people review the theorem statements. **Uber** measures its review agent against real pull requests with known bugs. |
+| **Context is a budget.** Tool schemas, long sessions, and raw tool output use tokens before the agent does anything useful | **Uber** protects it with tool search, compaction, and code mode. |
+| **Skills are how practice scales.** Writing a process down once replaces prompting for it again | **Uber's** 3,600 skills run more than 30,000 times a day. |
+| **Specs move to the front.** When agents write the code, the spec is where the engineering judgment goes | **StrongDM** released Attractor as specs. **Kiro** builds its workflow around specs. |
 
 ## What a small team can adopt
 
@@ -267,33 +292,43 @@ Run the scenarios yourself, or have a second agent run them against the built
 application. The coding agent never edits them. This is StrongDM's holdout idea
 at the smallest useful size.
 
-### 4. Turn off MCP servers you do not use
+### 4 to 7. Protect the budget and save what repeats
 
-Each connected server adds its tool schemas to the context before the agent
-starts work. Uber measured 50K to 70K tokens of overhead with more than 100
-tools installed. List the servers your agent loads and disable the ones this
-project does not need. If your agent supports tool search, turn it on.
+:::cards
+- **4. Turn off MCP servers you do not use**
 
-### 5. Send simple subtasks to a cheaper model
+  Each connected server adds its tool schemas to the context before the agent
+  starts work. Uber measured 50K to 70K tokens of overhead with more than 100
+  tools installed.
 
-File search, log summaries, and mechanical renames do not need the strongest
-model. Uber runs subagents on a cheaper model by default and lets engineers
-override it. If your agent lets you set a model for subagents, lower the default
-and raise it for design work.
+  List the servers your agent loads and disable the ones this project does not
+  need. If your agent supports tool search, turn it on.
 
-### 6. Start fresh before the context fills up
+- **5. Send simple subtasks to a cheaper model**
 
-Uber compacts at 400K tokens even on models with a 1M window. The small-team
-version is one task per session. When a task ends, ask the agent for a short
-handoff note that lists what changed and what remains. Start the next task in a
-new session with that note.
+  File search, log summaries, and mechanical renames do not need the strongest
+  model. Uber runs subagents on a cheaper model by default and lets engineers
+  override it.
 
-### 7. Turn repeated workflows into skills
+  If your agent lets you set a model for subagents, lower the default and raise
+  it for design work.
 
-The third time you type the same instructions, save them as a skill. A skill is
-a folder with a `SKILL.md` file that says when to use it and what to do.
-[Using Matt Pocock's Skills](/posts/using-matt-pocock-skills/) covers a
-ready-made set.
+- **6. Start fresh before the context fills up**
+
+  Uber compacts at 400K tokens even on models with a 1M window. The small-team
+  version is one task per session.
+
+  When a task ends, ask the agent for a short handoff note that lists what
+  changed and what remains. Start the next task in a new session with that note.
+
+- **7. Turn repeated workflows into skills**
+
+  The third time you type the same instructions, save them as a skill: a folder
+  with a `SKILL.md` file that says when to use it and what to do.
+
+  [Using Matt Pocock's Skills](/posts/using-matt-pocock-skills/) covers a
+  ready-made set.
+:::
 
 :::caution[A dark factory removes your last line of review]
 Without code review, correctness depends on how well your scenarios cover real
@@ -319,13 +354,9 @@ catch.
 ## Conclusion
 
 A software factory is a division of labor. People decide what to build and how
-to check it, and agents do the building. StrongDM shows how far that can go.
-Uber shows what it costs to run at scale. Kiro shows how much engineering the
-harness needs.
-
-A small team does not have to remove review to benefit. Start with a clear spec,
-fast checks, and one check the agent cannot edit. Add the rest when the token
-bill or the repetition tells you to.
+to check it, and agents do the building. Start with the spec, the checks, and the
+one check the agent cannot edit. Add the rest when the token bill or the
+repetition tells you to.
 
 ## References
 
