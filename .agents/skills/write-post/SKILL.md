@@ -7,17 +7,17 @@ description: Write, revise, check and publish a post on Isandrel's Blog (this re
 
 ## 1. Agree on the topic
 
-Use the topic and angle the owner gives. Choose the kind of post first, because it decides the layout:
+Use the topic and angle the owner gives, in the sense the owner gave them. Most posts explain something or show how to do it, and need no opinion. Two kinds have a layout of their own. Use one only where it fits:
 
 | Kind | Write it when | Front matter | Copy the order from |
 |---|---|---|---|
-| Reading notes | The owner read others and has an own understanding of it | `kind: reading` | `src/content/posts/example-reading-notes.md` |
-| My take | The thought is the owner's own | `kind: idea` | `src/content/posts/example-my-take.md` |
-| Guide | The reader follows steps, or looks something up | none | an existing guide |
+| Explainer or guide | The reader wants to understand something, follow steps or look something up | none | an existing guide |
+| Reading notes | The post is about one text or a few, and what the owner takes from them | `kind: reading` | `src/content/posts/example-reading-notes.md` |
+| My take | The owner has said a view and wants to argue for it | `kind: idea` | `src/content/posts/example-my-take.md` |
 
-Send the owner the thesis as one sentence before you draft the post, with an exact Chinese translation. It is theirs to accept or change.
+Before you draft the post, send the owner its title and one sentence on what it says, with an exact Chinese translation. Both are theirs to accept or change.
 
-Read [references/editorial.md](references/editorial.md) first: it holds the reader, the two kinds of post and the checks before publishing, and wins over the general advice below.
+Read [references/editorial.md](references/editorial.md) first: it holds the reader, what a post contains and the checks before publishing, and wins over the general advice below.
 
 Search `src/content/posts/` for the subject. Update an existing post (set `updated:`) instead of writing a second one on the same thing.
 
@@ -37,7 +37,7 @@ description: "One sentence on what the reader gets. Search results and link prev
 image: ""            # or ./cover.jpg, with the post in its own folder as index.md
 tags: [Cloudflare Workers, Self-Hosting]
 category: "Development"
-kind: reading        # or idea; leave the line out for a guide
+kind: reading        # or idea; leave the line out for an explainer or a guide
 draft: true          # until the owner approves it
 lang: "en"
 ---
@@ -60,30 +60,40 @@ grep -rhE '^(tags|category):' src/content/posts | sort | uniq -c
 - Never mention the author's employer, or whether the author has one. Describe products by public facts, with a source, and not as recommendations.
 - Name sources as described in "Sources and other posts" below.
 
-### Whose thought it is
+### Titles and headings
 
-A post shows the owner's own thinking. It is not a retelling.
+A reader who sees only the title knows what the post is about.
+
+- Name the subject and what the post does with it: "How ChatGPT's New Interface Works", "What to Put in AGENTS.md". The name of the product, tool or study belongs in it.
+- No riddle, slogan, metaphor or clever contrast that makes sense only after the post: not "Your AI Product Gets One Surprise".
+- No verdict such as right, wrong or best on something that has none. A design has reasons and costs; say those.
+- Headings follow the same rules. Read the title and the headings alone: they must tell what the post covers.
+- Test it: ask someone who has not read the post, or a fresh agent with only the title, what it is about. Change the title when the answer is wrong or vague.
+
+### Whose view it is
+
+A post needs no opinion. A clear explanation is enough reason to publish.
+
+- Write an opinion only where the owner has said it. Do not make one up to give the post an edge, and do not turn a plain topic into a claim.
+- Before you write, look for what the owner has already said about the subject. A post never argues against it. When a source does, show the source to the owner first. Example: the owner's view on AGENTS.md is that shorter is better.
+- Keep what a source says apart from what the owner thinks, so that a reader can tell which is which.
+- Never invent experience, numbers or feelings for the owner. Write "I think" only for what the owner has accepted.
+- Do not only reword a source either. Explain it better: a drawing, an example, a test that was really run, two sources side by side, or a prompt to copy.
+- When a study supports a rule, read its detailed tables for the cases that go against the rule, and say so in the post.
+- Explain one process in one form: a drawing, a list of steps or prose, not two of them.
 
 **Reading notes (`kind: reading`)**
 
 1. `:::read` says what was read: title, author, date, link, and their point in one or two sentences. Everything in this card is theirs.
-2. `:::takeaways[My reading]` says what the owner makes of it.
-3. The rest is that reading: what the source shows and does not show, where the owner disagrees, what the owner would do. It weighs more than the summary. As a check, take out every sentence that the authors could have written; most of the post must still be there.
+2. `:::takeaways[My reading]` says what the owner makes of it. When the owner has given no view, write `:::takeaways[In short]` with what the source shows.
+3. The rest explains the source: what it shows, what it does not show, and what a reader can do with it.
 4. `:::references` at the end.
 
 **My take (`kind: idea`)**
 
-1. `:::claim` holds one sentence that a well-informed reader could disagree with and that no source of the post makes. The title says the same thing shorter.
+1. `:::claim` holds the owner's view in one plain sentence, as the owner said it.
 2. Then the argument, an example or a drawing, and the strongest objection with an honest answer: `:::cards{columns=1}`, with the objection as the bold name and the answer under it.
 3. Sources are evidence, linked in the sentence that needs them. There is no list at the end.
-
-**Both**
-
-- At least one thing that exists nowhere else: a test that was really run, a rule for a decision, a drawing.
-- Never invent experience, numbers or feelings for the owner. Write "I think" only for what the owner has accepted.
-- A sharp claim draws attention. Hype, a rhetorical question and "nobody talks about this" do not.
-- When a study supports a rule, read its detailed tables for the cases that go against the rule, and say so in the post.
-- Explain one process in one form: a drawing, a list of steps or prose, not two of them.
 
 ### Show it instead of describing it
 

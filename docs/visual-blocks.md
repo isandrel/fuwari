@@ -258,13 +258,13 @@ All styles are in `src/styles/visual-blocks.css`.
 
 | | `kind: reading` | `kind: idea` |
 | --- | --- | --- |
-| For | I read something, understood it, and have my own view of it | A thought of my own |
+| For | Notes on one text or a few | A view of my own that I argue for |
 | Opens with | `:::read`: what I read, and their point | `:::claim`: the sentence I argue for |
-| Then | `:::takeaways[My reading]`, then the post | Argument, example, drawing, objection |
+| Then | `:::takeaways[My reading]`, or `[In short]` without a view of my own, then the post | Argument, example, drawing, objection |
 | Sources | `:::references` at the end | Few, linked in the sentence. No list |
 | Example | `src/content/posts/example-reading-notes.md` | `src/content/posts/example-my-take.md` |
 
-A post without `kind`, such as a guide, looks as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
+Most posts, such as explainers and guides, need no `kind` and look as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
 
 `src/components/PostKind.astro` draws the label. These files of the theme show it: `src/components/PostCard.astro`, `src/components/ArchivePanel.svelte`, `src/pages/archive.astro` and `src/pages/posts/[...slug].astro`.
 
