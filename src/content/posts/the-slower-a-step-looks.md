@@ -228,9 +228,9 @@ The arithmetic is safe, but the best time is an estimate. If people who tried th
 were usually wrong about the best time by ten times or more, the rule would send
 them the wrong way. Then I would go back to tuning whatever is on top.
 
-## References
-
+:::references
 - [Reducing double spend latency from 40 ms to < 1 ms on privacy proxy](https://blog.cloudflare.com/reducing-double-spend-latency-from-40-ms-to-less-than-1-ms-on-privacy-proxy)
 - [When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM](https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce)
 - [Bookmark Scout: performance measurements](https://github.com/isandrel/bookmark-scout/blob/main/apps/extension/tests/perf/perf.toml)
 - [Chasing that 32 ms tail latency in ClickHouse](https://clickhouse.com/blog/chasing-32ms-tail-latency-clickhouse)
+:::
