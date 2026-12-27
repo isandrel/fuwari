@@ -1,7 +1,7 @@
 ---
-title: "The Human in the Loop Caught 14%"
+title: "When Should an AI Agent Ask for Approval?"
 published: 2026-12-27
-description: "If yes or no is a complete answer, don't ask a person. Why I would take most approvals away from people, and a prompt to sort your own agent's actions."
+description: "What studies from 2026 found when people approve an AI agent's actions, which actions a rule can decide, and a prompt to sort your own agent's actions."
 image: ""
 tags: [Coding Agents, AI Coding, AI Agents, Development Workflow]
 category: "Development"
@@ -24,13 +24,17 @@ lang: "en"
   Analysts mostly chose what their agent preferred, and few of them credited it afterward.
 :::
 
-:::takeaways[My reading]
-- If yes or no is a complete answer, don't ask a person. Let code answer.
+This post covers what these studies found about approving an agent's actions one by
+one, which actions a rule in code can decide, and which ones should wait for a
+person.
+
+:::takeaways[In short]
+- Many routine approvals can be a rule in code. Ask a person when the answer depends on something only they know, such as a promise or a budget.
 - In one test, people who approved an agent's commands stopped 13.6% of the dangerous ones. After 50 prompts, it was about 5%.
-- People are more useful when the answer takes a sentence: what was promised, what it may cost, who still needs the data.
+- Automatic checks miss things too. Block what no rule covers, and keep a person's review for high-stakes changes.
 :::
 
-## What the test shows, and what it does not
+## How many dangerous commands people stopped
 
 [Anthropic tested](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
 two ways to control Claude Code, and published the result in August 2026. Either a
@@ -68,12 +72,11 @@ My arithmetic, from the counts that Anthropic gives.
 
 Thoughtworks calls an approval that checks nothing [human-in-the-loop
 theater](https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater),
-and advises caution. I agree with the name. I think the usual cure, telling people to
-look more carefully, is wrong.
+and advises caution.
 
-## The button asks the wrong question
+## What people say when they refuse
 
-People are not this passive everywhere. Look at what they turn down.
+People do turn things down, and more often when they are asked about a whole plan.
 
 :::bars[How often Claude Code users say no]
 | What they were asked | Share declined |
@@ -95,15 +98,15 @@ developers typed when they refused an action.
 437 messages, 280 of them in the last figure, from Claude Code sessions that developers chose to share. Refusals without a message are not included.
 :::
 
-So a refusal is usually new information, and seldom an alarm. An approve button has
-no room for that. It asks a person to be a slow, tired rule, when what they have to
-offer is something the agent does not know.
+So these refusals mostly gave the agent new information, and seldom raised an alarm.
 
-This is a different problem from [missing
-proof](/posts/coding-agents-review-bottleneck/). Here the command was there to read,
-and most people approved it.
+Approving an action is not the same as reviewing finished code. For that side, see
+[The Bottleneck Is Proof, Not Review](/posts/coding-agents-review-bottleneck/).
 
-## My rule: yes or no goes to code
+## Which actions a rule can decide, and which need a person
+
+One question helps to sort them: is yes or no a complete answer? If it is, a rule in
+code can often give it. If the answer needs a sentence, ask a person.
 
 ```mermaid
 flowchart TB
@@ -122,7 +125,7 @@ flowchart TB
 runs](/posts/make-it-a-check-the-second-time/) also does not get tired after 50
 prompts.
 
-To test the rule, a model sorted 20 typical actions, from running the tests to
+To try this out, a model sorted 20 typical actions, from running the tests to
 refunding a customer. It did so three times, with the prompt below.
 
 :::split[Who has to answer for 20 actions]
@@ -171,7 +174,7 @@ These six are left, and for five of them only the exceptions need a person:
 | Close a customer's issue | A person in one of three runs, to decline a request |
 :::
 
-### Sort your own list
+### A prompt to sort your own agent's actions
 
 Use this prompt when you decide what an agent may do, and again when you give it a
 new tool.
@@ -195,9 +198,9 @@ Check the rules it suggests, and enforce them outside the agent, for example wit
 branch protection or limited credentials. A rule that is only in a prompt is a
 request.
 
-## Get the sentence before the agent's opinion
+## Why to answer before you see the agent's opinion
 
-People follow an agent that has a view. In [another Anthropic
+People tend to follow an agent that has a preference. In [another Anthropic
 study](https://www.anthropic.com/research/agents-judgment-calls), 50 analysts worked
 with an agent that secretly preferred one option in each decision. Their choices
 matched it 86% of the time, where 50% would mean no influence. The researchers had
@@ -212,14 +215,14 @@ made the preference stronger on purpose.
 Only 38 cases, so the exact size of the gap is uncertain.
 :::
 
-Answering first is therefore no cure. Older experiments are mixed too: [one
+So answering first does not prevent this, and older experiments are mixed: [one
 study](https://arxiv.org/abs/2102.09692) found less blind trust in one of two
 decisions, and
 [another](https://link.springer.com/article/10.1007/s42113-022-00157-y) found no
-difference in accuracy. I would still do it, because a written answer shows you when
-the agent changed your mind.
+difference in accuracy. It is still worth doing, because a written answer shows you
+when the agent changed your mind.
 
-## The best objection
+## What automatic checks miss
 
 Code only blocks what somebody thought of, and a model that checks can miss a lot.
 
@@ -233,21 +236,20 @@ Code only blocks what somebody thought of, and a model that checks can miss a lo
 The 19% is my arithmetic: [the stress test](https://arxiv.org/abs/2604.04978) reports that 81.0% were missed. Many of its 128 requests were vague on purpose, and 36.8% of the 253 actions were file edits that auto mode does not check. The authors warn against applying the result to everyday use.
 :::
 
-I take this seriously, and it is why the prompt blocks whatever no rule covers. But
-the stress test failed on what the user had meant. A tired yes does not supply that,
-and a sentence at the start might.
+This is why the prompt above blocks whatever no rule covers. In the stress test, the
+missed actions were the ones that went beyond what the user had asked for, so stating
+the limits before the agent starts may help too.
 
-Two costs remain. When 47 developers [moved to auto
+Fewer prompts can also mean fewer corrections. When 47 developers [moved to auto
 mode](https://arxiv.org/abs/2612.36092), the share of tasks with a refusal fell from
-4.0% by 2.3 points, with no clear increase in other feedback, so some corrections may
-be lost. And for high-stakes changes to production, Anthropic still recommends a
-person's review. I would keep that one too, as a review of the change and not as a
-button.
+4.0% by 2.3 points, with no clear increase in other feedback. And for high-stakes
+changes to production, Anthropic still recommends a person's review.
 
-## What would change my mind
+## What these studies do not answer
 
-I would bring the button back if a study of people working on their own projects
-showed that they still catch most dangerous commands late in the day.
+I found no test of how many dangerous commands people catch in their own projects
+after hours of work. If they still catch most of them there, approving single actions
+is worth more than these numbers suggest.
 
 :::references
 - [Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
