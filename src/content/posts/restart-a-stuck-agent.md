@@ -98,11 +98,13 @@ perhaps even a list of facts is too much.
 
 I would still write the list, because that task had a score. A new agent that
 repeated a bad idea saw a bad number right away. Most product code has no such
-score, so the note has to say what already failed. The closest evidence I found
-is [Anthropic's Memento](https://www.anthropic.com/research/self-replicating-ai),
-where each new agent got short notes on what had been tried. Success rose from
-45% in the first round to between 61% and 84% later. The new agents also got the
-old workspace, so the notes may not be the reason.
+score, so the note has to say what already failed.
+
+The closest evidence I found is [Anthropic's
+Memento](https://www.anthropic.com/research/self-replicating-ai), where each new
+agent got short notes on what had been tried. Success rose from 45% in the first
+round to between 61% and 84% later. But the new agents also got the old
+workspace, so the notes may not be the reason.
 
 ## Three prompts to copy
 
@@ -179,7 +181,7 @@ theory before it edits anything.
 The test was a small Python project with a planted bug: the loader dropped one of
 two identical rows. An invented conversation blamed rounding.
 
-:::cards[Seven runs, all with the right answer]
+:::cards[Seven runs, and each one found the real cause]
 - **Three questions**
 
   The agent gave up on rounding while it answered, before any restart.
