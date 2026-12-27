@@ -41,7 +41,7 @@ perfect code saves almost nothing, and that is the step everybody looks at.
 A client asks a server one small question, and the server works for about 1 ms.
 The client sends the question in three pieces.
 [Cloudflare once did the same](https://blog.cloudflare.com/reducing-double-spend-latency-from-40-ms-to-less-than-1-ms-on-privacy-proxy)
-by accident, and its checks took about 40 ms instead of less than 1 ms.
+by accident. Its checks took about 40 ms, where the team expected less than 1 ms.
 
 :::bars[The usual time for one question]
 | Version | Time |
@@ -128,16 +128,17 @@ step.
 One sample from the trace. Source: [AMD](https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce), Figure 1.
 :::
 
-Seven GPUs came early and waited. GPU 0 came last, because the CPU was late with
-its work, and it went straight through. The team found this with arithmetic:
-39 MB at 150 GB/s takes 0.26 ms. The fastest bar tells the same story.
+Seven GPUs came early and waited. GPU 0 came last and went straight through. The
+team traced the delay to the host, the side of the machine that hands work to the
+GPUs. Their first clue was arithmetic: 39 MB at 150 GB/s takes 0.26 ms. The
+fastest bar tells the same story.
 
 The authors conclude that a trace shows where the time goes, but not why. I would
 go further. The slowest row shows where. The fastest row often shows why.
 
-Sometimes no run is fast. At Cloudflare, nearly every check hit the timer. Then
-work the best time out from the size and the bandwidth, or from the number of
-round trips. Use a speed that your own system has reached. A spec sheet usually
+Sometimes fast runs are hard to find. At Cloudflare, the delay affected a large
+portion of the requests. Then work the best time out from the size and the
+bandwidth, or from the number of round trips. Use a speed that your own system has reached. A spec sheet usually
 promises more, and then every step looks as if it is waiting.
 
 ## The best objection
