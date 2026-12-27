@@ -86,6 +86,12 @@ So the finish line should be something outside the agent's report: a page that
 loads, a saved record, a message that arrived. Tan's guide has a good example. A
 confirmation email does not prove that the booking was saved.
 
+*Added on December 27, 2026:* a second model is not enough either. In [a study of
+customer-service agents](https://arxiv.org/abs/2611.14581), a small model acting as
+judge approved at least 10 of 11 forbidden database changes. A simple rule caught
+all 11. I write more about judges in [Your Agent Didn't Get Worse. Your Test
+Did.](/posts/your-agent-didnt-get-worse-your-test-did/)
+
 ## The rule I would add
 
 **Before a job runs on its own, write down when it is finished, when it calls a
@@ -165,6 +171,7 @@ without one.
 ### Research and other documentation
 
 - [Quantifying Overclaiming Propensity in Frontier LLM Agents](https://arxiv.org/abs/2609.20812)
+- [When Evaluators of AI Agents Disagree](https://arxiv.org/abs/2611.14581)
 - [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines), Claude Code
 - [Heartbeat](https://docs.openclaw.ai/gateway/heartbeat.md), OpenClaw
 
