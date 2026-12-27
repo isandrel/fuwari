@@ -72,7 +72,7 @@ one place. For two places it could show the card twice, but not
 model puts an answer together from small parts. OpenAI calls this Intelligent UI.
 
 :::embed[The same question, answered in two shapes]{src="chatgpt-interface/side-by-side.html"}
-A mock-up with made-up walks. On the left you carry the numbers from one card to the other yourself. On the right you read across.
+A mock-up with made-up walks. With two cards you carry the numbers from one to the other yourself. In one table you read across.
 :::
 
 The parts are few, and they repeat from one answer to the next:
@@ -134,22 +134,6 @@ on a phone. Its own components bring those choices with them.
 My own example. The second one follows the markup that [OpenUI](https://www.openui.com/blog/how-chatgpt-intelligent-ui-works) found in ChatGPT on the web. OpenUI's maker sells tools for generated interfaces.
 :::
 
-OpenAI gives the reason in one sentence:
-
-> The more layout, styling, and behavior each component supplies by default, the
-> fewer decisions the model has to get right on that single pass and fewer
-> tokens it has to spend on the details.
-
-Companies that build plugins for ChatGPT get similar limits. These are from
-[OpenAI's guidelines](https://developers.openai.com/plugins/concepts/ui-guidelines):
-
-| Rule for a card in the chat | What I think it protects |
-| --- | --- |
-| Two actions at most | One clear next step |
-| No tabs and no deeper pages | The chat stays the only place to navigate |
-| No scrolling inside the card | A swipe always moves the chat |
-| The system's font, in few sizes | Cards from different companies look related |
-
 ## A half-written answer is already usable
 
 The model writes an answer from top to bottom. An interface that waited for the
@@ -197,7 +181,7 @@ A mock-up, not the real screens. The numbers count the taps. In the new app, a d
 | I do not use ChatGPT | 8% |
 | I have not got it yet | 3% |
 
-A poll by [Android Authority](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/), read on December 27, 2026. It asks about the whole design, not only the button. Readers chose to vote, so annoyed users may be overrepresented. The answers are shortened, and rounding takes them to 101%.
+A poll by [Android Authority](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/), read on December 27, 2026. It asks about the whole design, not only the button. Readers chose to vote, so annoyed users may be overrepresented. I shortened the answers.
 :::
 
 OpenAI said it removed the button to make the app simpler. The screen is simpler.
@@ -223,13 +207,9 @@ A mock-up with a made-up recipe. Change the number of guests. With six, both ver
 It can be worse than a roast. In [OpenUI's test](https://www.openui.com/blog/how-chatgpt-intelligent-ui-works),
 switching what a chart showed turned a revenue figure from $6,930 into $256,410.
 
-### Three smaller problems
+### Two smaller problems
 
-:::cards[Not everyone gains from a richer answer]{columns=3}
-- **It gets long**
-
-  On a phone, one reader found that you have to [scroll far down](https://news.ycombinator.com/item?id=50002069) to reach the content.
-
+:::cards[Not everyone gains from a richer answer]{columns=2}
 - **It can lock people out**
 
   A blind iPhone user [reports](https://community.openai.com/t/accessibility-and-voice-over-for-visual-impaired-users/1426464) that the latest update works badly with VoiceOver, the screen reader. This is one report, not a test.
@@ -255,7 +235,6 @@ start as many new chats as before. Then it was only the shock of a change.
 - [How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui/)
 - [GPT-6 and Intelligent UI for everyone](https://openai.com/index/gpt-6-for-everyone/)
 - [Intelligent UI in ChatGPT](https://help.openai.com/en/articles/20001598-intelligent-ui-in-chatgpt)
-- [UI guidelines](https://developers.openai.com/plugins/concepts/ui-guidelines)
 
 ### Research and reactions
 

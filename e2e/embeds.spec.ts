@@ -123,7 +123,7 @@ test("a sample is there after a change of page without a reload", async ({
 	});
 	await page.locator(`main a[href="${post}"]`).first().click();
 	await expect(
-		sample(page, "Starting a new chat").getByText("Before: one tap"),
+		sample(page, "Starting a new chat").getByText("Before: New chat takes one tap"),
 	).toBeVisible();
 	await expect(page.locator(".vb-embed template")).toHaveCount(0);
 	await expect(page.locator("body")).toHaveAttribute("data-same-load", "yes");
