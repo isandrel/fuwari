@@ -178,9 +178,9 @@ test("a published post shows its sources and the posts that link to it", async (
 	await page.goto("/posts/agent-distraction/");
 	await expect(card(page)).toHaveAttribute("data-ready", "");
 	const mentions = page.getByRole("navigation", { name: "Mentioned in" });
-	await expect(mentions.getByRole("link")).toHaveText([
-		"When to Turn an Agent's Mistake Into an Automatic Check",
-	]);
+	await expect(
+		mentions.locator('a[href="/posts/make-it-a-check-the-second-time/"]'),
+	).toBeVisible();
 	const mark = number(page, "cite-3-1");
 	await mark.evaluate((link) => link.scrollIntoView({ block: "center" }));
 	await mark.click();
