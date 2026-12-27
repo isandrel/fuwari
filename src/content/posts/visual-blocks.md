@@ -590,6 +590,20 @@ Something with a cost, here in another color: `:::caution{tone="violet"}`.
 
 ::github{repo="isandrel/fuwari"}
 
+## A sample of its own
+
+A drawing that only one post needs is an HTML file in `src/embeds`, not a block. This one is `src/embeds/example.html`:
+
+:::embed[A lamp with two states]{src="example.html"}
+A made-up sample. It has no script and follows the light and dark mode.
+:::
+
+```markdown
+:::embed[A lamp with two states]{src="example.html"}
+A made-up sample. It has no script and follows the light and dark mode.
+:::
+```
+
 ## Sources
 
 Link the words of the text to the source, as in any Markdown. `:::references` at the end of the post holds one list of links, each with the title of its source, and does the rest:

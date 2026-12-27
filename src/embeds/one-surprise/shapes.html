@@ -1,0 +1,161 @@
+<style>
+    ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem 1rem;
+    }
+
+    @container (min-width: 32rem) {
+        ul {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 0.5rem;
+    }
+
+    strong, li span {
+        display: block;
+    }
+
+    text, .dark {
+        fill: var(--ink);
+    }
+
+    text {
+        font-weight: 600;
+    }
+
+    .soft {
+        fill: color-mix(in oklab, var(--ink) 25%, var(--surface));
+    }
+
+    .mark {
+        fill: var(--accent);
+    }
+
+    .box {
+        fill: var(--tint);
+        stroke: var(--line);
+    }
+
+    .line, .dark-line, .ring, .hair, .dash, .tick {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .line {
+        stroke-width: 2.5;
+    }
+
+    .dark-line {
+        stroke: var(--ink);
+    }
+
+    .hair, .dash {
+        stroke: color-mix(in oklab, var(--ink) 18%, var(--surface));
+        stroke-width: 1;
+    }
+
+    .dash {
+        stroke-dasharray: 3 4;
+    }
+
+    .tick {
+        stroke: var(--surface);
+    }
+</style>
+<div class="frame">
+    <ul>
+        <li>
+            <svg viewBox="16 0 248 132" aria-hidden="true">
+                <rect class="box" x="24" y="6" width="112" height="120" rx="14"/><rect class="soft" x="36" y="18" width="44" height="6" rx="3"/><text x="36" y="54" font-size="26">6 km</text><path class="hair" d="M36 68H124"/><rect class="soft" x="36" y="78" width="34" height="5" rx="2"/><rect class="dark" x="36" y="88" width="52" height="7" rx="3"/><rect class="soft" x="36" y="102" width="30" height="5" rx="2"/><rect class="dark" x="36" y="112" width="40" height="7" rx="3"/>
+                <rect class="box" x="144" y="6" width="112" height="120" rx="14"/><rect class="soft" x="156" y="18" width="44" height="6" rx="3"/><text x="156" y="54" font-size="26">9 km</text><path class="hair" d="M156 68H244"/><rect class="soft" x="156" y="78" width="34" height="5" rx="2"/><rect class="dark" x="156" y="88" width="52" height="7" rx="3"/><rect class="soft" x="156" y="102" width="30" height="5" rx="2"/><rect class="dark" x="156" y="112" width="40" height="7" rx="3"/>
+            </svg>
+            <strong>Paired cards</strong>
+            <span class="small muted">Two things on the same points</span>
+        </li>
+        <li>
+            <svg viewBox="16 0 248 132" aria-hidden="true">
+                <rect class="dark" x="24" y="8" width="150" height="8" rx="3"/>
+                <path class="dash" d="M24 34H256M24 64H256M24 94H256"/>
+                <path class="line" d="M40 36L74 50L108 44L142 66L176 62L210 78L244 92"/>
+                <circle class="mark" cx="40" cy="36" r="3"/>
+                <circle class="mark" cx="74" cy="50" r="3"/>
+                <circle class="mark" cx="108" cy="44" r="3"/>
+                <circle class="mark" cx="142" cy="66" r="3"/>
+                <circle class="mark" cx="176" cy="62" r="3"/>
+                <circle class="mark" cx="210" cy="78" r="3"/>
+                <circle class="ring" cx="244" cy="92" r="7"/>
+                <circle class="mark" cx="244" cy="92" r="3.5"/>
+                <rect class="soft" x="24" y="114" width="44" height="7" rx="3"/>
+                <rect class="soft" x="212" y="114" width="44" height="7" rx="3"/>
+            </svg>
+            <strong>Chart</strong>
+            <span class="small muted">The finding in words, then the line</span>
+        </li>
+        <li>
+            <svg viewBox="16 0 248 132" aria-hidden="true">
+                <path class="dark-line" d="M64 24H164M64 66H164M64 108H164"/>
+                <path class="dark-line" d="M64 18V114M164 18V114"/>
+                <rect class="soft" x="76" y="42" width="10" height="22" rx="2"/>
+                <rect class="soft" x="90" y="36" width="10" height="28" rx="2"/>
+                <rect class="soft" x="104" y="46" width="10" height="18" rx="2"/>
+                <rect class="soft" x="120" y="84" width="30" height="22" rx="4"/>
+                <path class="line" d="M40 18V114M34 18H46M34 114H46"/>
+                <path class="line" d="M168 52H198"/>
+                <rect class="mark" x="204" y="46" width="50" height="7" rx="3"/>
+                <rect class="soft" x="204" y="59" width="34" height="5" rx="2"/>
+                <path class="line" d="M154 95H198"/>
+                <rect class="mark" x="204" y="90" width="42" height="7" rx="3"/>
+                <rect class="soft" x="204" y="103" width="50" height="5" rx="2"/>
+            </svg>
+            <strong>Labelled drawing</strong>
+            <span class="small muted">Names and sizes on the thing itself</span>
+        </li>
+        <li>
+            <svg viewBox="16 0 248 132" aria-hidden="true">
+                <rect class="dark" x="24" y="16" width="60" height="8" rx="3"/>
+                <circle class="box" cx="162" cy="20" r="14"/>
+                <rect class="dark" x="156" y="19" width="12" height="2.5" rx="1"/>
+                <text x="190" y="29" font-size="26">6</text>
+                <circle class="box" cx="236" cy="20" r="14"/>
+                <rect class="dark" x="230" y="19" width="12" height="2.5" rx="1"/>
+                <rect class="dark" x="234.75" y="14.25" width="2.5" height="12" rx="1"/>
+                <rect class="soft" x="24" y="57" width="80" height="6" rx="3"/><rect class="dark" x="208" y="56" width="48" height="8" rx="3"/><path class="hair" d="M24 73H256"/>
+                <rect class="soft" x="24" y="83" width="52" height="6" rx="3"/><rect class="dark" x="208" y="82" width="48" height="8" rx="3"/><path class="hair" d="M24 99H256"/>
+                <rect class="soft" x="24" y="109" width="66" height="6" rx="3"/><rect class="dark" x="208" y="108" width="48" height="8" rx="3"/>
+            </svg>
+            <strong>Stepper</strong>
+            <span class="small muted">One input, and several amounts follow</span>
+        </li>
+        <li>
+            <svg viewBox="16 0 248 132" aria-hidden="true">
+                <rect class="soft" x="96" y="8" width="34" height="6" rx="3"/>
+                <rect class="soft" x="156" y="8" width="34" height="6" rx="3"/>
+                <rect class="soft" x="216" y="8" width="34" height="6" rx="3"/>
+                <rect class="dark" x="24" y="33" width="50" height="7" rx="3"/><circle class="mark" cx="113" cy="36" r="8"/><circle class="ring" cx="173" cy="36" r="7.3"/><path class="mark" d="M173 28.7A7.3 7.3 0 0 0 173 43.3Z"/><circle class="ring" cx="233" cy="36" r="7.3"/><path class="hair" d="M24 54H256"/>
+                <rect class="dark" x="24" y="69" width="58" height="7" rx="3"/><circle class="ring" cx="113" cy="72" r="7.3"/><circle class="mark" cx="173" cy="72" r="8"/><circle class="mark" cx="233" cy="72" r="8"/><path class="hair" d="M24 90H256"/>
+                <rect class="dark" x="24" y="105" width="42" height="7" rx="3"/><circle class="ring" cx="113" cy="108" r="7.3"/><path class="mark" d="M113 100.7A7.3 7.3 0 0 0 113 115.3Z"/><circle class="mark" cx="173" cy="108" r="8"/><circle class="mark" cx="233" cy="108" r="8"/>
+            </svg>
+            <strong>Dot ratings</strong>
+            <span class="small muted">Strong, partial or weak at a glance</span>
+        </li>
+        <li>
+            <svg viewBox="16 0 248 132" aria-hidden="true">
+                <circle class="mark" cx="34" cy="24" r="9"/><path class="tick" d="M30 24L33 27L38.5 21"/><rect class="soft" x="58" y="11" width="34" height="5" rx="2"/><rect class="dark" x="58" y="21" width="104" height="7" rx="3"/><rect class="soft" x="58" y="33" width="180" height="5" rx="2"/><path class="hair" d="M24 45H256"/>
+                <circle class="ring" cx="34" cy="66" r="8.3"/><rect class="soft" x="58" y="53" width="34" height="5" rx="2"/><rect class="dark" x="58" y="63" width="88" height="7" rx="3"/><rect class="soft" x="58" y="75" width="150" height="5" rx="2"/><path class="hair" d="M24 87H256"/>
+                <circle class="ring" cx="34" cy="108" r="8.3"/><rect class="soft" x="58" y="95" width="34" height="5" rx="2"/><rect class="dark" x="58" y="105" width="96" height="7" rx="3"/><rect class="soft" x="58" y="117" width="166" height="5" rx="2"/>
+            </svg>
+            <strong>Checklist</strong>
+            <span class="small muted">Things to do, in order</span>
+        </li>
+    </ul>
+</div>

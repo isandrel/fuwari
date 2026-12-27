@@ -1,0 +1,143 @@
+<style>
+    .phone {
+        min-height: 11rem;
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 1.125rem 1.125rem 0 0;
+        border-bottom: 0;
+        background: var(--surface);
+    }
+
+    .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .button {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.25rem;
+        white-space: nowrap;
+        padding: 0 0.75rem;
+        border-radius: 1.125rem;
+        background: var(--tint);
+    }
+
+    .plain {
+        width: 4.5rem;
+        height: 0.5rem;
+        border-radius: 0.25rem;
+        background: var(--line);
+    }
+
+    .tap {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 1.375rem;
+        height: 1.375rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--surface);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .dots {
+        letter-spacing: 0.1em;
+        font-weight: 700;
+    }
+
+    .menu {
+        display: grid;
+        gap: 0.875rem;
+        width: 11rem;
+        margin: 0.5rem 0 0 auto;
+        padding: 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: 0.875rem;
+    }
+
+    .menu .new {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .cost {
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .cost strong {
+        display: block;
+        color: var(--accent);
+        font-size: 1.625rem;
+        font-weight: 600;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .frame:has([value="5"]:checked) [data-chats]:not([data-chats="5"]),
+    .frame:has([value="10"]:checked) [data-chats]:not([data-chats="10"]),
+    .frame:has([value="20"]:checked) [data-chats]:not([data-chats="20"]) {
+        display: none;
+    }
+
+    .switch {
+        justify-content: center;
+        margin: 1.25rem 0 0;
+    }
+
+    .talk {
+        display: grid;
+        gap: 0.625rem;
+        margin-top: 1.25rem;
+    }
+
+    .talk .plain:nth-child(1) {
+        width: 85%;
+    }
+
+    .talk .plain:nth-child(2) {
+        width: 70%;
+    }
+</style>
+<div class="frame">
+    <div class="columns">
+        <section>
+            <h4>Before: New chat takes one tap</h4>
+            <div class="phone">
+                <div class="bar">
+                    <span class="plain"></span>
+                    <span class="button"><span class="tap">1</span>New chat</span>
+                </div>
+                <div class="talk"><span class="plain"></span><span class="plain"></span></div>
+            </div>
+        </section>
+        <section>
+            <h4>After: two taps through the menu</h4>
+            <div class="phone">
+                <div class="bar">
+                    <span class="plain"></span>
+                    <span class="button"><span class="tap">1</span><span class="dots" role="img" aria-label="Menu with three dots">•••</span></span>
+                </div>
+                <div class="menu">
+                    <span class="new">New chat<span class="tap">2</span></span>
+                    <span class="plain"></span>
+                    <span class="plain"></span>
+                </div>
+            </div>
+        </section>
+    </div>
+    <fieldset class="switch">
+        <legend>New chats a day:</legend>
+        <label><input type="radio" name="chats" value="5">5</label>
+        <label><input type="radio" name="chats" value="10" checked>10</label>
+        <label><input type="radio" name="chats" value="20">20</label>
+    </fieldset>
+    <p class="cost" aria-live="polite"><strong><span data-chats="5">1,825</span><span data-chats="10">3,650</span><span data-chats="20">7,300</span></strong> more taps a year</p>
+</div>

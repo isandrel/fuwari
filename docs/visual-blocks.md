@@ -249,6 +249,7 @@ These touch files of the theme, so look here after an update from upstream Fuwar
 | `src/plugins/rehype-component-github-card.mjs` | The same | Tone and overrides |
 | `astro.config.mjs` | Code blocks read `design.code`; `remarkBlockOptions`, `visualBlocks` and `rehypeLinks` are added | Values from the config folder |
 | `src/pages/posts/[...slug].astro` | `PostMentions` after the text of the post | The posts that link here |
+| `astro.config.mjs` | `remarkEmbeds` and `EmbedComponent` are added | Samples in HTML |
 
 All styles are in `src/styles/visual-blocks.css`.
 
@@ -328,6 +329,26 @@ flowchart TB
 The shape sets the color, so the color never says something on its own: `[a box]` takes the first color of the palette, `{a decision}` or `(a rounded box)` the second, and `[(stored data)]` the third.
 
 `config/default/elements/diagram.toml` holds these tones, the text size and the room between boxes.
+
+## Embed a sample in HTML
+
+For a drawing that only one post needs, such as a mock-up of a screen, write an HTML file instead of a block. Put it in `src/embeds`, in a folder with the name of the post, and name it in the post:
+
+```markdown
+:::embed[A lamp with two states]{src="example.html"}
+The caption. Say here that it is a mock-up, and what to try.
+:::
+```
+
+The title is required, and screen readers read it as the name of the figure. The file goes into the page when the site is built, in a [declarative shadow root](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode). Compared with an `iframe`, it is as tall as its content from the start, follows the light and dark mode without a script, loads nothing extra and works without JavaScript. Its styles stay inside, and those of the blog stay outside, so class names and ids can be short.
+
+- Start from [`src/embeds/example.html`](../src/embeds/example.html): a `<style>` and one `<div class="frame">`. `src/embeds/base.css` comes before every sample and holds the colors (`--ink`, `--muted`, `--line`, `--surface`, `--tint`, `--accent`), the frame, a row of choices (`.switch`) and two things side by side (`.columns`).
+- A sample has no script. Radio buttons and checkboxes with `:has(:checked)` show and hide its parts, so touch and keyboard work by themselves. When the parts differ in height, use `visibility: hidden` and not `display: none`, so the text below does not jump.
+- Follow the width of the sample, not of the window: `@container (min-width: 32rem)`.
+- Scripts, pictures, frames and addresses of other sites stop the build.
+- The feed gets the title and the caption.
+
+`src/plugins/embeds.ts` reads the files, and `src/scripts/embeds.ts` opens them after a change of page without a reload.
 
 ## Add or remove a block
 
