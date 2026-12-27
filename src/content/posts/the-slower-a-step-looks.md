@@ -107,10 +107,11 @@ In that test, the first of the 200 questions took only 1.0 ms, because Linux doe
 not use the timer yet on a new connection. That one run shows the best time, and
 you do not have to know anything about networks to see it.
 
-The same clue was in a much bigger trace. In December 2026, an
+The same clue was in a much bigger trace, which an
 [AMD team](https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce)
-looked at eight GPUs that ran one AI model. Adding up their partial results took
-nearly half the time of one phase, and the team almost rewrote that step.
+published in December 2026. Eight GPUs ran one AI model. Adding up their partial
+results took nearly half the time of one phase, and the team almost rewrote that
+step.
 
 :::bars[One step on eight GPUs]
 | GPU | Time in the step |
