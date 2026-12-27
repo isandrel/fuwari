@@ -19,7 +19,7 @@ class Blank extends ExpressiveCodeAnnotation {
 
 	render({ nodesToTransform }: AnnotationRenderOptions) {
 		return nodesToTransform.map((node) =>
-			h("mark", { class: "prompt-blank", "data-tone": this.tone }, node),
+			h("span", { class: "prompt-blank", "data-tone": this.tone }, node),
 		);
 	}
 }

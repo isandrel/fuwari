@@ -4,18 +4,9 @@ import { umamiConfig } from "../src/config";
 
 const origin = `http://localhost:${draftPort}`;
 const shots: [string, string, string | null, string][] = [
-	["real-reading", "posts/agent-distraction/", null, "light"],
-	["real-idea", "posts/your-ai-product-gets-one-surprise/", null, "light"],
-	["real-idea-dark", "posts/your-ai-product-gets-one-surprise/", null, "dark"],
-	["real-objection", "posts/your-ai-product-gets-one-surprise/", "#the-best-objection", "light"],
-	["real-prompt", "posts/your-ai-product-gets-one-surprise/", "#two-prompts-to-copy", "light"],
-	["real-archive", "archive/", null, "light"],
-	["home", "", null, "light"],
-	["example-reading", "posts/example-reading-notes/", null, "light"],
-	["example-take", "posts/example-my-take/", null, "light"],
 	["prompt", "posts/visual-blocks/", "#prompts-to-copy", "light"],
-	["fold", "posts/visual-blocks/", ".vb-table:has(.vb-fold)", "light"],
-	["fold-dark", "posts/visual-blocks/", ".vb-table:has(.vb-fold)", "dark"],
+	["dark-stopped", "posts/your-ai-product-gets-one-surprise/", null, "dark"],
+	["dark-moving", "posts/your-ai-product-gets-one-surprise/", null, "dark"],
 ];
 for (const [name, address, place, theme] of shots)
 	test(`picture ${name}`, async ({ page }, { project }) => {
@@ -36,9 +27,20 @@ for (const [name, address, place, theme] of shots)
 			await page
 				.locator(place)
 				.evaluate((node) => node.scrollIntoView({ block: "center" }));
-		await page.waitForTimeout(500);
+		await page.waitForTimeout(1500);
+		if (theme === "dark")
+			console.log(
+				"HEADER",
+				project.name,
+				await page
+					.locator("#navbar > div")
+					.evaluate((node) => {
+						const all = [node, ...node.querySelectorAll("*")];
+						return all.slice(0, 4).map((n) => `${n.className} ${getComputedStyle(n).backgroundColor}`).join(" | ");
+					}),
+			);
 		const picture = await page.screenshot({
-			animations: "disabled",
+			animations: name === "dark-moving" ? "allow" : "disabled",
 			style: "astro-dev-toolbar { display: none }",
 			quality: 70,
 			scale: "css",
