@@ -165,7 +165,8 @@ test("a press copies the post", async ({ page, context, browserName }) => {
 	const before = await button(page).boundingBox();
 	await button(page).click();
 	await expect(button(page)).toHaveText(done);
-	expect((await button(page).boundingBox())?.width).toBe(before?.width);
+	const after = await button(page).boundingBox();
+	expect(after?.width).toBeCloseTo(before?.width ?? 0, 1);
 
 	const copied = await page.evaluate(
 		(isReal) =>

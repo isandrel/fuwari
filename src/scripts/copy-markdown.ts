@@ -38,7 +38,7 @@ document.addEventListener("click", async (press) => {
 	if (event) window.umami?.track(event);
 	const label = words.textContent;
 	// The row keeps its place while the shorter word shows.
-	link.style.minWidth = `${link.offsetWidth}px`;
+	link.style.minWidth = `${link.getBoundingClientRect().width}px`;
 	words.textContent = done;
 	setTimeout(() => {
 		words.textContent = label;
