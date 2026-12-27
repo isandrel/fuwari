@@ -176,8 +176,8 @@ against the page.
 ## After you install one
 
 Once a Bot runs, the next question is when its work is finished and when it should
-call you. That is the subject of [What Grok Bot's Best Practices Get Right, and the Rule I'd
-Add](/posts/grok-bot-best-practices/).
+call you. That is the subject of [Grok Bot Best
+Practices for Automatic Jobs](/posts/grok-bot-best-practices/).
 
 :::references
 - [Bot Marketplace](https://grok.com/marketplace)
