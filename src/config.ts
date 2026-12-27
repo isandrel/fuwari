@@ -1,4 +1,3 @@
-import type { RenderOptions } from "pele";
 import type {
 	ExpressiveCodeConfig,
 	LicenseConfig,

@@ -369,10 +369,6 @@
 }
 
 .custom-md .vb-cards {
-    .vb-name {
-        font-size: 1.0625rem;
-    }
-
     .vb-body:has(> .vb-point) {
         display: flex;
         flex-direction: column;
