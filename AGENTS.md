@@ -1,0 +1,38 @@
+# AGENTS.md
+
+Isandrel's Blog, live at <https://blog.isandrel.com>. A static [Astro](https://astro.build) site and a fork of the [Fuwari](https://github.com/saicaca/fuwari) theme.
+
+## Map
+
+| Path | Holds |
+|---|---|
+| `src/content/posts/` | Posts. The file or folder name is the address: `posts/my-post.md` becomes `/posts/my-post/` |
+| `src/content/spec/about.md` | The About page |
+| `src/config.ts` | Site title, profile, navigation, analytics |
+| `astro.config.mjs` | The site address (`site`) and Markdown plugins |
+| `scripts/` | `new-post.js`, build checks (`check-seo.mjs`), live check (`check-analytics.mjs`) |
+| `e2e/` | Playwright tests for the built site |
+| `.agents/skills/` | Workflows: `write-post`, `check-analytics`. `.claude/skills` links here |
+
+## Commands
+
+```bash
+bun install --frozen-lockfile
+bun run dev              # drafts are visible here
+bun run check            # types
+bunx biome ci ./src      # format and lint
+bun run build            # also runs scripts/check-seo.mjs
+bun run test:e2e         # needs a finished build; first time: bunx playwright install chromium
+bun run check:analytics  # reads the live site, adds no visit
+```
+
+Pull requests run the same checks and keep pictures of the home page at phone, tablet and desktop size in the `page-pictures` artifact. A merge to `main` deploys to Cloudflare Pages, then checks the live counters.
+
+## Rules
+
+- Everything here is public. Sign as "Isandrel". No real name, private e-mail, home path, account ID or token, in files, commits, pull requests or pictures.
+- Keep changes to theme files small, so upstream updates still merge.
+- `draft: true` hides a post from the live site: lists, tags, categories, search, RSS, sitemap and its own address. The build fails if a draft leaks.
+- The theme's example posts (`category: Examples`) are hidden this way on purpose. They stay as the reference for Markdown features. Set `draft: false` to bring one back.
+- The site address is also set in the `umami-proxy` Worker. Change both together; see `check-analytics`.
+- Use Conventional Commits with an emoji prefix, for example `📝 docs: add rclone guide`.

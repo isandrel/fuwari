@@ -6,7 +6,7 @@ description: 'Read more about Markdown features in Fuwari'
 image: ''
 tags: [Example, Markdown, Fuwari]
 category: 'Examples'
-draft: false 
+draft: true
 ---
 
 > This article is retained as a Fuwari feature example for this site’s theme.

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const origin = "https://blog.isandrel.com";
@@ -161,6 +161,25 @@ for (const match of rss.matchAll(/<link>([^<]+)<\/link>/g)) {
 		"RSS page links must use the blog host",
 	);
 }
+const feed = decode(rss);
+let hidden = 0;
+const posts = path.resolve("src/content/posts");
+for (const file of await readdir(posts, { recursive: true })) {
+	if (!file.endsWith(".md")) continue;
+	const source = await readFile(path.join(posts, file), "utf8");
+	const frontmatter = source.split(/^---$/m)[1];
+	if (!/^draft:\s*true\s*$/m.test(frontmatter)) continue;
+	hidden++;
+	const slug = file.replace(/(?:\/index)?\.md$/, "");
+	const address = `${origin}/posts/${slug}/`;
+	assert.ok(!urls.includes(address), `Draft is in the sitemap: ${slug}`);
+	assert.ok(!feed.includes(address), `Draft is in the RSS feed: ${slug}`);
+	await assert.rejects(
+		read(path.join("posts", slug, "index.html")),
+		{ code: "ENOENT" },
+		`Draft has a public page: ${slug}`,
+	);
+}
 for (const slug of [
 	"rclone-google-drive-setup",
 	"cloudflare-526-ssl-error-on-github-pages",
@@ -173,5 +192,5 @@ for (const slug of [
 	);
 }
 console.log(
-	`SEO checks passed for ${urls.length} pages and ${articles} articles, including sitemap, canonical URLs, metadata, robots.txt, RSS, and local article images.`,
+	`SEO checks passed for ${urls.length} pages and ${articles} articles, with ${hidden} drafts hidden, including sitemap, canonical URLs, metadata, robots.txt, RSS, and local article images.`,
 );

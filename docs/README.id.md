@@ -73,9 +73,9 @@ lang: id   # Isi hanya jika bahasa postingan berbeda dari bahasa default di `con
 
 Selain dukungan default Astro untuk [GitHub Flavored Markdown](https://github.github.com/gfm/), terdapat beberapa fitur tambahan:
 
-- Admonisi ([Pratinjau & Cara Pakai](https://isandrel.com/posts/markdown-extended/#admonitions))
-- Kartu repositori GitHub ([Pratinjau & Cara Pakai](https://isandrel.com/posts/markdown-extended/#github-repository-cards))
-- Kode blok ekspresif lewat Expressive Code ([Pratinjau](https://isandrel.com/posts/expressive-code/) / [Dokumentasi](https://expressive-code.com/))
+- Admonisi ([Pratinjau & Cara Pakai](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#admonitions))
+- Kartu repositori GitHub ([Pratinjau & Cara Pakai](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#github-repository-cards))
+- Kode blok ekspresif lewat Expressive Code ([Pratinjau](https://github.com/isandrel/fuwari/blob/main/src/content/posts/expressive-code.md) / [Dokumentasi](https://expressive-code.com/))
 
 ## ⚡ Perintah
 
