@@ -1,7 +1,7 @@
 ---
-title: '"Make This 100x Faster" Is Half a Prompt'
+title: 'Does Asking a Coding Agent for "100x Faster" Work?'
 published: 2026-12-27
-description: "A bold goal can push a coding agent further. Three small tests and one benchmark show why it also needs a way to prove the result."
+description: "A bold goal can push a coding agent further. Three small tests by other people and one benchmark show why it also needs a way to prove the result."
 image: ""
 tags: [Coding Agents, AI Coding, Context Engineering, Development Workflow]
 category: "Development"
@@ -10,7 +10,7 @@ lang: "en"
 ---
 
 :::takeaways[In short]
-- Lauren Tan's advice that prompts "should feel a little delusional" can work. In two small tests, asking for 100x gave far more speed than asking for "faster."
+- Lauren Tan's advice that prompts "should feel a little delusional" can work. In two small tests that other people ran, asking for 100x gave far more speed than asking for "faster."
 - I think the bold number only helps if something can show that the result is real and still correct.
 - I would write the check first and ask for 100x second.
 :::
@@ -137,7 +137,8 @@ My arithmetic from 411 of 498, 39 of 102, and 11 of 140 tasks. To pass, a fix ha
 
 So a speedup from one run on one machine is weak proof. I would ask for several
 runs before and after, on the same machine, and I would not trust a small gain. In
-[Your Agent Didn't Get Worse. Your Test Did.](/posts/your-agent-didnt-get-worse-your-test-did/),
+[Why the Same AI Model Gets Different Benchmark
+Scores](/posts/your-agent-didnt-get-worse-your-test-did/),
 I look at the same problem in coding benchmarks.
 
 ## The whole prompt

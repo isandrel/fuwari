@@ -1,5 +1,5 @@
 ---
-title: "The Bottleneck Is Proof, Not Review"
+title: "Do Coding Agents Make Code Review the Bottleneck?"
 published: 2026-12-27
 description: "A Harvard working paper says coding agents moved the bottleneck to code review. Its latest version in charts, and why I would ask for proof first."
 image: ""
@@ -121,8 +121,8 @@ support that.
 July](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
 that about 30% of the tasks in SWE-bench Pro, a well-known coding benchmark, were
 broken. Some of their tests rejected correct code, and others missed incomplete
-fixes. More on that in [Your Agent Didn't Get Worse. Your Test
-Did.](/posts/your-agent-didnt-get-worse-your-test-did/)
+fixes. More on that in [Why the Same AI Model Gets
+Different Benchmark Scores](/posts/your-agent-didnt-get-worse-your-test-did/)
 
 ## What I would do on a team
 
