@@ -1,3 +1,4 @@
+import type { RenderOptions } from "pele";
 import type {
 	ExpressiveCodeConfig,
 	LicenseConfig,
@@ -99,6 +100,14 @@ export const visualBlocksConfig: VisualBlocksConfig = {
 	funnel: {
 		shareDigits: 2, // Significant digits of the share between two steps, e.g. 2 gives 13% and 0.42%
 	},
+};
+
+// Diagrams from ```mermaid fences, drawn by Pele: https://pele.run/api
+// They take their colors from visualBlocksConfig
+export const diagramOptions: RenderOptions = {
+	fontSize: 15,
+	// Narrow boxes, close together, so that a diagram fits a phone without scrolling
+	config: { flowchart: { wrappingWidth: 100, nodeSpacing: 20 } },
 };
 
 // Umami Analytics Configuration

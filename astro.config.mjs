@@ -17,6 +17,7 @@ import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-di
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
 import {
+	diagramOptions,
 	expressiveCodeConfig,
 	siteConfig,
 	visualBlocksConfig,
@@ -121,7 +122,10 @@ export default defineConfig({
 			remarkMath,
 			remarkReadingTime,
 			remarkExcerpt,
-			remarkMermaid,
+			[
+				remarkMermaid,
+				{ colors: visualBlocksConfig.colors, options: diagramOptions },
+			],
 			remarkGithubAdmonitionsToDirectives,
 			remarkDirective,
 			remarkSectionize,
