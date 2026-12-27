@@ -51,7 +51,7 @@ My sketches of shapes in OpenAI's [launch post](https://openai.com/index/gpt-6-f
 
 - **Paired cards:** both cards have the same rows, so the eye moves straight across.
 - **Chart:** the finding stands above it in words, and a ring marks the chosen point.
-- **Labelled drawing:** names and sizes sit on the thing itself, so it needs no legend.
+- **Labeled drawing:** names and sizes sit on the thing itself, so it needs no legend.
 - **Stepper:** the number stands between minus and plus, and the amounts below follow it.
 - **Checklist:** each step has a small time, the action in bold, and one line of detail.
 

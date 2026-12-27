@@ -33,12 +33,12 @@
 
     .rule {
         height: 21px;
-        margin: 0;
-        background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
     }
 
-    .rule .n {
-        margin-left: auto;
+    .rule::before {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--line);
     }
 
     .detail {
@@ -95,7 +95,7 @@
             </div>
         </div>
         <ol>
-            <li><span class="n">1</span><span><strong>Label:</strong> 12 px and grey</span></li>
+            <li><span class="n">1</span><span><strong>Label:</strong> 12 px and gray</span></li>
             <li><span class="n">2</span><span><strong>Number:</strong> 36 px, the only large thing on the card</span></li>
             <li><span class="n">3</span><span><strong>Details:</strong> 14 px, in the same rows on both cards</span></li>
             <li><span class="n">4</span><span><strong>Line:</strong> 1 px and faint</span></li>
