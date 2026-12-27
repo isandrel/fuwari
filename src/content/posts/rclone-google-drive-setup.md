@@ -1,6 +1,7 @@
 ---
 title: Setting Up Google Drive Client ID for Rclone
 published: 2026-01-26
+updated: 2026-12-27
 description: 'CLI-focused guide to create your own Google Drive client ID for rclone.'
 image: ''
 tags: [Rclone, Google Drive, Cloud Storage, API, CLI]
@@ -10,7 +11,7 @@ draft: false
 
 ## Overview
 
-This guide walks through creating your own Google Drive OAuth client for rclone. The official [rclone Google Drive docs](https://rclone.org/drive/) strongly recommend using your own client ID instead of the shared default so you control the project, consent screen, and API quota for your setup. If you want the rclone-specific background first, see [making your own client ID](https://rclone.org/drive/#making-your-own-client-id).
+This guide walks through creating your own Google Drive OAuth client for rclone. The official [rclone Google Drive docs](https://rclone.org/drive/) strongly recommend using your own client ID instead of the shared default so you control the project, consent screen, and API quota for your setup. The docs also say that the shared client ID is being retired and will stop working during 2026. If you want the rclone-specific background first, see [making your own client ID](https://rclone.org/drive/#making-your-own-client-id).
 
 :::steps[Five steps, two of them in the browser]
 1. **Create a project** In the terminal, with `gcloud`.
@@ -24,8 +25,9 @@ This guide walks through creating your own Google Drive OAuth client for rclone.
 
 ## Prerequisites
 
-> [!IMPORTANT]
-> The Google account you use to create the OAuth client in Google Cloud does not have to be the same account you later use with rclone. You can create the client in one account and authenticate rclone against another Google Drive account when you configure the remote.
+:::important
+The Google account you use to create the OAuth client in Google Cloud does not have to be the same account you later use with rclone. You can create the client in one account and authenticate rclone against another Google Drive account when you configure the remote.
+:::
 
 ### Required Tools
 
@@ -136,8 +138,9 @@ This step must also be done in the web console.
 3. Give the client a name such as `rclone-client`.
 4. Create the credential, then copy the **Client ID** and **Client Secret** or download the JSON for safekeeping.
 
-> [!IMPORTANT]
-> Save these credentials securely. You will need them for the rclone configuration step.
+:::important
+Save these credentials securely. You will need them for the rclone configuration step.
+:::
 
 ### Step 5: Configure Rclone
 
@@ -212,7 +215,7 @@ If those succeed, the remote is usually configured correctly. If you also want a
 
 ---
 
-## Publishing the App (Optional)
+## Publishing the App
 
 For the first authentication, Google may show an unverified-app warning because this is your own OAuth client and not a broadly verified public app. The exact warning text can change, but the important point is that this is expected for a personal setup.
 
@@ -229,9 +232,9 @@ For the first authentication, Google may show an unverified-app warning because 
   - For longer-lived authorizations in normal use.
   - Whether you also need Google verification depends on the scopes you request and how widely you intend to distribute the app.
 
-  **Return to the web console to change the status**
+  **Open Audience in the web console and publish the app**
 
-Google documents the 7 days in its general [OAuth 2.0 guidance](https://developers.google.com/identity/protocols/oauth2): Testing-mode external apps receive refresh tokens that expire in 7 days unless they request only basic OpenID profile scopes. The audience settings are in [Configure OAuth consent](https://developers.google.com/workspace/guides/configure-oauth-consent).
+Google documents the 7 days in its general [OAuth 2.0 guidance](https://developers.google.com/identity/protocols/oauth2): Testing-mode external apps receive refresh tokens that expire in 7 days unless they request only basic OpenID profile scopes. The rclone guide now lists publishing as a regular step for External apps. The audience settings are in [Configure OAuth consent](https://developers.google.com/workspace/guides/configure-oauth-consent).
 :::
 
 ---
@@ -277,3 +280,5 @@ gcloud projects delete "$PROJECT_ID"
 ```
 
 If you may reuse the setup later, delete only the rclone remote and keep the Google Cloud project and OAuth client in place.
+
+*Updated on December 27, 2026: the shared client ID is being retired, and publishing an External app is now a regular step.*
