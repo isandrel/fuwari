@@ -60,7 +60,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           cd test-results/pictures
-          for f in {iphone,desktop}/visual-blocks-{light,dark}-*.jpg; do
+          for f in {iphone,desktop}/{visual-blocks,using-matt-pocock-skills,rclone-google-drive-setup}-{light,dark}-*.jpg; do
             [ -f "$f" ] || continue; echo "PIC $f"; base64 -w 4000 "$f"; echo "END"
           done
 

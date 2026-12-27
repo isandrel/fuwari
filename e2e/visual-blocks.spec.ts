@@ -28,6 +28,8 @@ for (const theme of ["light", "dark"]) {
 				const edge = block.getBoundingClientRect();
 				return [...block.querySelectorAll("*")]
 					.filter((element) => {
+						// A wide table scrolls in its box.
+						if (element.closest(".vb-scroll > *")) return false;
 						const box = element.getBoundingClientRect();
 						return (
 							box.width > 0 &&

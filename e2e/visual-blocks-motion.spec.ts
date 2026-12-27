@@ -114,6 +114,43 @@ test.describe("with motion", () => {
 	});
 });
 
+test("a press on a column name sorts the rows, and again turns them", async ({
+	page,
+}) => {
+	await page.goto(examples);
+	const table = page.locator(".vb-table:has([data-sortable])");
+	const names = table.locator("tbody td:first-child");
+	const files = table.getByRole("button", { name: "Files" });
+	await files.click();
+	await expect(names).toHaveText(["Queue notes", "Handover log", "Archive"]);
+	await expect(
+		table.getByRole("columnheader", { name: "Files" }),
+	).toHaveAttribute("aria-sort", "ascending");
+	await files.focus();
+	await page.keyboard.press("Enter");
+	await expect(names).toHaveText(["Archive", "Handover log", "Queue notes"]);
+	await table.getByRole("button", { name: "Folder" }).click();
+	await expect(names).toHaveText(["Archive", "Handover log", "Queue notes"]);
+});
+
+test("the first column of a wide table stays while the rest scrolls", async ({
+	page,
+}) => {
+	await page.goto(examples);
+	const box = page.locator(".vb-table .vb-scroll").first();
+	const first = box.locator("td").first();
+	await page.setViewportSize({ width: 375, height: 700 });
+	const left = () =>
+		first.evaluate((cell) => cell.getBoundingClientRect().left);
+	const before = await left();
+	const moved = await box.evaluate((node) => {
+		node.scrollLeft = 80;
+		return node.scrollLeft;
+	});
+	expect(moved).toBeGreaterThan(0);
+	expect(await left()).toBeCloseTo(before, 0);
+});
+
 test("nothing moves for a reader who asked for less motion", async ({
 	page,
 }) => {

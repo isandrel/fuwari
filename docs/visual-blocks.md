@@ -55,6 +55,10 @@ The name of a file is the name of its section, and a new file is found by itself
 | `theme/motion.toml` | What moves, and how fast |
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
+| `elements/table.toml` | Every table of a post |
+| `elements/admonition.toml` | Notes: a tone for each type |
+| `elements/github.toml` | The card of a repository |
+| `elements/code.toml` | Code blocks: corners, size of text, colors of marked lines |
 
 ### For the whole site
 
@@ -160,7 +164,22 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `trend` | `lines` | `3` | Faint lines across, about this many |
 | `trend` | `zero` | `true` | Start at zero. `false` starts near the smallest value |
 
-Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
+`elements/*.toml`, for what the theme draws from plain Markdown. `theme/sizes.toml` applies to the first three too, and a post can set their keys again:
+
+| Element | Key | Default | What it does |
+| --- | --- | --- | --- |
+| `table` | `tones` | `["blue"]` | Behind the column names, and behind the row under the pointer |
+| `table` | `padding` | `"0.625rem 0.875rem"` | Inside a cell |
+| `table` | `pin` | `true` | The first column stays while a wide table scrolls |
+| `table` | `sortable` | `false` | A press on a column name sorts the rows |
+| `admonition` | `types` | `note` blue, `tip` cyan, `important` violet, `warning` amber, `caution` rose | The tone of each type |
+| `admonition` | `padding` | `"0.875rem 1.125rem 0.875rem 1.5rem"` | Inside a note |
+| `github` | `tones` | `["blue"]` | Color of the card |
+| `github` | `padding` | `"1.125rem 1.375rem"` | Inside the card |
+| `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
+| `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
+
+Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four that blocks use are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
 
 ## How motion is used
 
@@ -173,6 +192,30 @@ Every item keeps its own color, and the words say the same without it. Color goe
 The tests measure the contrast of all this text in both modes and fail below 4.5:1.
 
 What stays in [`src/styles/visual-blocks.css`](../src/styles/visual-blocks.css) is structure: which part stands where, the small gaps inside a block, and the widths at which a layout changes, because CSS cannot read those from a variable.
+
+## Tables, notes, repository cards and code
+
+They need no change in a post. A plain table is drawn as if `:::table` stood around it, so write that only for a title, a caption or another value:
+
+```markdown
+:::table[Files in each folder]{sortable=true}
+| Folder | Files |
+| --- | --- |
+| Archive | 1,204 |
+:::
+```
+
+A column that holds only numbers is set on the right, unless the Markdown says where it stands (`:-`). A note takes the same options: `:::note[Title]{tone="violet"}`, and so does `::github{repo="owner/name" tone="violet"}`. Quotes keep the look of the theme.
+
+These touch files of the theme, so look here after an update from upstream Fuwari:
+
+| File | Change | Why |
+| --- | --- | --- |
+| `src/plugins/rehype-component-admonition.mjs` | Passes `dataTone` and `style` on | Tone and overrides |
+| `src/plugins/rehype-component-github-card.mjs` | The same | Tone and overrides |
+| `astro.config.mjs` | Code blocks read `design.code`; `remarkBlockOptions` and `visualBlocks` are added | Values from the config folder |
+
+All styles are in `src/styles/visual-blocks.css`.
 
 ## Diagrams
 

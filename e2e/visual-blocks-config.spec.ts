@@ -65,6 +65,40 @@ test("a value comes from the block, the post, the site, then the defaults", asyn
 	expect(block).toContain('style="--vb-radius:2rem"');
 });
 
+test("a table alone is drawn like :::table, and numbers stand on the right", async () => {
+	const rows = [
+		"| Item | Count | Size | Note |",
+		"| - | - | - | :- |",
+		"| A | 1,200 | 2.5 GB | 1 |",
+		"| B | ~80 | — | 2 |",
+	].join("\n");
+	const alone = await write(rows);
+	expect(alone).toContain('class="vb vb-table"');
+	expect(alone.match(/class="vb-number"/g)).toHaveLength(6);
+	expect(alone).not.toContain("data-sortable");
+	const block = await write(
+		`:::table[Files]{sortable=true pin=false}\n${rows}\n:::`,
+	);
+	expect(block).toContain("data-sortable");
+	expect(block).not.toContain("data-pin");
+	expect(block).toContain('<p class="vb-title">Files</p>');
+	const bars = await write(table("bars", "A | 1"));
+	expect(bars).not.toContain("vb-table");
+});
+
+test("a note takes its tone from the config or the post", async () => {
+	expect(await write(":::warning\nText\n:::")).toContain('data-tone="amber"');
+	const note = await write(':::note{tone="rose" radius="0.25rem"}\nText\n:::');
+	expect(note).toContain('data-tone="rose"');
+	expect(note).toContain("--vb-radius:0.25rem");
+	await expect(write(":::note{color=red}\nText\n:::")).rejects.toThrow(
+		"example.md:1: admonition.color: unknown key",
+	);
+	await expect(write('::github{repo="a/b" tone="red"}')).rejects.toThrow(
+		'no tone is called "red"',
+	);
+});
+
 test("each effect can be switched off", async () => {
 	expect(await write(cards())).toMatch(/data-enter="" data-hover=""/);
 	const still = await write(cards("{enter=false hover=false}"));
@@ -88,7 +122,7 @@ test("a wrong setting stops the build and says where", async () => {
 		"config/site/x.toml: split.tolerance: Expected number, received string",
 	);
 	expect(() => withSite({ steps: { tones: ["green"] } })).toThrow(
-		'no tone is called "green"; there are blue, amber, violet, rose',
+		'no tone is called "green"; there are blue, cyan, amber, violet, rose',
 	);
 	await expect(write(`Text.\n\n${cards("{colums=2}")}`)).rejects.toThrow(
 		"posts/example.md:3: cards.colums: unknown key",
@@ -101,7 +135,7 @@ test("a wrong setting stops the build and says where", async () => {
 	).rejects.toThrow("posts/example.md, design in the front matter: cards.tone");
 	await expect(
 		write(cards(), { frontmatter: { design: { tones: {} } } }),
-	).rejects.toThrow("tones are for the whole site");
+	).rejects.toThrow("tones: only for the whole site");
 });
 
 test("wrong data stops the build with a reason", async () => {
