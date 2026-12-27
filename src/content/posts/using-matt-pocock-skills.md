@@ -22,16 +22,9 @@ and a multi-session plan. A fuzzy feature may need an interview before anyone
 touches code. Start with the skills you need for your current project and add
 others as the work calls for them.
 
-:::split[The 38 skills the installer offered on September 22, 2026]
-| Group | Skills | Note |
-| --- | --- | --- |
-| Engineering | 18 | Promoted in the main README |
-| Productivity | 7 | Promoted in the main README |
-| In progress | 9 | Beta; can change or disappear without notice |
-| Miscellaneous | 4 | Specialized |
-
-The catalog changes, so list it again before installing.
-:::
+This guide covers the 38 skills exposed by the installer on September 22, 2026:
+25 promoted engineering and productivity skills, plus 13 beta or specialized
+skills. The catalog changes, so list it again before installing.
 
 ## Choose the workflow first
 
@@ -39,30 +32,16 @@ Start with the smallest workflow that matches the uncertainty in the task.
 
 <!-- markdownlint-disable MD013 -->
 
-| Situation | Start with | Add only when needed |
-| --- | --- | --- |
-| Small, clear change | A direct request | `tdd` for a test-first seam; `code-review` for an independent review |
-| Unclear idea or design | `grill-me` | Save the result as a plan or continue with `to-spec` |
-| Durable terminology or architecture decision | `grill-with-docs` | `to-spec`, then `to-tickets` if several agents or sessions will share the work |
-| Hard bug or performance regression | `diagnosing-bugs` | `tdd` for the regression test after the cause is known |
-| Multi-session feature | `grill-with-docs`, then the chain below | `handoff` when a fresh session must continue the work |
-| Very large, uncertain project | `wayfinder` | Resolve its decision tickets before creating implementation tickets |
+| Situation                                    | Start with                                                                 | Add only when needed                                                           |
+| -------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Small, clear change                          | A direct request                                                           | `tdd` for a test-first seam; `code-review` for an independent review           |
+| Unclear idea or design                       | `grill-me`                                                                 | Save the result as a plan or continue with `to-spec`                           |
+| Durable terminology or architecture decision | `grill-with-docs`                                                          | `to-spec`, then `to-tickets` if several agents or sessions will share the work |
+| Hard bug or performance regression           | `diagnosing-bugs`                                                          | `tdd` for the regression test after the cause is known                         |
+| Multi-session feature                        | `grill-with-docs` → `to-spec` → `to-tickets` → `implement` → `code-review` | `handoff` when a fresh session must continue the work                          |
+| Very large, uncertain project                | `wayfinder`                                                                | Resolve its decision tickets before creating implementation tickets            |
 
 <!-- markdownlint-enable MD013 -->
-
-The chain for a feature that takes several sessions:
-
-```mermaid
-flowchart TB
-    accTitle: Skills for a multi-session feature
-    accDescr: Start with grill-with-docs, then to-spec, to-tickets, implement and code-review. Handoff carries the work into a fresh session.
-    A[grill-with-docs] --> B[to-spec]
-    B --> C[to-tickets]
-    C --> D[implement]
-    D --> E[code-review]
-    D -. fresh session needed .-> H[handoff]
-    H -.-> D
-```
 
 `grilling` is the interview primitive behind `grill-me`, `grill-with-docs`, and
 `wayfinder`. It asks the decisions that are ready to answer in rounds, then waits
@@ -77,17 +56,10 @@ make them available across projects. Project scope works well for this collectio
 the engineering workflows use each repository's tracker, terminology, architecture
 decisions, and test commands.
 
-:::cards[Two ways a skill starts]
-- **Manual**
-
-  You invoke it yourself.
-
-- **Automatic**
-
-  A discipline an agent can select when a task matches.
-
-These are the names used in the reference tables below. Your coding agent's skill selector and automatic invocation rules may differ, so check its interface when you use an explicit skill name.
-:::
+Matt's main catalog separates skills you invoke yourself from disciplines an agent
+can select when a task matches. The reference tables call these **manual** and
+**automatic**. Your coding agent's skill selector and automatic invocation rules
+may differ, so check its interface when you use an explicit skill name.
 
 ## Install a project-level starter set
 
@@ -119,7 +91,7 @@ prompt when it detects one. It records the selected skills and their source in
 `skills-lock.json`. Review the installed files before committing them because
 skills run with the agent's permissions.
 
-:::caution[Use a space after `--skill`]
+:::caution[Use a space after --skill]
 The installer still has an open bug in which `--skill=<name>` can ignore the
 filter and install the entire repository. Use the documented space-separated form
 `--skill <name>` and verify the installed list afterward.

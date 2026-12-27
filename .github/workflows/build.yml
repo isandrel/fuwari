@@ -2,7 +2,7 @@ name: Build and Check
 
 on:
   push:
-    branches: [main, claude/post-genai-tools]
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -55,14 +55,6 @@ jobs:
 
       - name: Run end-to-end tests
         run: bun run test:e2e
-
-      - name: TEMPORARY pictures in the log
-        if: ${{ !cancelled() }}
-        run: |
-          cd test-results/pictures
-          for f in iphone/genai*-light-1.jpg iphone/using-matt*-dark-1.jpg iphone/make-it*-light-*.jpg iphone/coding-agents*-light-*.jpg desktop/genai*-light-*.jpg; do
-            echo "PIC $f"; base64 -w 4000 "$f"; echo "END"
-          done
 
       - name: Keep the page pictures
         if: ${{ !cancelled() }}

@@ -45,7 +45,7 @@ The finished deployment serves the web interface and Worker from one custom doma
 stores mail in D1, and routes all incoming addresses to the Worker.
 
 ```mermaid
-flowchart TB
+flowchart LR
     accTitle: Cloudflare temporary email architecture
     accDescr: Email Routing sends mail to a Worker backed by D1.
     Sender[External sender] --> Routing[Cloudflare Email Routing]
@@ -57,26 +57,25 @@ flowchart TB
 
 This guide uses Worker Static Assets, so only the backend workflow is required:
 
-| Workflow | During the first deployment |
-| --- | --- |
-| `Deploy Backend` | **Enable** |
-| `Upstream Sync` | Keep disabled until the deployment passes verification |
-| `Deploy Frontend` | Keep disabled |
-| `Deploy Frontend with page function` | Keep disabled |
+- enable `Deploy Backend`;
+- keep `Upstream Sync` disabled during the initial deployment;
+- keep `Deploy Frontend` disabled;
+- keep `Deploy Frontend with page function` disabled.
 
-The two frontend workflows are alternative split-frontend designs, not extra
-steps for Worker Static Assets. The Maintenance section shows how to enable
-automatic upstream sync and trigger its first run.
+The two frontend workflows are alternative split-frontend designs. They are not
+extra steps for Worker Static Assets. Automatic upstream sync stays disabled until
+the first deployment passes verification. The Maintenance section shows how to
+enable it and trigger its first run.
 
 ### Deployment phases
 
-:::steps[Five phases, each with a check that is yours]
-1. **Prepare** Reviewed source and named inputs. You confirm the account and domain.
-2. **Provision** D1 and private Worker config. You confirm names and scopes.
-3. **Deploy** Protected, reviewed Worker. You create and rotate tokens.
-4. **Route mail** Catch-all to the Worker. You approve the MX replacement.
-5. **Verify** Web, Worker, routing, and D1. You send a safe test message.
-:::
+| Phase      | Outcome                          | Human checkpoint           |
+| ---------- | -------------------------------- | -------------------------- |
+| Prepare    | Reviewed source and named inputs | Confirm account and domain |
+| Provision  | D1 and private Worker config     | Confirm names and scopes   |
+| Deploy     | Protected, reviewed Worker       | Create and rotate tokens   |
+| Route mail | Catch-all to the Worker          | Approve MX replacement     |
+| Verify     | Web, Worker, routing, and D1     | Send a safe test message   |
 
 ## Prerequisites
 
@@ -111,46 +110,19 @@ The CLI and website paths use the same least-privilege credential plan.
 Use separate credentials for interactive setup, the routing REST call, first CI
 deployment, and later CI deployments.
 
-:::cards[Four credentials, one job each]
-- **Wrangler OAuth**
+<!-- markdownlint-disable MD013 -->
 
-  - **Used from:** the local terminal
-  - **Scope:** accounts and zones available to the signed-in member
-  - **Access:** OAuth scopes plus the member's Cloudflare permissions; Wrangler requests all available scopes by default
-  - **Storage:** use `--use-keyring`
+| Credential            | Used from         | Resource scope                                       | Required access                                                                                          | Lifetime and storage                                                                                                                 |
+| --------------------- | ----------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Wrangler OAuth        | Local terminal    | Accounts and zones available to the signed-in member | OAuth scopes plus the member's Cloudflare permissions; Wrangler requests all available scopes by default | Use `--use-keyring`; run `wrangler logout` after one-time setup                                                                      |
+| Routing API token     | Local REST helper | Target account and `ROOT_DOMAIN`                     | Zone Read; Email Routing Rules Write                                                                     | Store in a password manager; load only into `CF_ROUTING_API_TOKEN`; revoke after routing read-back                                   |
+| CI bootstrap token    | GitHub Actions    | Target account and `ROOT_DOMAIN`                     | Workers product Admin; Zone Read; Workers Routes Write                                                   | Temporarily store as repository secret `CLOUDFLARE_API_TOKEN`; replace and revoke after the first successful steady-state deployment |
+| CI steady-state token | GitHub Actions    | Existing `WORKER_NAME`                               | Editor on the selected Worker                                                                            | Store as repository secret `CLOUDFLARE_API_TOKEN` until planned rotation or revocation                                               |
 
-  **Run `wrangler logout` after one-time setup**
-
-- **Routing API token**
-
-  - **Used from:** the local REST helper
-  - **Scope:** target account and `ROOT_DOMAIN`
-  - **Access:** Zone Read; Email Routing Rules Write
-  - **Storage:** a password manager; load only into `CF_ROUTING_API_TOKEN`
-
-  **Revoke after routing read-back**
-
-- **CI bootstrap token**
-
-  - **Used from:** GitHub Actions
-  - **Scope:** target account and `ROOT_DOMAIN`
-  - **Access:** Workers product Admin; Zone Read; Workers Routes Write
-  - **Storage:** temporarily, as repository secret `CLOUDFLARE_API_TOKEN`
-
-  **Replace and revoke after the first successful steady-state deployment**
-
-- **CI steady-state token**
-
-  - **Used from:** GitHub Actions
-  - **Scope:** the existing `WORKER_NAME`
-  - **Access:** Editor on the selected Worker
-  - **Storage:** repository secret `CLOUDFLARE_API_TOKEN`
-
-  **Keep until planned rotation or revocation**
-:::
+<!-- markdownlint-enable MD013 -->
 
 Wrangler OAuth persists access and refresh credentials locally. `--use-keyring`
-encrypts them with a key from the operating-system keychain. The other three
+encrypts them with a key from the operating-system keychain. The last three rows
 are API tokens; never reuse one token across those roles.
 
 Cloudflare's older token interface may show `Edit` where newer documentation uses
@@ -486,30 +458,17 @@ unset CF_CI_API_TOKEN
 
 ### Configure GitHub Actions secrets
 
-:::cards[Two places for secrets]
-- **GitHub Actions secrets**
+The backend workflow reads this repository-secret contract:
 
-  Read by the backend workflow:
+- `CLOUDFLARE_ACCOUNT_ID` (required): select the Cloudflare account;
+- `CLOUDFLARE_API_TOKEN` (required): authenticate the deployment;
+- `BACKEND_TOML` (required): supply the Worker configuration;
+- `USE_WORKER_ASSETS` (required here): bundle Webmail into the Worker;
+- `BACKEND_USE_MAIL_WASM_PARSER` (recommended): enable the WASM parser;
+- `DEBUG_MODE` (optional): print detailed output when set to `true`.
 
-  - `CLOUDFLARE_ACCOUNT_ID` (required): select the Cloudflare account
-  - `CLOUDFLARE_API_TOKEN` (required): authenticate the deployment
-  - `BACKEND_TOML` (required): supply the Worker configuration
-  - `USE_WORKER_ASSETS` (required here): bundle Webmail into the Worker
-  - `BACKEND_USE_MAIL_WASM_PARSER` (recommended): enable the WASM parser
-  - `DEBUG_MODE` (optional): print detailed output when set to `true`
-
-  **The token is already set; the commands below add the other five**
-
-- **Worker runtime secrets**
-
-  Read by the running Worker:
-
-  - `JWT_SECRET`
-  - `PASSWORDS`
-  - `ADMIN_PASSWORDS`
-
-  **Upload them later with `wrangler secret bulk`**
-:::
+`JWT_SECRET`, `PASSWORDS`, and `ADMIN_PASSWORDS` are Worker runtime secrets, not
+GitHub Actions secrets. Upload them later with `wrangler secret bulk`.
 
 ```bash
 printf '%s' "$CLOUDFLARE_ACCOUNT_ID" |

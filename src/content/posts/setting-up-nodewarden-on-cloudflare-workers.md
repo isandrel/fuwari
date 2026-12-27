@@ -13,26 +13,10 @@ lang: "en"
 
 [NodeWarden](https://github.com/shuaiplus/NodeWarden) runs a
 Bitwarden-compatible server on Cloudflare Workers. Its web vault and API run in
-one Worker. This guide follows the upstream repository's default **R2**
-configuration.
-
-```mermaid
-flowchart TB
-    accTitle: What runs where in NodeWarden
-    accDescr: Bitwarden clients and the web vault talk to one Cloudflare Worker. The Worker stores the database in D1 and attachments and Send files in R2.
-    Clients[Bitwarden clients and web vault] -- HTTPS --> Worker[NodeWarden Worker]
-    Worker -- accounts and vault records --> D1[(D1)]
-    Worker -- attachments and Send files --> R2[(R2)]
-```
-
-:::steps[From nothing to a vault you can trust]
-1. **Create the R2 bucket** In the account you will deploy to.
-2. **Deploy the Worker** Through the Cloudflare website or a local terminal.
-3. **Add `JWT_SECRET`** As a runtime secret, after the Worker exists.
-4. **Verify the bindings** Before anyone registers.
-5. **Create the first account** It becomes the administrator. Then connect a client.
-6. **Test a backup and a restore** Before regular use.
-:::
+one Worker; D1 stores the database, while R2 stores attachments and Send files.
+This guide follows the upstream repository's default **R2** configuration. It
+covers a first deployment through the Cloudflare website or a local terminal,
+followed by the same account, client, and backup checks.
 
 I checked upstream `main` at
 [commit `a72592e`](https://github.com/shuaiplus/NodeWarden/tree/a72592e76e80f1e31eebde0c0216d2a77004440f)
@@ -66,23 +50,11 @@ bindings. You add the runtime secret after deployment:
 
 <!-- markdownlint-enable MD013 -->
 
-:::cards[Two routes to the same deployment]
-- **Cloudflare website**
-
-  Needs a Cloudflare account and a GitHub account with a fork.
-
-  **Deploys on every push to the connected production branch**
-
-- **Local terminal**
-
-  Needs a Cloudflare account, Git, Bun, and Node.js/npm. No GitHub fork.
-
-  **Deploys when you run the command**
-:::
-
-The source repository has a `package-lock.json`, and its Wrangler build hook runs
-`npm run build`. Using Bun for local installation and commands does not remove
-that npm requirement from the current project configuration.
+You need a Cloudflare account. The website route also needs a GitHub account;
+the terminal route needs Git, Bun, and Node.js/npm. The source repository has a
+`package-lock.json`, and its Wrangler build hook runs `npm run build`. Using Bun
+for local installation and commands does not remove that npm requirement from
+the current project configuration.
 
 For the default storage mode, enable an
 [R2 subscription](https://developers.cloudflare.com/r2/get-started/) in your
@@ -133,14 +105,17 @@ redeploy. Do not start registering users against an unknown or temporary
 database. NodeWarden initializes its D1 schema on a request; the upstream
 quick-deploy path does not ask you to upload SQL manually.
 
-The build command runs at build time; `JWT_SECRET` belongs in the Worker's
+This website route deploys on pushes to the connected production branch. The
+build command runs at build time; `JWT_SECRET` belongs in the Worker's
 **runtime** Variables and Secrets, not in a build variable or a GitHub file.
 Cloudflare manages the build token for its Git connection. This route does not
 require a separate GitHub Actions deployment workflow.
 
 ## Using the CLI
 
-The commands use Bun without changing the repository's committed npm lockfile:
+Use this route if you want to deploy from a local checkout. It does not require
+a GitHub fork or Cloudflare's Git integration. The commands use Bun without
+changing the repository's committed npm lockfile:
 
 ```bash
 git clone https://github.com/shuaiplus/NodeWarden.git
@@ -247,25 +222,24 @@ follow NodeWarden's
 
 ## Back up before regular use or updates
 
-Successful login and sync do not prove that you can restore the vault. Do not
-assume that one backup captures every part of a running instance:
+Successful login and sync do not prove that you can restore the vault. Store a
+separate backup of the D1 database and R2 objects, and retain the configuration
+and secret needed to operate the Worker. A D1 export alone does not contain
+attachment objects. Cloudflare documents
+[D1 export](https://developers.cloudflare.com/d1/best-practices/import-export-data/)
+and [R2 access methods](https://developers.cloudflare.com/r2/get-started/);
+verify the exported data in an isolated location before you rely on it.
 
-| Backup | Holds | Leaves out |
-| --- | --- | --- |
-| [D1 export](https://developers.cloudflare.com/d1/best-practices/import-export-data/) | The database | Attachment objects |
-| Copy of the R2 objects, through the [R2 access methods](https://developers.cloudflare.com/r2/get-started/) | Attachments and Send files | The database |
-| NodeWarden instance backup, to a WebDAV or S3-compatible target or as a local ZIP | The parts listed in the project's [backup scope](https://nodewarden.app/guide/backup/scope); file bodies only with **include attachments** | Send entries and Send files, device sessions, API keys |
-| Encrypted vault export | A second recovery route for the vault | |
+NodeWarden also has an instance backup center. After the first login, configure
+a WebDAV or S3-compatible target or download a local backup ZIP. Choose
+**include attachments** if you need the file bodies in that backup, then
+rehearse a restore on a test instance. Read the project's
+[backup scope](https://nodewarden.app/guide/backup/scope): current instance
+backups omit Send entries and Send files, along with device sessions and API
+keys. Do not assume that one ZIP captures every part of a running instance.
 
-Store a separate backup of the D1 database and R2 objects, and retain the
-configuration and secret needed to operate the Worker. Verify the exported data
-in an isolated location before you rely on it.
-
-Set up the instance backup center after the first login, then rehearse a restore
-on a test instance.
-
-For the vault export, choose a format you can restore to a different account if
-migration is the goal: Bitwarden distinguishes
+An encrypted vault export adds a second recovery route. Choose a format you can
+restore to a different account if migration is the goal: Bitwarden distinguishes
 [password-protected exports from account-restricted exports](https://bitwarden.com/help/encrypted-export/).
 Keep exports out of Git and ordinary shared folders.
 
@@ -293,17 +267,14 @@ bun install --no-save
 bun run deploy
 ```
 
-:::steps[Every update, in this order]
-1. **Record the old deployed commit** Have a tested backup first.
-2. **Update and deploy**
-3. **Check the bindings** The Worker must still point to the original D1 database and R2 bucket.
-4. **Keep `JWT_SECRET` stable** Changing it invalidates active tokens and can leave encrypted backup settings unreadable until an administrator repairs them.
-5. **Test it** Sign in, check sync from a client, and verify attachment access.
-:::
-
-If an update fails, restore the prior Worker code and configuration first;
-restore D1 or R2 data only after you determine that the data itself changed.
-Replacing a healthy database with an older backup would lose newer vault entries.
+Record the old deployed commit and confirm that the Worker still points to the
+original D1 database and R2 bucket. Keep `JWT_SECRET` stable: changing it
+invalidates active tokens and can leave encrypted backup settings unreadable
+until an administrator repairs them. After deployment, sign in, check sync from
+a client, and verify attachment access. If an update fails, restore the prior
+Worker code and configuration first; restore D1 or R2 data only after you
+determine that the data itself changed. Replacing a healthy database with an
+older backup would lose newer vault entries.
 
 For ongoing diagnostics, consider sampled Workers Logs and Traces, with request
 bodies and authentication tokens excluded from logs. The upstream Wrangler
