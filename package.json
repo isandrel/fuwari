@@ -8,6 +8,8 @@
     "check": "astro check",
     "build": "astro build && node scripts/finalize-sitemap.mjs && pagefind --site dist && node scripts/check-seo.mjs",
     "check:seo": "node scripts/check-seo.mjs",
+    "check:analytics": "bun scripts/check-analytics.mjs",
+    "test:e2e": "playwright test",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",
@@ -66,6 +68,7 @@
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.10.6",
     "@biomejs/biome": "2.2.5",
+    "@playwright/test": "^1.66.1",
     "@rollup/plugin-yaml": "^4.1.2",
     "@types/hast": "^3.0.4",
     "@types/markdown-it": "^14.1.2",

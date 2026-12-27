@@ -5,7 +5,7 @@ description: "How to use this blog template."
 image: "./cover.jpeg"
 tags: ["Fuwari", "Blogging", "Customization", "Example"]
 category: Examples
-draft: false
+draft: true
 ---
 
 > This article is retained as a Fuwari feature example for this site’s theme.

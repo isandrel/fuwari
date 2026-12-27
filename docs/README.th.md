@@ -55,9 +55,9 @@ lang: jp      # เขียนค่านี้เมื่อภาษาข�
 
 เดิมที Astro มีการสนับสนุน[ภาษามาร์กดาวน์แบบของ GitHub](https://github.github.com/gfm/) ไว้อยู่แล้ว แต่ Fuwari ได้เพิ่มเติมคุณสมบัติพิเศษอื่น ๆ เข้าไปอีก:
 
-- Admonitions หรือ กล่องข้อมูลพิเศษ ([ดูตัวอย่างและการใช้งาน](https://isandrel.com/posts/markdown-extended/#admonitions))
-- การ์ด GitHub Repository ([ดูตัวอย่างและการใช้งาน](https://isandrel.com/posts/markdown-extended/#github-repository-cards))
-- บล็อกโค้ดขั้นสูง ด้วย Expressive Code ([ดูตัวอย่าง](https://isandrel.com/posts/expressive-code/) / [เอกสารประกอบ](https://expressive-code.com/))
+- Admonitions หรือ กล่องข้อมูลพิเศษ ([ดูตัวอย่างและการใช้งาน](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#admonitions))
+- การ์ด GitHub Repository ([ดูตัวอย่างและการใช้งาน](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#github-repository-cards))
+- บล็อกโค้ดขั้นสูง ด้วย Expressive Code ([ดูตัวอย่าง](https://github.com/isandrel/fuwari/blob/main/src/content/posts/expressive-code.md) / [เอกสารประกอบ](https://expressive-code.com/))
 
 ## ⚡ คำสั่ง
 

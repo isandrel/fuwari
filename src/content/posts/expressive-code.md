@@ -4,7 +4,7 @@ published: 2024-04-10
 description: How code blocks look in Markdown using Expressive Code.
 tags: [Markdown, Blogging, Example]
 category: Examples
-draft: false
+draft: true
 ---
 
 > This article is retained as a Fuwari feature example for this site’s theme.

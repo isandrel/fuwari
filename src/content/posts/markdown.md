@@ -4,7 +4,7 @@ published: 2023-10-01
 description: A simple example of a Markdown blog post.
 tags: [Markdown, Blogging, Example]
 category: Examples
-draft: false
+draft: true
 ---
 
 > This article is retained as a Fuwari feature example for this site’s theme.

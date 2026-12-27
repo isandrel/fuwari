@@ -89,7 +89,9 @@ function animateNumber(
 	element.dataset.animating = "true";
 	const startTime = performance.now();
 	const update = (currentTime: number) => {
-		const progress = Math.min((currentTime - startTime) / duration, 1);
+		// The first frame's timestamp can be earlier than startTime.
+		const elapsed = Math.max(currentTime - startTime, 0);
+		const progress = Math.min(elapsed / duration, 1);
 		const eased = 1 - (1 - progress) ** 3;
 		element.textContent = format(Math.floor(targetValue * eased));
 

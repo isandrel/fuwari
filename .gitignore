@@ -40,3 +40,6 @@ repomix-output.xml
 .playwright-cli/
 .remember/
 docs/superpowers/
+
+# test output
+test-results/

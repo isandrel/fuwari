@@ -55,9 +55,9 @@ lang: jp      # Chỉ đặt nếu ngôn ngữ của bài viết khác với ng�
 
 Ngoài việc Astro đã có hỗ trợ mặc định cho [Markdown vị Github](https://github.github.com/gfm/), một số tính năng Markdown khác cũng đã được bổ sung:
 
-- Chêm xen ([Xem trước và Cách sử dụng](https://isandrel.com/posts/markdown-extended/#admonitions))
-- Thẻ hiển thị kho lưu trữ GitHub ([Xem trước và Cách sử dụng](https://isandrel.com/posts/markdown-extended/#github-repository-cards))
-- Các khối mã nâng cao với Expressive Code ([Xem trước](https://isandrel.com/posts/expressive-code/) / [Tài liệu](https://expressive-code.com/))
+- Chêm xen ([Xem trước và Cách sử dụng](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#admonitions))
+- Thẻ hiển thị kho lưu trữ GitHub ([Xem trước và Cách sử dụng](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#github-repository-cards))
+- Các khối mã nâng cao với Expressive Code ([Xem trước](https://github.com/isandrel/fuwari/blob/main/src/content/posts/expressive-code.md) / [Tài liệu](https://expressive-code.com/))
 
 ## ⚡ Lệnh
 
