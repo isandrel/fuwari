@@ -218,24 +218,16 @@ I would look at the model first if published reports showed that most sudden dro
 come from the model itself. The Claude Code case is one report, and even there the
 cause was in the software around it.
 
-## References
-
-### Benchmarks and leaks
-
+:::references
 - [Reward hacking is swamping model intelligence gains](https://cursor.com/blog/reward-hacking-coding-benchmarks)
 - [Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
 - [Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
 - [SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark](https://arxiv.org/abs/2610.24206)
-
-### Noise, judges, and harnesses
-
 - [On Randomness in Agentic Evals](https://arxiv.org/abs/2602.07150)
 - [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/engineering/infrastructure-noise)
 - [When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench](https://arxiv.org/abs/2611.14581)
 - [What Does a Harness Buy? Tokens, Mostly](https://arxiv.org/abs/2610.04433)
-
-### Building an eval
-
 - [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [How to build a coding agent eval on your own repo](https://www.stet.sh/blog/how-to-evaluate-coding-agents-on-your-own-repo)
 - [An update on recent Claude Code quality reports](https://www.anthropic.com/engineering/april-23-postmortem)
+:::

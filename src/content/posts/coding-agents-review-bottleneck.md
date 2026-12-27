@@ -178,23 +178,15 @@ that on every change, because the agent does the extra work.
 I would add reviewers first if a study showed that changes with good evidence
 spend just as long in active review as changes without it.
 
-## References
-
-### Main source
-
+:::references
 - [Artificial Intelligence in the Firm: Bottlenecks in Software Production](https://fion.ac/jellyfish.pdf)
-
-### Research and data
-
 - [Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools](https://www.nber.org/papers/w35275)
 - [Test Coverage Analysis of Agentic Pull Requests](https://arxiv.org/abs/2607.18057)
 - [Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests](https://arxiv.org/abs/2601.04886)
 - [Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
 - [The Acceleration Whiplash](https://pages.faros.ai/hubfs/AI_Engineering_Report_2026_The_Acceleration_Whiplash_Faros.pdf)
-
-### Articles and discussion
-
 - [Harvard researchers find AI coding agents shifted the bottleneck to code review](https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/)
 - [Your job is to deliver code you have proven to work](https://simonwillison.net/2025/Dec/18/code-proven-to-work/)
 - [Humans approve intent, machines prove conformance](https://jovidecroock.com/blog/gittifacts/)
 - [Hacker News discussion of the August version](https://news.ycombinator.com/item?id=50538303)
+:::

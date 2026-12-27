@@ -82,9 +82,10 @@ But somebody still has to decide what happens to the half that is already done.
 [OverclaimBench](https://arxiv.org/abs/2609.20812), September 2026: twelve models, five file-review scenarios. The authors say that the rates should not be generalized to all agent tasks. Grok Bot itself was not tested.
 :::
 
-So the finish line should be something outside the agent's report: a page that
-loads, a saved record, a message that arrived. Tan's guide has a good example. A
-confirmation email does not prove that the booking was saved.
+So [the finish line should be something outside the agent's
+report](/posts/coding-agents-review-bottleneck/): a page that loads, a saved
+record, a message that arrived. Tan's guide has a good example. A confirmation
+email does not prove that the booking was saved.
 
 *Added on December 27, 2026:* a second model is not enough either. In [a study of
 customer-service agents](https://arxiv.org/abs/2611.14581), a small model acting as
@@ -158,24 +159,16 @@ I would drop the rule if the products checked the outcome themselves, or if a
 test showed that jobs with a written ending fail unnoticed as often as jobs
 without one.
 
-## References
-
-### Main sources
-
+:::references
 - [How Grok Bot works](https://docs.grok.com/grok-bot/how-grok-bot-works)
 - [Skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations)
 - [Approvals, security, and privacy](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 - [Grok Bot changelog](https://grok.com/product/bot/changelog)
 - [Automate Anything with Grok Bot](https://x.com/poteto/status/2123159537016533493), Lauren Tan
-
-### Research and other documentation
-
 - [Quantifying Overclaiming Propensity in Frontier LLM Agents](https://arxiv.org/abs/2609.20812)
 - [When Evaluators of AI Agents Disagree](https://arxiv.org/abs/2611.14581)
 - [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines), Claude Code
 - [Heartbeat](https://docs.openclaw.ai/gateway/heartbeat.md), OpenClaw
-
-### User reports
-
 - [Grok Bot routine marks succeeded but never posts a chat bubble](https://forum.cursor.com/t/grok-bot-routine-marks-succeeded-but-never-posts-a-chat-bubble/169841)
 - [Grok Bot computer freezes/reboots repeatedly and kills 24/7 background scripts](https://forum.cursor.com/t/grok-bot-computer-freezes-reboots-repeatedly-and-kills-24-7-background-scripts/174272)
+:::

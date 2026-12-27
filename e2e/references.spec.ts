@@ -172,6 +172,33 @@ test("an address with a source opens the list at it", async ({ page }) => {
 	await expect(page.locator("#ref-2")).toBeInViewport();
 });
 
+test("a published post shows its sources and the posts that link to it", async ({
+	page,
+}, testInfo) => {
+	await page.goto("/posts/agent-distraction/");
+	await expect(card(page)).toHaveAttribute("data-ready", "");
+	const mentions = page.getByRole("navigation", { name: "Mentioned in" });
+	await expect(
+		mentions.locator('a[href="/posts/make-it-a-check-the-second-time/"]'),
+	).toBeVisible();
+	const mark = number(page, "cite-3-1");
+	await mark.evaluate((link) => link.scrollIntoView({ block: "center" }));
+	await mark.click();
+	await expect(card(page)).toBeVisible();
+	await expectBeside(mark);
+	const picture = (name: string) =>
+		page.screenshot({
+			path: `test-results/pictures/${testInfo.project.name}/agent-distraction-${name}.png`,
+		});
+	await picture("card");
+	await page.keyboard.press("Escape");
+	await mentions.evaluate((nav) => nav.scrollIntoView({ block: "end" }));
+	await picture("closed");
+	await page.locator(".vb-references summary").click();
+	await mentions.evaluate((nav) => nav.scrollIntoView({ block: "end" }));
+	await picture("open");
+});
+
 test.describe("without JavaScript", () => {
 	test.use({ javaScriptEnabled: false });
 

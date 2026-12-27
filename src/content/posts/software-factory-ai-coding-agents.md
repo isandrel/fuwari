@@ -355,21 +355,16 @@ catch.
 
 A software factory is a division of labor. People decide what to build and how
 to check it, and agents do the building. Start with the spec, the checks, and the
-one check the agent cannot edit. Add the rest when the token bill or the
-repetition tells you to.
+[one check the agent cannot edit](/posts/coding-agents-review-bottleneck/). Add
+the rest when the token bill or the repetition tells you to.
 
-## References
-
-### Concept
-
+:::references
 - [The Five Levels: from Spicy Autocomplete to the Dark Factory](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/)
 - [How StrongDM's AI team build serious software without even looking at the code](https://simonwillison.net/2026/Feb/7/software-factory/)
 - [Built by Agents, Tested by Agents, Trusted by Whom?](https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/)
-
-### Company posts
-
 - [StrongDM Software Factory](https://factory.strongdm.ai/)
 - [StrongDM Attractor](https://factory.strongdm.ai/products/attractor)
 - [Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/)
 - [One agent, every surface: how we built the Kiro agent harness](https://kiro.dev/blog/one-agent/)
 - [Kiro proves properties of its own harness in Lean](https://kiro.dev/blog/harness-properties-in-lean/)
+:::

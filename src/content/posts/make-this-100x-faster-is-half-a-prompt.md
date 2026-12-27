@@ -174,7 +174,7 @@ answer I want from a goal that turns out to be too bold.
 
 :::steps[Before you ask for 100x]
 1. **Write the benchmark** If you cannot measure it, the agent cannot either.
-2. **Keep one check to yourself** Hassan and Takibi Lab both used tests that the agent never saw.
+2. **[Keep one check to yourself](/posts/software-factory-ai-coding-agents/)** Hassan and Takibi Lab both used tests that the agent never saw.
 3. **Pick code that is worth it** The bold prompt takes longer and often writes more code.
 4. **Read the diff** One version of the sales report split the work across copies of the whole process, which Hassan calls risky in a web server.
 
@@ -194,21 +194,13 @@ I would also drop the number if "keep going until you stop finding gains" worked
 as well as "100x." Then the useful part would be the permission to continue, and
 not the ambition.
 
-## References
-
-### Main source
-
+:::references
 - [pstack: add /be-delusional](https://github.com/cursor/plugins/issues/1376), which quotes the original post
 - [The original post on X](https://x.com/poteto/status/2126754224843473374)
-
-### Tests and research
-
 - ["Make this 100x faster" vs "make this faster": I tested both Claude Code prompts](https://tabishapps.com/blog/claude-code-prompts-100x-faster/)
 - [Do "Delusional Prompts" Really Work?](https://note.com/takibisan/n/n745c44bf1456)
 - [Delusional vs. modest prompts: 18 Claude Code runs on marked](https://github.com/johnmicahmiguel/delusional-vs-modest-prompts)
 - [SWE-fficiency: Can Language Models Optimize Real-World Repositories on Real Workloads?](https://arxiv.org/abs/2511.06090)
 - [Are Performance-Optimization Benchmarks Reliably Measuring Coding Agents?](https://arxiv.org/abs/2607.01211)
-
-### Commentary
-
 - [对 Claude Code 和 Codex 越客气，它越敷衍：土豆姐的“妄想式提示词”全解析](https://feisky.xyz/posts/2026-12-08-delusional-prompting/)
+:::

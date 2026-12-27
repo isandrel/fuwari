@@ -171,21 +171,13 @@ corrections come back. I found no such number, and Tan's talk does not give one.
 I would also move earlier if a check cost almost nothing to write and maintain.
 The talk page says that this cost has already fallen for her team.
 
-## References
-
-### Main source
-
+:::references
 - [All Code Is Slop (Except Mine)](https://ai.engineer/code/2026/talks/lauren-tan), the talk with its transcript
 - [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine), the talk page with the charts
-
-### Research
-
 - [I Told You Not To: Coding Agents Break Owner Rules They Can Still See](https://arxiv.org/abs/2612.09551)
 - [ContextCov: Deriving and Enforcing Executable Constraints from Agent Instruction Files](https://arxiv.org/abs/2603.00822)
 - [Lessons Outlive Their Failures: A Case Study of Rules for AI Coding Agents](https://arxiv.org/abs/2610.32578)
-
-### Talks, posts, and tools
-
 - [Stop Prompting](https://ai.engineer/talks/E3KbFLAGD6A-stop-prompting)
 - [pstack 0.15.51 hands-on: /no-prose turns the rules in your AGENTS.md into lints and tests](https://redreamality.com/blog/pstack-0-15-51-no-prose-hands-on/)
 - [The `/no-prose` skill](https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md)
+:::
