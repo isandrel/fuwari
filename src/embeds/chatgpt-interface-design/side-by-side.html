@@ -1,0 +1,93 @@
+<style>
+    .ask {
+        width: fit-content;
+        margin: 0 0 0.75rem auto;
+        padding: 0.5rem 0.875rem;
+        border-radius: 1.125rem;
+        background: var(--tint);
+    }
+
+    .answer {
+        margin-bottom: 1rem;
+    }
+
+    h4 {
+        margin-bottom: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 400;
+        color: var(--muted);
+    }
+
+    .card, .both {
+        padding: 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: 0.875rem;
+        background: var(--surface);
+    }
+
+    .card + .card {
+        margin-top: 0.5rem;
+    }
+
+    .big {
+        font-size: 1.625rem;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .both {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        text-align: left;
+    }
+
+    .both :is(th, td) {
+        padding: 0.5rem 0.5rem 0.5rem 0;
+        font-weight: 400;
+    }
+
+    .both thead th {
+        padding-top: 0;
+    }
+
+    .both tbody :is(th, td) {
+        border-top: 1px solid var(--line);
+    }
+
+    .both td:nth-child(2) {
+        font-weight: 700;
+    }
+</style>
+<div class="frame">
+    <p class="ask">Lake loop or Ridge path for a slow afternoon?</p>
+    <p class="answer"><strong>Lake loop.</strong> It is shorter and almost flat.</p>
+    <div class="columns">
+        <section>
+            <h4>A ready-made card, used twice</h4>
+            <div class="card">
+                <p>Lake loop</p>
+                <p class="big">6 km</p>
+                <p class="muted">1 h 30, 40 m of climbing</p>
+            </div>
+            <div class="card">
+                <p>Ridge path</p>
+                <p class="big">9 km</p>
+                <p class="muted">3 h, 420 m of climbing</p>
+            </div>
+        </section>
+        <section>
+            <h4>One view, made for the question</h4>
+            <table class="both">
+                <thead>
+                    <tr><td></td><th scope="col">Lake loop</th><th scope="col">Ridge path</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row" class="muted">Length</th><td>6 km</td><td>9 km</td></tr>
+                    <tr><th scope="row" class="muted">Time</th><td>1 h 30</td><td>3 h</td></tr>
+                    <tr><th scope="row" class="muted">Climb</th><td>40 m</td><td>420 m</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+<style>
+    .answer {
+        padding: 1rem;
+        border-radius: 0.875rem;
+        background: var(--tint);
+    }
+
+    .answer h4 {
+        margin-bottom: 0.25rem;
+        font-size: 1.0625rem;
+    }
+
+    /* A line that has not arrived keeps its place, so nothing below it moves. */
+    .part {
+        position: relative;
+    }
+
+    li.part {
+        border-top: 1px solid var(--line);
+    }
+
+    ul {
+        margin-top: 0.75rem;
+    }
+
+    li label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+    }
+
+    li input {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        accent-color: var(--accent);
+    }
+
+    li label:has(:checked) {
+        color: color-mix(in oklab, var(--ink) 80%, var(--tint));
+        text-decoration: line-through;
+    }
+
+    .part::after {
+        content: "";
+        position: absolute;
+        top: calc(50% - 0.3125rem);
+        left: 0;
+        display: none;
+        width: 60%;
+        height: 0.625rem;
+        border-radius: 0.3125rem;
+        background: var(--line);
+    }
+
+    .frame:has([value="first"]:checked) .part label,
+    .frame:has([value="half"]:checked) .third label {
+        visibility: hidden;
+    }
+
+    .frame:has([value="first"]:checked) .part::after,
+    .frame:has([value="half"]:checked) .third::after {
+        display: block;
+    }
+</style>
+<div class="frame">
+    <fieldset class="switch">
+        <legend>Arrived:</legend>
+        <label><input type="radio" name="stage" value="first">Start</label>
+        <label><input type="radio" name="stage" value="half" checked>Half</label>
+        <label><input type="radio" name="stage" value="all">All</label>
+    </fieldset>
+    <div class="answer">
+        <h4>Packing for the Lake loop</h4>
+        <p>Pack light. It takes an hour and a half.</p>
+        <ul>
+            <li class="part"><label><input type="checkbox">Water</label></li>
+            <li class="part"><label><input type="checkbox">Map</label></li>
+            <li class="part third"><label><input type="checkbox">Rain jacket</label></li>
+            <li class="part third"><label><input type="checkbox">Something to eat</label></li>
+        </ul>
+    </div>
+</div>

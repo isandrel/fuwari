@@ -1,0 +1,22 @@
+<style>
+    .lamp {
+        display: grid;
+        place-items: center;
+        height: 5rem;
+        border-radius: 0.875rem;
+        background: var(--tint);
+    }
+
+    .frame:has([value="off"]:checked) .on,
+    .frame:has([value="on"]:checked) .off {
+        display: none;
+    }
+</style>
+<div class="frame">
+    <fieldset class="switch">
+        <legend>Lamp:</legend>
+        <label><input type="radio" name="lamp" value="off" checked>Off</label>
+        <label><input type="radio" name="lamp" value="on">On</label>
+    </fieldset>
+    <p class="lamp"><span class="off">The room is dark.</span><strong class="on">The room is lit.</strong></p>
+</div>

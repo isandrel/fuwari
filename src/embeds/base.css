@@ -1,0 +1,204 @@
+/* Comes before every sample in this folder. The --vb- colors are those of the visual
+   blocks (src/styles/visual-blocks.css) and change with the dark mode by themselves. */
+*, ::before, ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+:host {
+    --ink: var(--vb-ink);
+    --muted: var(--tw-prose-captions);
+    --line: var(--vb-color-edge);
+    --surface: var(--card-bg);
+    --tint: var(--vb-color-tint);
+    --accent: var(--vb-color-accent);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+/* Around a sample. Layouts inside follow its width: @container (min-width: 32rem). */
+.frame {
+    container-type: inline-size;
+    padding: 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: var(--vb-radius);
+}
+
+@media (max-width: 30rem) {
+    .frame {
+        padding: 0.875rem;
+    }
+}
+
+h4 {
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+/* Two things to compare: one above the other on a phone, side by side when there is room */
+.columns {
+    display: grid;
+    gap: 1.25rem;
+}
+
+@container (min-width: 32rem) {
+    .columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: 0.8125rem;
+}
+
+/* A row of radio buttons, one of them on */
+.switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    margin-bottom: 1rem;
+
+    legend {
+        float: left;
+        margin-right: 0.25rem;
+        color: var(--muted);
+    }
+
+    label {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: 1.375rem;
+        cursor: pointer;
+    }
+
+    label:has(:checked) {
+        border-color: var(--accent);
+        background: var(--tint);
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+}
+
+:is(label, summary):has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Small drawings with a name each. The classes below color their shapes. */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1rem;
+}
+
+@container (min-width: 32rem) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery.four {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.gallery svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.5rem;
+}
+
+.gallery :is(strong, span) {
+    display: block;
+}
+
+text, .dark {
+    fill: var(--ink);
+}
+
+text {
+    font-weight: 600;
+}
+
+.soft {
+    fill: color-mix(in oklab, var(--ink) 25%, var(--surface));
+}
+
+.mark {
+    fill: var(--accent);
+}
+
+.box {
+    fill: var(--tint);
+    stroke: var(--line);
+}
+
+.line, .dark-line, .ring, .hair, .dash, .tick {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.line {
+    stroke-width: 2.5;
+}
+
+.dark-line {
+    stroke: var(--ink);
+}
+
+.hair, .dash {
+    stroke: color-mix(in oklab, var(--ink) 18%, var(--surface));
+    stroke-width: 1;
+}
+
+.dash {
+    stroke-dasharray: 3 4;
+}
+
+.tick {
+    stroke: var(--surface);
+}
+
+.surface, .knob {
+    fill: var(--surface);
+    stroke: var(--line);
+}
+
+.knob {
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+.road {
+    fill: none;
+    stroke: var(--surface);
+    stroke-width: 6;
+}
