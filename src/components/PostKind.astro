@@ -1,0 +1,18 @@
+---
+import { Icon } from "astro-icon/components";
+import { kindOf, loadDesign } from "@/plugins/visual-blocks/design";
+
+interface Props {
+	/** From the front matter of a post. Nothing is shown without it. */
+	name?: string;
+}
+
+const { name } = Astro.props;
+const kind = name ? kindOf(loadDesign(), name) : undefined;
+---
+{kind && (
+    <span class="post-kind" data-tone={kind.tone}>
+        <Icon name={`material-symbols:${kind.icon}`} />
+        {kind.label}
+    </span>
+)}

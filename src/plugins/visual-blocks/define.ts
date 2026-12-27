@@ -41,10 +41,11 @@ export type Context = Content & {
 
 export type Block = {
 	/** The Markdown it is written around. */
-	data: "table" | "ul" | "ol";
+	data: "table" | "ul" | "ol" | "p";
 	tagName?: string;
 	/** Draws the title itself, instead of getting it above. */
-	ownTitle?: boolean;
+	// biome-ignore lint/suspicious/noExplicitAny: as for `draw`
+	ownTitle?: boolean | ((options: any) => boolean);
 	/** Keys of its file in config/default/blocks, besides `tones` and the sizes. */
 	options: z.ZodRawShape;
 	draw: (
@@ -53,6 +54,21 @@ export type Block = {
 		options: any,
 	) => (Element | null)[];
 };
+
+/** A part that a press on its title opens. The count says how much is inside. */
+export const foldable = (
+	title: ElementContent[] | string,
+	count: number,
+	open: boolean,
+	content: Element,
+): Element =>
+	h("details", { class: "vb-fold", open }, [
+		h("summary", [
+			h("span", title),
+			h("span", { class: "vb-count" }, String(count)),
+		]),
+		content,
+	]);
 
 /** Keeps the options of a block typed by its schema. */
 export function defineBlock<Shape extends z.ZodRawShape>(
