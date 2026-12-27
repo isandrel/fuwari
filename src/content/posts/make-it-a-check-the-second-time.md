@@ -105,11 +105,11 @@ example rarely shows where the rule should stop.
 flowchart TD
     accTitle: When a correction becomes a check
     accDescr: If a command cannot judge the mistake, keep one written line. If it can, write the check now when the mistake cannot be undone or has happened before. Otherwise say it once in words.
-    Start[I correct the agent] --> Judge{Can a command<br/>judge it?}
+    Start[I correct the agent] --> Judge(Can a command<br/>judge it?)
     Judge -- no --> Prose[Keep one<br/>written line]
-    Judge -- yes --> Undo{Can it be<br/>undone?}
+    Judge -- yes --> Undo(Can it be<br/>undone?)
     Undo -- no --> Check[Write the check]
-    Undo -- yes --> Again{Has it happened<br/>before?}
+    Undo -- yes --> Again(Has it happened<br/>before?)
     Again -- yes --> Check
     Again -- no --> Once[Say it once<br/>in words]
 ```
