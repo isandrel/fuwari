@@ -12,12 +12,34 @@ const posts = [
 /** Smallest text in a diagram that can still be read, in CSS pixels. */
 const SMALLEST_LABEL = 11;
 
+/** Longest picture, in CSS pixels. */
+const PICTURE_HEIGHT = 5000;
+
 /** The WCAG minimum for normal text. */
 const SMALLEST_CONTRAST = 4.5;
 
 test.beforeEach(async ({ page }) => {
 	await page.route(`${umamiConfig.baseUrl}/**`, (route) => route.abort());
 });
+
+/** The whole page in pieces, because a browser cannot draw a very long one at once. */
+async function takePictures(page: Page, path: string) {
+	const { width, height } = await page.evaluate(() => ({
+		width: document.documentElement.clientWidth,
+		height: document.documentElement.scrollHeight,
+	}));
+	for (let y = 0, part = 1; y < height; y += PICTURE_HEIGHT, part += 1)
+		await page.screenshot({
+			animations: "disabled",
+			clip: { x: 0, y, width, height: Math.min(PICTURE_HEIGHT, height - y) },
+			fullPage: true,
+			path: `${path}-${part}.jpg`,
+			quality: 60,
+			scale: "css",
+			style: "astro-dev-toolbar { display: none }",
+			type: "jpeg",
+		});
+}
 
 /** Text of the post that is cut off, outside the screen, or on top of other text. */
 function findBrokenText(page: Page) {
@@ -43,7 +65,7 @@ function findBrokenText(page: Page) {
 			range.selectNodeContents(walker.currentNode);
 
 			// What the reader can see or scroll to.
-			const limit = { left: 0, right: screen, scrolls: false };
+			const limit = { left: 0, right: screen, scrolls: false, hidden: false };
 			for (
 				let box: Element = parent;
 				box !== post;
@@ -58,10 +80,13 @@ function findBrokenText(page: Page) {
 				}
 				if (overflowX === "visible") continue;
 				const edge = box.getBoundingClientRect();
+				// Text for screen readers only sits in a box of one pixel.
+				if (edge.width <= 1) limit.hidden = true;
 				limit.left = Math.max(limit.left, edge.left);
 				limit.right = Math.min(limit.right, edge.right);
 			}
 
+			if (limit.hidden) continue;
 			for (const rect of range.getClientRects()) {
 				if (rect.width < 1 || rect.height < 1) continue;
 				if (
@@ -151,15 +176,10 @@ for (const address of posts) {
 				await diagrams.count(),
 			);
 			await page.evaluate(() => document.fonts.ready);
-			await page.screenshot({
-				animations: "disabled",
-				fullPage: true,
-				path: `test-results/pictures/${testInfo.project.name}/${name}-${theme}.jpg`,
-				quality: 60,
-				scale: "css",
-				style: "astro-dev-toolbar { display: none }",
-				type: "jpeg",
-			});
+			await takePictures(
+				page,
+				`test-results/pictures/${testInfo.project.name}/${name}-${theme}`,
+			);
 
 			const { content, screen } = await page.evaluate(() => ({
 				content: document.documentElement.scrollWidth,

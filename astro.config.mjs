@@ -26,6 +26,7 @@ import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badg
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { visualBlocks } from "./src/plugins/rehype-component-visual-blocks.mjs";
+import { rehypeTableScroll } from "./src/plugins/rehype-table-scroll.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
@@ -153,6 +154,7 @@ export default defineConfig({
 					},
 				},
 			],
+			rehypeTableScroll,
 			[
 				rehypeAutolinkHeadings,
 				{

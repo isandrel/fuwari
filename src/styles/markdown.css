@@ -111,6 +111,10 @@
 
     }
 
+    .table-scroll {
+        overflow-x: auto;
+    }
+
     .katex-display-container {
         max-width: 100%;
         overflow-x: auto;
