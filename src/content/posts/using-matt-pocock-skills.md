@@ -1,6 +1,7 @@
 ---
 title: "Using Matt Pocock's Skills"
 published: 2026-09-22
+updated: 2026-12-27
 description: "Choose and use Matt Pocock's engineering and productivity skills, from focused debugging to multi-session projects."
 image: ""
 tags: [Agent Skills, Bun, AI Coding, Development Workflow]
@@ -22,13 +23,13 @@ and a multi-session plan. A fuzzy feature may need an interview before anyone
 touches code. Start with the skills you need for your current project and add
 others as the work calls for them.
 
-:::split[The 38 skills the installer offered on September 22, 2026]
+:::split[The 39 skills in the repository in December 2026]
 | Group | Skills | Note |
 | --- | --- | --- |
-| Engineering | 18 | Promoted in the main README |
+| Engineering | 20 | Promoted in the main README |
 | Productivity | 7 | Promoted in the main README |
 | In progress | 9 | Beta; can change or disappear without notice |
-| Miscellaneous | 4 | Specialized |
+| Miscellaneous | 3 | Specialized |
 
 The catalog changes, so list it again before installing.
 :::
@@ -94,6 +95,9 @@ These are the names used in the reference tables below. Your coding agent's skil
 Run these commands from the Git repository that should own the skills. The
 installer uses project scope by default and may detect your coding agent
 automatically. Check its installation summary for the selected agent and paths.
+
+The README now also offers a plugin for Claude Code, Codex and GitHub Copilot. Choose
+one of the two ways, because both together give you every skill twice.
 
 ### 1. Inspect the current catalog
 
@@ -201,7 +205,9 @@ entitlements. Update the glossary and record decisions after I confirm them.
 
 Use this for terms and decisions that future sessions need. Do not turn every
 feature conversation into an ADR. Temporary plans belong in temporary artifacts;
-stable domain language belongs in `CONTEXT.md` and reviewed decision records.
+stable domain language belongs in `GLOSSARY.md` and reviewed decision records.
+Before version 1.3.0 that file was called `CONTEXT.md`, so rename it with `git mv` when
+you update.
 
 ### Diagnose before fixing
 
@@ -226,8 +232,8 @@ a Claude Code background agent.
 
 ## Complete catalog
 
-The first two tables contain the 25 promoted skills documented in the repository's
-main README. The last table contains nine in-progress skills and four miscellaneous
+The first two tables contain the 27 promoted skills documented in the repository's
+main README. The last table contains nine in-progress skills and three miscellaneous
 skills that the installer also discovers. Beta skills can change or disappear
 without notice.
 
@@ -245,15 +251,17 @@ without notice.
 | `to-spec`                       | Manual     | The conversation already contains enough decisions to synthesize into a tracker-backed spec           |
 | `to-tickets`                    | Manual     | A plan or spec must become dependency-aware tracer-bullet tickets                                     |
 | `implement`                     | Manual     | An approved spec or ticket set is ready for implementation, tests, review, and a commit               |
+| `implement-spec`                | Manual     | A full specification should run as a dependency graph of implementation subagents on one branch       |
 | `wayfinder`                     | Manual     | A project is too large or uncertain for one agent session and needs decision tickets first            |
+| `retro`                         | Manual     | You want prioritized improvements to the agent's environment after a coding session                   |
 | `prototype`                     | Automatic  | A throwaway implementation can answer a state, logic, or UI design question                           |
 | `diagnosing-bugs`               | Automatic  | A hard failure or performance regression needs evidence before a fix                                  |
 | `research`                      | Automatic  | Primary-source research should become a cited Markdown artifact in the repository                     |
 | `tdd`                           | Automatic  | A feature or bug fix has a useful red-green-refactor seam                                             |
-| `domain-modeling`               | Automatic  | The project needs sharper vocabulary, `CONTEXT.md`, or an ADR                                         |
+| `domain-modeling`               | Automatic  | The project needs sharper vocabulary, `GLOSSARY.md`, or an ADR                                        |
 | `codebase-design`               | Automatic  | You are designing a deep module, interface, seam, or test surface                                     |
 | `code-review`                   | Automatic  | A branch or working diff needs separate standards and spec-conformance reviews                        |
-| `resolving-merge-conflicts`     | Automatic  | A merge or rebase is stopped on conflicts that must be resolved by intent                             |
+| `pr`                            | Automatic  | A pull request body needs source-based summary, evidence, scope, and reversibility notes              |
 | `wizard`                        | Automatic  | A human must perform dashboard, credential, infrastructure, or cutover steps the agent cannot perform |
 
 <!-- markdownlint-enable MD013 -->
@@ -286,10 +294,9 @@ without notice.
 | `writing-shape`              | In progress                | A fragment file is ready to become an article one paragraph at a time                                    |
 | `claude-handoff`             | In progress, Claude-only   | You intend to start a Claude Code background agent with `claude --bg`                                    |
 | `setup-ts-deep-modules`      | In progress                | A TypeScript repository needs dependency-cruiser rules that enforce package entry points                 |
-| `implement-spec`             | In progress                | A full specification should run as a dependency graph of implementation subagents on one branch          |
-| `pr`                         | In progress                | A pull request body needs source-based summary, evidence, scope, and reversibility notes                 |
-| `retro`                      | In progress, stub          | You want design notes for improving the agent environment after a coding session                         |
-| `setup-pre-commit`           | Miscellaneous              | A JavaScript or TypeScript project needs Husky, lint-staged, formatting, types, and tests at commit time |
+| `software-factory`           | In progress                | You want shared vocabulary for designing a software factory, beside a grilling session                   |
+| `chief-of-staff`             | In progress                | Work should go to fresh subagents, with a dated wiki of lessons for later sessions                       |
+| `perfect-docs`               | In progress                | A library's docs site needs a target state to work toward                                                |
 | `git-guardrails-claude-code` | Miscellaneous, Claude-only | Claude Code hooks should block dangerous Git commands before execution                                   |
 | `scaffold-exercises`         | Miscellaneous              | A course repository needs a lintable section, problem, solution, and explainer structure                 |
 | `migrate-to-shoehorn`        | Miscellaneous              | TypeScript tests should replace `as` assertions with `@total-typescript/shoehorn` helpers                |
@@ -323,3 +330,5 @@ that skill and its companions explicitly with the space-separated `--skill` form
 
 - [vercel-labs/skills](https://github.com/vercel-labs/skills)
 - [`--skill=<name>` installer issue](https://github.com/vercel-labs/skills/issues/2039)
+
+*Updated on December 27, 2026: three skills moved to Engineering, three beta skills are new, `resolving-merge-conflicts` and `setup-pre-commit` are gone, and `CONTEXT.md` is now `GLOSSARY.md`.*
