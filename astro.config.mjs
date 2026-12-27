@@ -16,16 +16,26 @@ import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
-import { expressiveCodeConfig } from "./src/config.ts";
+import {
+	expressiveCodeConfig,
+	siteConfig,
+	visualBlocksConfig,
+} from "./src/config.ts";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { visualBlocks } from "./src/plugins/rehype-component-visual-blocks.mjs";
+import { rehypeTableScroll } from "./src/plugins/rehype-table-scroll.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
+
+const visualBlocksSettings = {
+	...visualBlocksConfig,
+	locale: siteConfig.lang.replace("_", "-"),
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -130,8 +140,11 @@ export default defineConfig({
 			[
 				rehypeComponents,
 				{
+					// Not read by the plugin. Astro renders cached posts again when a value
+					// in this file changes, but it cannot see inside the functions below.
+					visualBlocksSettings,
 					components: {
-						...visualBlocks,
+						...visualBlocks(visualBlocksSettings),
 						github: GithubCardComponent,
 						note: (x, y) => AdmonitionComponent(x, y, "note"),
 						tip: (x, y) => AdmonitionComponent(x, y, "tip"),
@@ -141,6 +154,7 @@ export default defineConfig({
 					},
 				},
 			],
+			rehypeTableScroll,
 			[
 				rehypeAutolinkHeadings,
 				{

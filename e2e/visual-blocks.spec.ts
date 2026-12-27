@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { h } from "hastscript";
 import { draftPort } from "../playwright.config";
-import { umamiConfig } from "../src/config";
+import { umamiConfig, visualBlocksConfig } from "../src/config";
 import { visualBlocks } from "../src/plugins/rehype-component-visual-blocks.mjs";
+
+const blocks = visualBlocks({ ...visualBlocksConfig, locale: "en" });
 
 // The examples are a draft, so they come from the development server.
 const origin = `http://localhost:${draftPort}`;
@@ -19,7 +21,8 @@ for (const theme of ["light", "dark"]) {
 			theme,
 		);
 		await page.goto(examples);
-		await expect(page.locator(".vb")).toHaveCount(9);
+		for (const name of Object.keys(blocks))
+			await expect(page.locator(`.vb-${name}`).first()).toBeVisible();
 		await expect(page.locator("html")).toHaveClass(
 			theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b)/,
 		);
@@ -74,6 +77,12 @@ test("charts are drawn to scale", async ({ page }) => {
 			parts.map((part) => part.getBoundingClientRect().width),
 		);
 	expect(widths[0] / widths[1]).toBeCloseTo(57 / 31, 1);
+	const colors = await page
+		.locator(".vb-whole span")
+		.evaluateAll((parts) =>
+			parts.map((part) => getComputedStyle(part).backgroundColor),
+		);
+	expect(new Set(colors).size).toBe(colors.length);
 	await expect(page.locator(".vb-share")).toHaveText([
 		"↓ 13%",
 		"↓ 6%",
@@ -83,7 +92,8 @@ test("charts are drawn to scale", async ({ page }) => {
 
 test("cards stack on a phone and sit side by side on wider screens", async ({
 	page,
-}, testInfo) => {
+}) => {
+	const isPhone = (page.viewportSize()?.width ?? 0) < 600;
 	await page.goto(examples);
 	for (const block of await page.locator(".vb-cards").all()) {
 		const tops = await block
@@ -91,9 +101,7 @@ test("cards stack on a phone and sit side by side on wider screens", async ({
 			.evaluateAll((cards) =>
 				cards.map((card) => card.getBoundingClientRect().top),
 			);
-		expect(new Set(tops).size).toBe(
-			testInfo.project.name === "phone" ? tops.length : 1,
-		);
+		expect(new Set(tops).size).toBe(isPhone ? tops.length : 1);
 	}
 });
 
@@ -136,24 +144,42 @@ test("the feed holds the data as plain tables and lists", async ({
 	const feed = await (await request.get(`${origin}/rss.xml`)).text();
 	expect(feed).toContain("Large batches took longer");
 	expect(feed).not.toMatch(
-		/:::(bars|cards|funnel|split|stats|steps|takeaways)\[/,
+		new RegExp(`:::(${Object.keys(blocks).join("|")})\\[`),
 	);
 });
 
-test("wrong data stops the build with a reason", () => {
-	const table = (...rows: string[][]) =>
-		h("table", [
-			h(
-				"tbody",
-				rows.map((cells) =>
-					h(
-						"tr",
-						cells.map((cell) => h("td", cell)),
-					),
+const table = (...rows: string[][]) =>
+	h("table", [
+		h(
+			"tbody",
+			rows.map((cells) =>
+				h(
+					"tr",
+					cells.map((cell) => h("td", cell)),
 				),
 			),
-		]);
-	const { bars, cards, funnel, split, takeaways } = visualBlocks;
+		),
+	]);
+
+test("settings change the limits and the number format", () => {
+	const { funnel, split } = visualBlocks({
+		split: { shades: [100, 20], tolerance: 0 },
+		funnel: { shareDigits: 1 },
+		locale: "tr",
+	});
+	expect(() => split({}, [table(["A", "50%"], ["B", "49%"])])).toThrow(
+		"adds up to 99%",
+	);
+	expect(() =>
+		split({}, [table(["A", "50%"], ["B", "30%"], ["C", "20%"])]),
+	).toThrow("up to 2 parts");
+	expect(
+		JSON.stringify(funnel({}, [table(["A", "80"], ["B", "10"])])),
+	).toContain("↓ %10");
+});
+
+test("wrong data stops the build with a reason", () => {
+	const { bars, cards, funnel, split, takeaways } = blocks;
 	const list = () => h("ul", [h("li", "No bold name")]);
 
 	expect(() => bars({}, [table(["A", "many"])])).toThrow("cannot read");

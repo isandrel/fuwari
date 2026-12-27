@@ -5,6 +5,7 @@ import type {
 	ProfileConfig,
 	SiteConfig,
 	UmamiConfig,
+	VisualBlocksConfig,
 } from "./types/config";
 import { LinkPreset } from "./types/config";
 
@@ -78,6 +79,18 @@ export const expressiveCodeConfig: ExpressiveCodeConfig = {
 	// Note: Some styles (such as background color) are being overridden, see the astro.config.mjs file.
 	// Please select a dark theme, as this blog theme currently only supports dark background color
 	theme: "github-dark",
+};
+
+// Charts, cards and steps in posts. Guide: docs/visual-blocks.md
+// Their colors and spacing are the variables at the top of src/styles/visual-blocks.css
+export const visualBlocksConfig: VisualBlocksConfig = {
+	split: {
+		shades: [100, 60, 35, 18], // Strength of the color for each part, in percent. The number of shades is the most parts a split can have
+		tolerance: 2, // Published shares are rounded, so their sum may miss 100% by this many points
+	},
+	funnel: {
+		shareDigits: 2, // Significant digits of the share between two steps, e.g. 2 gives 13% and 0.42%
+	},
 };
 
 // Umami Analytics Configuration

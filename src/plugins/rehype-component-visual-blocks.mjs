@@ -6,13 +6,9 @@ import { toString } from "mdast-util-to-string";
    Markdown (a table or a list), so all data stays in the post. Paragraphs after
    the table or list become the caption. The result is static HTML with every
    label and number as text, so it needs no script and no separate description.
-   Wrong input stops the build. Examples: src/content/posts/visual-blocks.md */
-
-/** Every step of a funnel is this share of the one above, such as "13%" or "0.4%". */
-const shareFormat = new Intl.NumberFormat("en", {
-	style: "percent",
-	maximumSignificantDigits: 2,
-});
+   Wrong input stops the build.
+   Settings: visualBlocksConfig in src/config.ts. Looks: src/styles/visual-blocks.css.
+   Examples: src/content/posts/visual-blocks.md. Guide: docs/visual-blocks.md */
 
 function fail(name, problem) {
 	throw new Error(`:::${name} ${problem}`);
@@ -157,38 +153,42 @@ function Bars(properties, children) {
 	);
 }
 
-/** Each part of a split needs its own shade; visual-blocks.css defines this many. */
-const MAX_PARTS = 4;
-/** Published shares are rounded, so they may miss 100% by this much. */
-const ROUNDING = 2;
-
 /** `| Part | Share |` or `| Part | Share | Note |`: one bar for the whole. */
-function Split(properties, children) {
+function Split(properties, children, { split: { shades, tolerance } }) {
 	const name = "split";
 	const block = readBlock(name, properties, children, "table");
 	const parts = readRows(name, block.data, [2, 3]).map(
 		([label, share, note]) => ({ label, share: readNumber(name, share), note }),
 	);
-	if (parts.length > MAX_PARTS) fail(name, `holds up to ${MAX_PARTS} parts`);
+	if (parts.length > shades.length)
+		fail(name, `holds up to ${shades.length} parts, one for each shade`);
 	const shares = parts.map(({ share }) => share);
 	requireOneUnit(name, shares);
 	const total = shares.reduce((sum, { value }) => sum + value, 0);
-	if (shares[0].unit === "%" && Math.abs(total - 100) > ROUNDING)
+	if (shares[0].unit === "%" && Math.abs(total - 100) > tolerance)
 		fail(name, `adds up to ${total}%, not 100%`);
 
+	const shade = (index) => `--vb-shade:${shades[index]}%`;
 	return frame(name, block, [
 		h(
 			"div",
 			{ class: "vb-whole", "aria-hidden": "true" },
-			shares.map(({ value }) =>
-				h("span", { class: "vb-shade", style: `flex-grow:${value}` }),
+			shares.map(({ value }, index) =>
+				h("span", {
+					class: "vb-shade",
+					style: `${shade(index)};flex-grow:${value}`,
+				}),
 			),
 		),
 		h(
 			"ul",
-			parts.map(({ label, share, note }) =>
+			parts.map(({ label, share, note }, index) =>
 				h("li", [
-					h("span", { class: "vb-shade", "aria-hidden": "true" }),
+					h("span", {
+						class: "vb-shade",
+						style: shade(index),
+						"aria-hidden": "true",
+					}),
 					h("span", { class: "vb-value" }, share.text),
 					" ",
 					h("span", { class: "vb-label" }, label.children),
@@ -203,8 +203,12 @@ function Split(properties, children) {
 }
 
 /** `| Step | Count |`, from the largest count to the smallest. */
-function Funnel(properties, children) {
+function Funnel(properties, children, { locale, funnel: { shareDigits } }) {
 	const name = "funnel";
+	const shareFormat = new Intl.NumberFormat(locale, {
+		style: "percent",
+		maximumSignificantDigits: shareDigits,
+	});
 	const block = readBlock(name, properties, children, "table");
 	const steps = readRows(name, block.data, [2]).map(([label, count]) => ({
 		label,
@@ -313,7 +317,7 @@ function Takeaways(properties, children) {
 }
 
 /** The directive names, as written in a post, and what draws each one. */
-export const visualBlocks = {
+const blocks = {
 	bars: Bars,
 	cards: Cards,
 	funnel: Funnel,
@@ -323,7 +327,19 @@ export const visualBlocks = {
 	takeaways: Takeaways,
 };
 
-const names = Object.keys(visualBlocks).join("|");
+/**
+ * The components for rehype-components, drawn with these settings.
+ * @param {import("../types/config").VisualBlocksConfig & { locale: string }} config
+ */
+export const visualBlocks = (config) =>
+	Object.fromEntries(
+		Object.entries(blocks).map(([name, draw]) => [
+			name,
+			(properties, children) => draw(properties, children, config),
+		]),
+	);
+
+const names = Object.keys(blocks).join("|");
 const fence = new RegExp(
 	`^(:{3,})(?:${names})(?:\\[(.*)\\])?(?:\\{.*\\})?[ \\t]*\\n([\\s\\S]*?)^\\1[ \\t]*$`,
 	"gm",

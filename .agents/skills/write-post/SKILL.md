@@ -84,7 +84,7 @@ Other Markdown extras, each with a full example in this repository:
 
 ## 4. Check
 
-1. Read it in `bun run dev` at phone and desktop width, light and dark: visual blocks, diagrams, tables, long code lines, links, cover.
+1. Read it in `bun run dev` at phone, tablet and desktop width, light and dark: visual blocks, diagrams, tables, long code lines, links, cover. `e2e/views.spec.ts` checks every published post on an iPhone, an iPad, an Android phone and a desktop, and keeps pictures of the whole page: look at them.
 2. Go through both lists in [references/editorial.md](references/editorial.md): "Before publishing" and "Confidentiality check".
 3. Set `draft: false`, then run `bun run check`, `bun run build` and `bun run test:e2e`. A draft is left out of the build, so a build with `draft: true` proves nothing about the post.
 
@@ -92,7 +92,11 @@ Without a local install, push the branch and let the pull request run them.
 
 ## 5. Publish
 
-Merging publishes. Open a pull request, show the owner the full text and where it will appear, and merge only after they approve that text. A request to write a post is not approval to publish it.
+Merging publishes. One post, one pull request:
+
+1. Open it with the post file only and `draft: false`, so it can be merged as it stands. The pull request is the preview; do not build a preview page anywhere else.
+2. In the chat, send the owner the link, what changed, anything outdated or wrong you found but left alone, and an exact Chinese translation of every new sentence. Report posts that are ready at about the same time together.
+3. Merge when the checks pass and the owner has said yes to that post. The owner may also merge it. A request to write a post is not approval to publish it.
 
 After the deploy, open the live address and check that the post is on the home page, in the archive and in `/rss.xml`.
 
