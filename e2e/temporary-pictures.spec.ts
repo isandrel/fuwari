@@ -4,7 +4,6 @@ import { umamiConfig } from "../src/config";
 
 const origin = `http://localhost:${draftPort}`;
 const shots: [string, string, string | null, string][] = [
-	["prompt", "posts/visual-blocks/", "#prompts-to-copy", "light"],
 	["dark-stopped", "posts/your-ai-product-gets-one-surprise/", null, "dark"],
 	["dark-moving", "posts/your-ai-product-gets-one-surprise/", null, "dark"],
 ];
@@ -33,10 +32,10 @@ for (const [name, address, place, theme] of shots)
 				"HEADER",
 				project.name,
 				await page
-					.locator("#navbar > div")
+					.locator("#navbar")
 					.evaluate((node) => {
 						const all = [node, ...node.querySelectorAll("*")];
-						return all.slice(0, 4).map((n) => `${n.className} ${getComputedStyle(n).backgroundColor}`).join(" | ");
+						return all.slice(0, 4).map((n) => `${n.id} ${n.getAttribute("class")} ${getComputedStyle(n).backgroundColor}`).join(" | ");
 					}),
 			);
 		const picture = await page.screenshot({
