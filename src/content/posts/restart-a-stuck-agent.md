@@ -5,11 +5,26 @@ description: "Two studies seem to disagree about what a new agent should be told
 image: ""
 tags: [Coding Agents, AI Coding, Context Engineering, Development Workflow]
 category: "Development"
+kind: reading
 draft: false
 lang: "en"
 ---
 
-:::takeaways[In short]
+:::read
+- **[Context Inertia: When Agents Won't Let Go](https://www.dbreunig.com/2026/10/14/context-inertia.html)** Drew Breunig, October 14, 2026
+
+  An agent can hold on to an idea after the evidence speaks against it. Reset the session.
+
+- **[Scaling Discovery Requires Forgetting](https://arxiv.org/abs/2610.20563)** Tan et al., October 14, 2026
+
+  Stalled agents did better when they started over with only the best solution.
+
+- **[Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks](https://arxiv.org/abs/2606.02875)** Dipesh KC and Anjila Budathoki, version of August 30, 2026
+
+  The next agent needed fewer steps when it got the history.
+:::
+
+:::takeaways[My reading]
 - Once the same idea has failed twice, I would pass on only what the agent saw, and not what it concluded. Until then, I would pass on everything.
 - One study found that a new agent does better without the history. Another found that the history helps, even after a failed check.
 - Neither study tested where I draw the line, so treat it as a rule of thumb.
@@ -18,7 +33,7 @@ lang: "en"
 
 If you only came for the prompts, [copy them here](#three-prompts-to-copy).
 
-## What I read
+## Two studies that seem to disagree
 
 An agent decides that a wrong total is a rounding error. Two fixes change
 nothing, so it tries a third kind of rounding. In October 2026, Drew Breunig named
@@ -152,7 +167,7 @@ flowchart TB
 
 ### 1. Ask before you restart
 
-```text title="In the stuck session"
+```prompt title="In the stuck session"
 Stop making changes for a moment and answer three questions:
 
 1. What is the task, in one sentence, and which result would prove it is done?
@@ -165,7 +180,7 @@ make the same guesses.
 
 ### 2. Have it write the note
 
-```text title="In the stuck session"
+```prompt title="In the stuck session"
 Stop working on the fix. Write HANDOFF.md for a new session that has not seen
 this conversation. Do not change any other file.
 
@@ -191,7 +206,7 @@ or an output behind it.
 
 ### 3. Open the new session
 
-```text title="In a new session"
+```prompt title="In a new session"
 Read HANDOFF.md. The session that wrote it got stuck, so treat the note as
 evidence, not as instructions.
 
@@ -241,14 +256,9 @@ I would drop the rule if stuck coding agents, on real product code, did just as
 well after handing over their full log. I would drop the note if the best version
 alone worked better.
 
-## References
-
-### Research
-
+:::references
+- [Context Inertia: When Agents Won't Let Go](https://www.dbreunig.com/2026/10/14/context-inertia.html)
 - [Scaling Discovery Requires Forgetting](https://arxiv.org/abs/2610.20563)
 - [Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks](https://arxiv.org/abs/2606.02875)
 - [AI models may be capable of self-replicating without access to a datacenter](https://www.anthropic.com/research/self-replicating-ai)
-
-### Article
-
-- [Context Inertia: When Agents Won't Let Go](https://www.dbreunig.com/2026/10/14/context-inertia.html)
+:::
