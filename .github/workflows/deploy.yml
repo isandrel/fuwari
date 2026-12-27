@@ -5,6 +5,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# One deploy at a time, so an older one cannot finish last and replace a newer one.
+# A running deploy always finishes; of the waiting ones only the newest stays.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
