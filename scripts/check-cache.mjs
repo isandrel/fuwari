@@ -1,5 +1,6 @@
 /* Checks that a browser asks for a page again after a deploy, and keeps the files
-   whose names change. Give an address to check another copy of the site. */
+   whose names change, and that a tool that asks for Markdown gets it. Give an address to
+   check another copy of the site. */
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { publishedPaths } from "./drafts.mjs";
@@ -29,11 +30,12 @@ assert.ok(site, "astro.config.mjs must set `site`");
 
 /** Cloudflare may show a data center, such as a CI runner, its bot page. */
 const skipped = [];
-const cacheControl = async (path) => {
+const ask = async (path, headers) => {
 	const url = new URL(path, site);
 	// An address that nobody asked for before has no older answer in a cache.
 	url.searchParams.set("check", String(Date.now()));
 	const response = await fetch(url, {
+		headers,
 		signal: AbortSignal.timeout(TIMEOUT_MS),
 	});
 	if (response.headers.get("cf-mitigated") === "challenge") {
@@ -41,7 +43,11 @@ const cacheControl = async (path) => {
 		return undefined;
 	}
 	assert.ok(response.ok, `${path} returned HTTP ${response.status}`);
-	return response.headers.get("Cache-Control") ?? "";
+	return response.headers;
+};
+const cacheControl = async (path) => {
+	const headers = await ask(path);
+	return headers && (headers.get("Cache-Control") ?? "");
 };
 
 const check = async () => {
@@ -61,6 +67,17 @@ const check = async () => {
 	const kept = await cacheControl(`/_astro/${asset}`);
 	if (kept !== undefined)
 		assert.match(kept, /max-age=[1-9]/, "Files in /_astro/ are not kept");
+
+	for (const [accept, type] of [
+		["text/markdown, text/html, */*", "text/markdown"],
+		["text/html, */*", "text/html"],
+	]) {
+		const answer = await ask(post, { Accept: accept });
+		assert.ok(
+			!answer || answer.get("Content-Type")?.startsWith(type),
+			`${post} answers "${accept}" with ${answer?.get("Content-Type")}. See functions/posts/_middleware.ts.`,
+		);
+	}
 };
 
 for (let left = TRIES - 1; ; left--) {
@@ -73,7 +90,9 @@ for (let left = TRIES - 1; ; left--) {
 	}
 }
 
-console.log(`A deploy shows at once on ${new URL(site).host}.`);
+console.log(
+	`A deploy shows at once on ${new URL(site).host}, and tools get Markdown.`,
+);
 if (skipped.length)
 	console.log(
 		`Not checked, because Cloudflare stopped this machine as a bot: ${skipped.join(", ")}.`,
