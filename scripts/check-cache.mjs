@@ -91,9 +91,11 @@ for (let left = TRIES - 1; ; left--) {
 }
 
 console.log(
-	`A deploy shows at once on ${new URL(site).host}, and tools get Markdown.`,
+	skipped.length
+		? `What could be checked on ${new URL(site).host} is right.`
+		: `A deploy shows at once on ${new URL(site).host}, and tools get Markdown.`,
 );
 if (skipped.length)
 	console.log(
-		`Not checked, because Cloudflare stopped this machine as a bot: ${skipped.join(", ")}.`,
+		`Not checked, because Cloudflare stopped this machine as a bot: ${[...new Set(skipped)].join(", ")}.`,
 	);
