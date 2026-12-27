@@ -9,6 +9,7 @@
     "build": "astro build && node scripts/finalize-sitemap.mjs && pagefind --site dist && node scripts/check-seo.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:analytics": "bun scripts/check-analytics.mjs",
+    "check:cache": "node scripts/check-cache.mjs",
     "test:e2e": "playwright test",
     "preview": "astro preview",
     "astro": "astro",
