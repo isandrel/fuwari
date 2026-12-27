@@ -5,13 +5,17 @@ description: "Grok Bot's Marketplace lists 711 plugins and 97 ready-made Bots. I
 image: ""
 tags: [AI Agents, Automation, Development Workflow]
 category: "Development"
+kind: idea
 draft: false
 lang: "en"
 ---
 
-The most useful line in a Marketplace listing is the one that says what the Bot
-will not do. If I can't find that line, I would not give the Bot my accounts,
-however good the rest sounds.
+:::claim
+The most useful line in a Marketplace listing is the one that says what the Bot will not do.
+:::
+
+If I can't find that line, I would not give the Bot my accounts, however good the
+rest sounds.
 
 :::takeaways[What I would install]
 - **Plugins:** Gmail and Notion first, with the risky tools blocked on day one.
@@ -112,8 +116,11 @@ run](https://docs.grok.com/grok-bot/computer-and-apps).
 
 ## The best objection: a promise is not a lock
 
-A listing can say "never" and the Bot can still do it. That is true, and there is
-a good example.
+:::cards{columns=1}
+- **A listing can say "never" and the Bot can still do it**
+
+  That is true, and there is a good example.
+:::
 
 :::stats[Reads that nobody asked for, in five days]
 - **31 reads** were attempted by two Bots while nobody was talking to them
@@ -146,7 +153,7 @@ be fixed by now. If a limit is written in a skill, it may be missing too.
 Your work is not mine, so my picks may not fit. Paste this into an assistant that can read web
 pages, and fill in the parts in angle brackets.
 
-```text title="Prompt: which plugins fit my work?" showLineNumbers=false
+```prompt title="Prompt: which plugins fit my work?"
 Help me choose plugins from Grok Bot's Marketplace. Suggest two at most.
 
 My work arrives in: <Gmail, Slack, ...>
@@ -165,7 +172,7 @@ Do not install, connect or sign in to anything.
 
 The second one asks the three questions, and a few more, of any listing.
 
-```text title="Prompt: what does this listing really do?" showLineNumbers=false
+```prompt title="Prompt: what does this listing really do?"
 Check this Marketplace listing before I add it: <link>
 
 Answer each question with a short quote from the page, or "not found":
@@ -195,14 +202,3 @@ the refusals first.
 Once a Bot is in, the next question is when its work is finished and when it
 should call you. That is the subject of [What Grok Bot's Best Practices Get Right,
 and the Rule I'd Add](/posts/grok-bot-best-practices/).
-
-## References
-
-- [Bot Marketplace](https://grok.com/marketplace) and [Plugin Marketplace](https://grok.com/marketplace/plugins)
-- [Use the computer and apps](https://docs.grok.com/grok-bot/computer-and-apps)
-- [Permissions](https://docs.grok.com/build/features/permissions), Grok Build
-- [Grok Bot Made 31 Unattended Data Requests](https://newcore.com/blog/grok-bot-unattended-agent-access), NewCore
-- [How to Install Grok Bot Templates: 3 Shared Templates Tested Live](https://www.clearmud.ai/blog/i-installed-3-different-grok-bot-templates-from-strangers)
-- [Grok Bot setup: connectors list, bot teams and routines](https://www.wrightmode.com/blog/grok-bot-setup-guide)
-- [I Stopped Taking Notes in Meetings. Granola and Grok Bot Do It Now](https://jeradhill.com/stopped-taking-notes-in-meetings/)
-- [Grok Bot templates: preview shows skills, but they are never delivered](https://forum.cursor.com/t/grok-bot-templates-preview-shows-skills-but-the-export-ships-skills-skills-are-never-delivered/169911)
