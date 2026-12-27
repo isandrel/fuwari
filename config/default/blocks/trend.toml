@@ -1,0 +1,5 @@
+# One value over time: :::trend[Title]
+tones = ["blue"]
+height = "10rem"
+lines = 3    # faint lines across, about this many
+zero = true  # start at zero; false starts near the smallest value

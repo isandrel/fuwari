@@ -106,6 +106,16 @@ test("wrong data stops the build with a reason", async () => {
 		[table("split", "A | 50%", "B | 20%"), "adds up to 70%"],
 		[table('split{tone="blue"}', "A | 50%", "B | 50%"), "up to 1 parts"],
 		[table("funnel", "A | 5", "B | 6"), "goes up"],
+		[table("trend", "A | 5", "B | 6"), "at least three points"],
+		[
+			":::trend\n| A | B | C |\n| - | - | - |\n| A | 5 | x |\n| B | 6 | y |\n| C | 7 | |\n:::",
+			"holds one note",
+		],
+		[table("compare", "A | 5"), "needs 3 columns"],
+		[
+			":::compare\n| | A | |\n| - | - | - |\n| x | 5 | 6 |\n:::",
+			"a name over each",
+		],
 		[":::bars\n- A\n:::", "must start with a <table>"],
 		[":::cards\n- No bold name\n:::", "bold name"],
 		[":::takeaways\n- A\n:::", "needs a title"],
