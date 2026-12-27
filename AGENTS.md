@@ -8,9 +8,9 @@ Isandrel's Blog, live at <https://blog.isandrel.com>. A static [Astro](https://a
 |---|---|
 | `src/content/posts/` | Posts. The file or folder name is the address: `posts/my-post.md` becomes `/posts/my-post/` |
 | `src/content/spec/about.md` | The About page |
-| `src/config.ts` | Site title, profile, navigation, analytics |
+| `src/config.ts` | Site title, profile, navigation, analytics, settings of the visual blocks |
 | `astro.config.mjs` | The site address (`site`) and Markdown plugins |
-| `src/plugins/` | Markdown extensions, such as the visual blocks (`rehype-component-visual-blocks.mjs`, styled in `src/styles/visual-blocks.css`) |
+| `src/plugins/` | Markdown extensions, such as the visual blocks (`rehype-component-visual-blocks.mjs`, styled in `src/styles/visual-blocks.css`, guide in `docs/visual-blocks.md`) |
 | `scripts/` | `new-post.js`, build checks (`check-seo.mjs`), live check (`check-analytics.mjs`) |
 | `e2e/` | Playwright tests for the built site, and for drafts on the development server |
 | `.agents/skills/` | Workflows: `write-post`, `check-analytics`. `.claude/skills` links here |
@@ -23,11 +23,11 @@ bun run dev              # drafts are visible here
 bun run check            # types
 bunx biome ci ./src      # format and lint
 bun run build            # also runs scripts/check-seo.mjs
-bun run test:e2e         # needs a finished build; first time: bunx playwright install chromium
+bun run test:e2e         # needs a finished build; first time: bunx playwright install chromium webkit
 bun run check:analytics  # reads the live site, adds no visit
 ```
 
-Pull requests run the same checks and keep pictures of the home page and the visual blocks at phone, tablet and desktop size in the `page-pictures` artifact. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog. Cloudflare stops CI runners as bots on some addresses, so look at the live page as well.
+Pull requests run the same checks and keep pictures of the home page and of every published post, in light and dark, in the `page-pictures` artifact. The sizes are an iPhone and an iPad (both ways up) on WebKit, the engine of Safari, and an Android phone and a desktop on Chromium. `e2e/views.spec.ts` fails when a post scrolls sideways, cuts text off or overlaps it, hides code under the language badge, shrinks a diagram until it cannot be read, or keeps its old colors after a switch between light and dark. Look at the pictures too. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog. Cloudflare stops CI runners as bots on some addresses, so look at the live page as well.
 
 ## Rules
 

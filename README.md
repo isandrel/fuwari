@@ -69,6 +69,7 @@ lang: jp      # Set only if the post's language differs from the site's language
 In addition to Astro's default support for [GitHub Flavored Markdown](https://github.github.com/gfm/), several extra Markdown features are included:
 
 - Admonitions ([Preview and Usage](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#admonitions))
+- Charts, cards and steps from plain Markdown ([Usage and settings](docs/visual-blocks.md) / [Examples](src/content/posts/visual-blocks.md?plain=1))
 - GitHub repository cards ([Preview and Usage](https://github.com/isandrel/fuwari/blob/main/src/content/posts/markdown-extended.md#github-repository-cards))
 - Enhanced code blocks with Expressive Code ([Preview](https://github.com/isandrel/fuwari/blob/main/src/content/posts/expressive-code.md) / [Docs](https://expressive-code.com/))
 
