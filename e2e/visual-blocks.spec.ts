@@ -90,6 +90,27 @@ test("charts are drawn to scale", async ({ page }) => {
 	]);
 });
 
+test("neighbors differ in color and follow the theme color", async ({
+	page,
+}) => {
+	await page.goto(examples);
+	const colors = () =>
+		page
+			.locator(".vb-cards")
+			.first()
+			.locator("ul > li")
+			.evaluateAll((cards) =>
+				cards.map((card) => getComputedStyle(card).backgroundColor),
+			);
+	const before = await colors();
+	expect(new Set(before).size).toBe(before.length);
+	await page.evaluate(() =>
+		document.documentElement.style.setProperty("--hue", "20"),
+	);
+	await expect.poll(async () => (await colors())[0]).not.toBe(before[0]);
+	expect(new Set(await colors()).size).toBe(before.length);
+});
+
 test("cards stack on a phone and sit side by side on wider screens", async ({
 	page,
 }) => {
@@ -163,7 +184,11 @@ const table = (...rows: string[][]) =>
 
 test("settings change the limits and the number format", () => {
 	const { funnel, split } = visualBlocks({
-		split: { shades: [100, 20], tolerance: 0 },
+		colors: [
+			{ hue: 0, light: 0.5, dark: 0.7 },
+			{ hue: 90, light: 0.6, dark: 0.6 },
+		],
+		split: { tolerance: 0 },
 		funnel: { shareDigits: 1 },
 		locale: "tr",
 	});

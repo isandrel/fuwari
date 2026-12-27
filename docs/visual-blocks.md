@@ -38,31 +38,46 @@ Every block with its full Markdown is in [`src/content/posts/visual-blocks.md`](
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `split.shades` | `[100, 60, 35, 18]` | The strength of the color for each part, in percent. The number of shades is the most parts a split can have |
+| `colors` | Four: blue, amber, violet, rose | The palette, taken in this order. See below |
 | `split.tolerance` | `2` | How many points the shares may miss 100% by, because published shares are rounded |
 | `funnel.shareDigits` | `2` | Significant digits of the share between two steps |
 
 The number format of that share follows `siteConfig.lang`.
 
+### The palette
+
+Cards, stats and steps take one color each, in the order of `colors`, and start again after the last. In `bars` every group has a color, and in `split` every part, so the number of colors is also the most parts a split can have. A chart that shows one series, such as a funnel, keeps to the first color.
+
+| Field | What it does |
+| --- | --- |
+| `hue` | Degrees from the theme color. `0` is the theme color, so a new `siteConfig.themeColor.hue` moves the whole palette |
+| `light`, `dark` | How light the bars are in each mode, from 0 to 1 |
+
+Color only decorates or repeats a label; no block relies on it alone. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, and `light` at 0.66 or less, `dark` at 0.55 or more, so that bars stand out from the page.
+
 ## Change the look
 
-The blocks use the theme color, so `siteConfig.themeColor.hue` already changes them. For more, edit the variables at the top of [`src/styles/visual-blocks.css`](../src/styles/visual-blocks.css):
+For corners, spacing and the strength of the tints, edit the variables at the top of [`src/styles/visual-blocks.css`](../src/styles/visual-blocks.css):
 
 | Variable | Used for |
 | --- | --- |
-| `--vb-mark` | Bars, the first part of a split, the top edge of cards |
+| `--vb-mark` | Bars and the parts of a split |
 | `--vb-mark-soft` | Bars beside one that is brought forward |
-| `--vb-tint` | Behind takeaways, and between the steps of a funnel |
-| `--vb-ink` | Titles, labels and numbers |
-| `--vb-line`, `--vb-radius` | Outlines and corners |
+| `--vb-accent` | Large figures, names of cards, numbers of steps |
+| `--vb-tint` | Behind cards and takeaways, and between the steps of a funnel |
+| `--vb-edge` | Outlines of cards, and the line between steps |
+| `--vb-ink` | Titles, labels and values |
+| `--vb-line`, `--vb-radius` | Outlines of charts, and corners |
 | `--vb-space` | Space above and below a block |
 | `--vb-card`, `--vb-card-wide` | The narrowest card before a row breaks |
+
+The tests measure the contrast of all this text in both modes and fail below 4.5:1.
 
 To change one block only, or dark mode only, set the variable again lower in the same file:
 
 ```css
 .custom-md .vb-funnel {
-    --vb-mark: var(--primary);
+    --vb-radius: 0;
 }
 
 .dark .custom-md .vb {
@@ -83,4 +98,4 @@ To remove one, delete the same four things. A post that still uses the name then
 
 ## Use them in another Astro site
 
-Copy the plugin, the stylesheet, `visualBlocksConfig` with its type, and the `visualBlocks({ ... })` lines in `astro.config.mjs` with the three plugins they rely on: `remark-directive`, `src/plugins/remark-directive-rehype.js` and `rehype-components`. The stylesheet expects the theme's color variables (`--btn-content`, `--card-bg`, `--line-divider`, `--btn-regular-bg`) and headings color (`--tw-prose-headings`, from Tailwind Typography), and a `custom-md` class around the post.
+Copy the plugin, the stylesheet, `visualBlocksConfig` with its type, and the `visualBlocks({ ... })` lines in `astro.config.mjs` with the three plugins they rely on: `remark-directive`, `src/plugins/remark-directive-rehype.js` and `rehype-components`. The stylesheet expects the theme's color variables (`--hue`, `--card-bg`, `--line-divider`) and headings color (`--tw-prose-headings`, from Tailwind Typography), and a `custom-md` class around the post.

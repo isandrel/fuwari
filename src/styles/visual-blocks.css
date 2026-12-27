@@ -1,26 +1,42 @@
 /* Visual blocks for posts: src/plugins/rehype-component-visual-blocks.mjs
    Layout follows the width of the block, not of the window. */
 
-/* The look of all blocks. Colors come from the theme, so they follow its hue and
-   its dark mode. To change one block only, set the variable again on its class,
-   for example `.custom-md .vb-funnel { --vb-mark: var(--primary); }`. */
+/* The look of all blocks. To change one block only, set the variable again on its
+   class, for example `.custom-md .vb-funnel { --vb-radius: 0; }`. */
 .custom-md .vb {
-    /* Titles, labels and numbers */
+    /* Titles, labels and values */
     --vb-ink: var(--tw-prose-headings);
-    /* Bars, the first part of a split, the top edge of cards */
-    --vb-mark: var(--btn-content);
-    /* Bars beside one that is brought forward */
-    --vb-mark-soft: color-mix(in oklch, var(--vb-mark) 38%, var(--card-bg));
-    /* Behind takeaways, and between the steps of a funnel */
-    --vb-tint: color-mix(in oklch, var(--vb-mark) 9%, var(--card-bg));
-    /* Outline of panels and cards, and the line between steps */
+    /* Outline of panels */
     --vb-line: var(--line-divider);
-    --vb-radius: 0.75rem;
+    --vb-radius: 1rem;
     /* Space above and below a block */
     --vb-space: 1.75rem;
     /* Narrowest card before the row breaks; wide is for code and for four items */
     --vb-card: 13rem;
     --vb-card-wide: 18rem;
+}
+
+/* Every color comes from one hue. visualBlocksConfig in src/config.ts sets that
+   hue (--vb-hue) and the lightness of its bars (--vb-light, --vb-dark). The
+   strengths here are the same for all hues, so text stays readable in each. */
+.custom-md .vb-color {
+    /* Bars and the parts of a split */
+    --vb-mark: oklch(var(--vb-light) 0.14 var(--vb-hue));
+    /* Bars beside one that is brought forward */
+    --vb-mark-soft: color-mix(in oklch, var(--vb-mark) 38%, var(--card-bg));
+    /* Large figures, names of cards, numbers of steps (4.5:1 or more on the tint) */
+    --vb-accent: oklch(0.5 0.13 var(--vb-hue));
+    /* Behind cards, steps and takeaways, and between the steps of a funnel */
+    --vb-tint: oklch(0.965 0.02 var(--vb-hue));
+    /* Outline of cards, and the line between steps */
+    --vb-edge: oklch(0.9 0.045 var(--vb-hue));
+}
+
+.dark .custom-md .vb-color {
+    --vb-mark: oklch(var(--vb-dark) 0.125 var(--vb-hue));
+    --vb-accent: oklch(0.82 0.09 var(--vb-hue));
+    --vb-tint: oklch(0.285 0.035 var(--vb-hue));
+    --vb-edge: oklch(0.38 0.05 var(--vb-hue));
 }
 
 .custom-md .vb {
@@ -288,7 +304,7 @@
         border-radius: 0.25rem;
         overflow: hidden;
 
-        .vb-shade {
+        .vb-part {
             flex-basis: 0;
         }
     }
@@ -310,7 +326,7 @@
     li {
         line-height: 1.4;
 
-        .vb-shade {
+        .vb-part {
             display: inline-block;
             width: 0.75rem;
             height: 0.75rem;
@@ -328,10 +344,9 @@
     }
 }
 
-/* One shade per part, the same in the bar and in its key. The strength of each
-   comes from visualBlocksConfig in src/config.ts. */
-.custom-md .vb-split .vb-shade {
-    background: color-mix(in oklch, var(--vb-mark) var(--vb-shade), var(--card-bg));
+/* One color per part, the same in the bar and in its key */
+.custom-md .vb-split .vb-part {
+    background: var(--vb-mark);
 }
 
 .custom-md .vb-cards, .custom-md .vb-stats {
@@ -351,8 +366,13 @@
         flex-direction: column;
         gap: 0.375rem;
         padding: 1rem 1.125rem;
-        border: 1px solid var(--vb-line);
+        border: 1px solid var(--vb-edge);
         border-radius: var(--vb-radius);
+        background: var(--vb-tint);
+    }
+
+    .vb-name {
+        color: var(--vb-accent);
     }
 
     .vb-body {
@@ -380,10 +400,6 @@
 }
 
 .custom-md .vb-cards {
-    > ul > li {
-        border-top: 3px solid var(--vb-mark);
-    }
-
     .vb-body:has(> .vb-point) {
         display: flex;
         flex-direction: column;
@@ -401,8 +417,15 @@
 
 .custom-md .vb-stats {
     .vb-name {
-        font-size: 1.5rem;
+        font-size: 1.875rem;
+        font-weight: 600;
         line-height: 1.2;
+        letter-spacing: -0.01em;
+    }
+
+    .vb-body {
+        font-size: 0.875rem;
+        line-height: 1.5;
     }
 }
 
@@ -425,8 +448,9 @@
             width: 1.875rem;
             height: 1.875rem;
             border-radius: 50%;
-            background: var(--btn-regular-bg);
-            color: var(--btn-content);
+            background: var(--vb-tint);
+            box-shadow: inset 0 0 0 1px var(--vb-edge);
+            color: var(--vb-accent);
             font-size: 0.9375rem;
             font-weight: 700;
             line-height: 1.875rem;
@@ -440,7 +464,7 @@
             top: 2.125rem;
             bottom: 0.25rem;
             left: calc(0.9375rem - 1px);
-            border-left: 2px solid var(--vb-line);
+            border-left: 2px solid var(--vb-edge);
         }
 
         &:last-child {
@@ -468,6 +492,7 @@
 
 .custom-md .vb-takeaways {
     padding: 1.125rem 1.25rem;
+    border: 1px solid var(--vb-edge);
     border-radius: var(--vb-radius);
     background: var(--vb-tint);
 

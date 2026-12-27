@@ -146,11 +146,13 @@ function findCoveredCode(page: Page) {
 	);
 }
 
-/** The lowest contrast between a link in the text and what is behind it. */
-function weakestLinkContrast(page: Page) {
+/** The lowest contrast between a link or the text of a visual block and what is behind it. */
+function weakestContrast(page: Page) {
 	return page
-		.locator(".markdown-content a:not(.no-styling, .anchor)")
-		.evaluateAll((links) => {
+		.locator(
+			".markdown-content a:not(.no-styling, .anchor), .vb :is(.vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
+		)
+		.evaluateAll((texts) => {
 			const context = Object.assign(document.createElement("canvas"), {
 				width: 1,
 				height: 1,
@@ -173,12 +175,12 @@ function weakestLinkContrast(page: Page) {
 				return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 			};
 			return Math.min(
-				...links.map((link) => {
+				...texts.map((node) => {
 					const behind: string[] = [];
-					for (let box = link.parentElement; box; box = box.parentElement)
+					for (let box = node.parentElement; box; box = box.parentElement)
 						behind.unshift(getComputedStyle(box).backgroundColor);
 					const back = luminance(behind);
-					const text = luminance([...behind, getComputedStyle(link).color]);
+					const text = luminance([...behind, getComputedStyle(node).color]);
 					return (Math.max(back, text) + 0.05) / (Math.min(back, text) + 0.05);
 				}),
 			);
@@ -215,7 +217,7 @@ for (const address of posts) {
 			expect(await findBrokenText(page)).toEqual({ cut: [], overlapping: [] });
 			expect(await findCoveredCode(page), "code under the badge").toEqual([]);
 
-			expect(await weakestLinkContrast(page)).toBeGreaterThanOrEqual(
+			expect(await weakestContrast(page)).toBeGreaterThanOrEqual(
 				SMALLEST_CONTRAST,
 			);
 
