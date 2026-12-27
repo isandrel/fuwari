@@ -59,6 +59,7 @@
     "remark-sectionize": "^2.1.0",
     "sanitize-html": "^2.17.0",
     "sharp": "^0.34.5",
+    "smol-toml": "^1.9.1",
     "stylus": "^0.64.0",
     "svelte": "^5.39.8",
     "tailwindcss": "^3.4.19",
@@ -66,6 +67,7 @@
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
+    "@astrojs/markdown-remark": "6.3.7",
     "@astrojs/ts-plugin": "^1.10.6",
     "@biomejs/biome": "2.2.5",
     "@playwright/test": "^1.66.1",

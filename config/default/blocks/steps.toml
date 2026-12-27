@@ -1,0 +1,3 @@
+# A short procedure: :::steps[Title]
+tones = ["blue", "amber", "violet", "rose"]
+marker = "1.875rem"  # circle around the number

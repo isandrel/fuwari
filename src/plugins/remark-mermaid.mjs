@@ -1,4 +1,9 @@
 import { render } from "pele";
+import {
+	diagramOptions,
+	readDesign,
+	readFrontMatter,
+} from "./visual-blocks/design.ts";
 
 const escapeAttribute = (value) =>
 	value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
@@ -7,14 +12,12 @@ const escapeAttribute = (value) =>
  * Draws every ```mermaid fence, so a post has its diagrams without JavaScript and
  * a mistake in one stops the build. src/scripts/diagrams.ts then draws it again
  * from data-source to fit the reader's screen.
- * @param {{ colors: import("../types/config").VisualBlocksConfig["colors"], options: import("pele").RenderOptions }} settings
+ * @param {{ design: import("./visual-blocks/design").Design }} settings
  */
-export function remarkMermaid({ colors, options }) {
-	const style = colors
-		.map(({ hue }, index) => `--vb-hue-${index + 1}:calc(var(--hue) + ${hue})`)
-		.join(";");
-
-	return (tree) => {
+export function remarkMermaid({ design }) {
+	return (tree, file) => {
+		const post = readFrontMatter(file.path ?? "post", file);
+		const options = diagramOptions(readDesign([...design.layers, post]));
 		let count = 0;
 		const draw = (source) => {
 			count += 1;
@@ -22,7 +25,7 @@ export function remarkMermaid({ colors, options }) {
 				...options,
 				idPrefix: `diagram-${count}-`,
 			});
-			return `<div class="mermaid" style="${style}" data-source="${escapeAttribute(source)}">${svg}</div>`;
+			return `<div class="mermaid" data-source="${escapeAttribute(source)}" data-options="${escapeAttribute(JSON.stringify(options))}">${svg}</div>`;
 		};
 		const transform = (node) => {
 			node.children?.forEach((child, index) => {

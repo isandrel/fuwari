@@ -1,0 +1,10 @@
+# Any CSS length. The file of a block can set these keys again for that block
+space = "1.75rem"             # above and below a block
+padding = "1.125rem 1.25rem"  # inside a panel or card
+gap = "0.75rem"               # between cards
+radius = "1rem"               # corners of panels and cards
+bar = "1rem"                  # height of a bar
+bar-radius = "0.25rem"        # corners of a bar
+name = "1rem"                 # text: name of a card or step
+body = "0.9375rem"            # text: under a name
+caption = "0.875rem"          # text: caption, and range beside a value

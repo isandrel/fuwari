@@ -1,5 +1,4 @@
 import type { Mounted } from "pele/lazy";
-import { diagramOptions } from "../config";
 
 /** The diagrams on this page. Each follows the width of its box until it is let go. */
 const diagrams = new Map<HTMLElement, Mounted>();
@@ -23,7 +22,7 @@ async function drawDiagrams(): Promise<void> {
 		const diagram = await mountAsync(
 			box,
 			box.dataset.source ?? "",
-			diagramOptions,
+			JSON.parse(box.dataset.options ?? "{}"),
 		);
 		box.dataset.live = "drawn";
 		if (box.isConnected) diagrams.set(box, diagram);

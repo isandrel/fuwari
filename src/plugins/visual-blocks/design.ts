@@ -1,0 +1,230 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import { z } from "astro/zod";
+import type { RenderOptions } from "pele";
+import { parse } from "smol-toml";
+import type { VFile } from "vfile";
+import { blocks } from "./blocks";
+import { sizes } from "./define";
+
+const share = z.number().min(0).max(1);
+const strength = z.tuple([share, z.number().min(0)]);
+
+const tone = z.object({ hue: z.number(), light: share, dark: share }).strict();
+const colors = z
+	.object({
+		accent: strength,
+		tint: strength,
+		edge: strength,
+		outline: strength,
+		arrow: strength,
+		"mark-chroma": z.number().min(0),
+		"mark-soft": share,
+	})
+	.strict();
+
+/** What a post can write in {} after a block, and the config in its section. */
+export const blockOptions = Object.fromEntries(
+	Object.entries(blocks).map(([name, { options }]) => [
+		name,
+		sizes
+			.partial()
+			.extend({ tones: z.array(z.string()).min(1), ...options })
+			.strict(),
+	]),
+);
+
+const schema = z
+	.object({
+		tones: z.record(tone),
+		colors: z.object({ light: colors, dark: colors }).strict(),
+		sizes,
+		diagram: z
+			.object({
+				space: z.string(),
+				padding: z.string(),
+				radius: z.string(),
+				"box-radius": z.string(),
+				"font-size": z.number().positive(),
+				"wrapping-width": z.number().positive(),
+				"node-spacing": z.number().positive(),
+				shapes: z.record(z.string()),
+			})
+			.strict(),
+		...blockOptions,
+	})
+	.strict();
+
+export type BlockOptions = { tones: string[] } & Record<string, unknown>;
+
+type Values = Record<string, unknown>;
+/** Values and where they come from: a file, or a place in a post. */
+export type Layer = { from: string; values: Values };
+
+const isTable = (value: unknown): value is Values =>
+	typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Later values win. Tables are merged; anything else, a list too, is replaced. */
+function merge(base: Values, over: Values): Values {
+	const result = { ...base };
+	for (const [key, value] of Object.entries(over)) {
+		const before = result[key];
+		result[key] =
+			isTable(before) && isTable(value) ? merge(before, value) : value;
+	}
+	return result;
+}
+
+const holds = (values: unknown, [key, ...rest]: (string | number)[]): boolean =>
+	key === undefined ||
+	(typeof values === "object" &&
+		values !== null &&
+		key in values &&
+		holds((values as Values)[key], rest));
+
+/** Names each wrong key, and the last layer that sets it. */
+export function explain({ issues }: z.ZodError, layers: Layer[]): string {
+	return issues
+		.map((issue) => {
+			const path =
+				issue.code === "unrecognized_keys"
+					? [...issue.path, issue.keys[0]]
+					: issue.path;
+			const message =
+				issue.code === "unrecognized_keys" ? "unknown key" : issue.message;
+			const layer = layers.findLast(({ values }) => holds(values, path));
+			return `${layer ? `${layer.from}: ` : ""}${path.join(".")}: ${message}`;
+		})
+		.join("; ");
+}
+
+/** Merges the layers, the later one on top, and checks the result. */
+export function readDesign(layers: Layer[]): Design {
+	const merged = layers.reduce<Values>(
+		(result, { values }) => merge(result, values),
+		{},
+	);
+	const { data, error } = schema.safeParse(merged);
+	if (error) throw new Error(explain(error, layers));
+	const known = Object.keys(data.tones);
+	const checkTones = (names: string[], ...path: string[]) => {
+		const wrong = names.find((name) => !known.includes(name));
+		if (!wrong) return;
+		const layer = layers.findLast(({ values }) => holds(values, path));
+		throw new Error(
+			`${layer?.from}: ${path.join(".")}: no tone is called "${wrong}"; there are ${known.join(", ")}`,
+		);
+	};
+	const design = { ...data, layers };
+	for (const name of Object.keys(blocks))
+		checkTones(sectionOf(design, name).tones, name, "tones");
+	for (const [shape, name] of Object.entries(data.diagram.shapes))
+		checkTones([name], "diagram", "shapes", shape);
+	return design;
+}
+
+export type Design = z.infer<typeof schema> & { layers: Layer[] };
+
+const findToml = (folder: string): string[] =>
+	readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+		const path = join(folder, entry.name);
+		if (entry.isDirectory()) return findToml(path);
+		return entry.name.endsWith(".toml") ? [path] : [];
+	});
+
+/**
+ * Every .toml file under config/default, then under config/site. The name of a
+ * file is the name of its section, and folders only keep order. The site is always
+ * built from its root, where the config folder is.
+ */
+export function loadDesign(folders = ["config/default", "config/site"]) {
+	return readDesign(
+		folders.flatMap(findToml).map((from) => {
+			try {
+				const values = parse(readFileSync(from, "utf8"));
+				return { from, values: { [basename(from, ".toml")]: values } };
+			} catch (error) {
+				throw new Error(`${from}: ${(error as Error).message}`);
+			}
+		}),
+	);
+}
+
+/** What a post sets under `design` in its front matter. */
+export function readFrontMatter(place: string, file: VFile): Layer {
+	const from = `${place}, design in the front matter`;
+	const values: unknown = file.data.astro?.frontmatter?.design ?? {};
+	if (!isTable(values)) throw new Error(`${from}: must hold sections`);
+	const shared = ["tones", "colors"].find((name) => name in values);
+	if (shared)
+		throw new Error(
+			`${from}: ${shared} are for the whole site, in config/site`,
+		);
+	return { from, values };
+}
+
+/** The options of one block after the post has its say, and the CSS for what it changes. */
+export function resolveBlock(design: Design, name: string, ...post: Layer[]) {
+	const changed = readDesign([...design.layers, ...post]);
+	const options = sectionOf(changed, name);
+	const style = [
+		declareSizes({ tones: [], ...changed.sizes }, design.sizes),
+		declareSizes(options, sectionOf(design, name)),
+	];
+	return { options, style: style.filter(Boolean).join(";") };
+}
+
+const declare = (values: Record<string, unknown>) =>
+	Object.entries(values)
+		.map(([key, value]) => `--vb-${key}:${[value].flat().join(" ")}`)
+		.join(";");
+
+const sectionOf = (design: Design, name: string) =>
+	(design as unknown as Record<string, BlockOptions>)[name];
+
+/** The sizes among these options as CSS variables, without those already set to the same. */
+const declareSizes = (options: BlockOptions, set: Partial<BlockOptions> = {}) =>
+	declare(
+		Object.fromEntries(
+			Object.entries(options).filter(
+				([key, value]) => key in sizes.shape && value !== set[key],
+			),
+		),
+	);
+
+/** The variables that src/styles/visual-blocks.css is written with. */
+export function designToCss(design: Design): string {
+	const { tones, colors, sizes, diagram } = design;
+	const { shapes, ...box } = diagram;
+	const rules = [
+		`:root{${declare({ ...colors.light, ...sizes })}}`,
+		...Object.keys(blocks).map(
+			(name) => `.vb-${name}{${declareSizes(sectionOf(design, name))}}`,
+		),
+		`:root.dark{${declare(colors.dark)}}`,
+		`.mermaid{${declare({ space: box.space, padding: box.padding, radius: box.radius, "box-radius": box["box-radius"] })}}`,
+	];
+	for (const [name, { hue, light, dark }] of Object.entries(tones)) {
+		const users = [
+			`[data-tone="${name}"]`,
+			...Object.keys(shapes)
+				.filter((shape) => shapes[shape] === name)
+				.map((shape) => `.pele-shape-${shape}`),
+		].join(",");
+		rules.push(
+			`:is(${users}){--vb-hue:calc(var(--hue) + ${hue});--vb-lightness:${light}}`,
+			`.dark :is(${users}){--vb-lightness:${dark}}`,
+		);
+	}
+	return rules.join("\n");
+}
+
+export const diagramOptions = ({ diagram }: Design): RenderOptions => ({
+	fontSize: diagram["font-size"],
+	config: {
+		flowchart: {
+			wrappingWidth: diagram["wrapping-width"],
+			nodeSpacing: diagram["node-spacing"],
+		},
+	},
+});
