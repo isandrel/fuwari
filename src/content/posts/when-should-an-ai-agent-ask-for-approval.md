@@ -101,7 +101,8 @@ developers typed when they refused an action.
 So these refusals mostly gave the agent new information, and seldom raised an alarm.
 
 Approving an action is not the same as reviewing finished code. For that side, see
-[The Bottleneck Is Proof, Not Review](/posts/coding-agents-review-bottleneck/).
+[Do Coding Agents Make Code Review the
+Bottleneck?](/posts/coding-agents-review-bottleneck/)
 
 ## Which actions a rule can decide, and which need a person
 
