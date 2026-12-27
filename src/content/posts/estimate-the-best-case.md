@@ -221,8 +221,8 @@ almost full network speed, it said "working." The answers were known when the
 numbers were picked, so this was an easy test.
 
 If the answer is "working," do tune the step.
-["Make This 100x Faster" Is Half a Prompt](/posts/make-this-100x-faster-is-half-a-prompt/)
-is about how to ask an agent for that.
+[Another post](/posts/make-this-100x-faster-is-half-a-prompt/) is about how to
+ask an agent for that.
 
 ## Limits
 
