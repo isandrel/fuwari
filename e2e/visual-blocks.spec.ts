@@ -35,7 +35,10 @@ for (const theme of ["light", "dark"]) {
 				return [...block.querySelectorAll("*")]
 					.filter((element) => {
 						const box = element.getBoundingClientRect();
-						return box.left < edge.left - 1 || box.right > edge.right + 1;
+						return (
+							box.width > 0 &&
+							(box.left < edge.left - 1 || box.right > edge.right + 1)
+						);
 					})
 					.map((element) => `${element.className}: ${element.textContent}`);
 			}),

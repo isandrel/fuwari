@@ -130,21 +130,10 @@
         margin-top: 0.5rem;
     }
 
-    .vb-ranged li {
-        grid-template-columns: 1fr auto auto;
-    }
-
     .vb-low-high {
-        grid-column: 2;
-        grid-row: 1;
         font-size: 0.8125rem;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
-    }
-
-    .vb-ranged .vb-value {
-        grid-column: 3;
-        grid-row: 1;
     }
 
     /* A line from low to high with an end mark on both sides */
@@ -156,6 +145,22 @@
         border-width: 0 2px;
         background: linear-gradient(var(--vb-ink), var(--vb-ink)) center / 100% 2px no-repeat;
         transform: translateY(-50%);
+    }
+
+    /* The range stands before the value, so all values stay in one line */
+    @container (max-width: 31.99rem) {
+        ul.vb-ranged li {
+            grid-template-columns: 1fr auto auto;
+        }
+
+        ul .vb-low-high {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        ul.vb-ranged .vb-value {
+            grid-column: 3;
+        }
     }
 
     @container (min-width: 32rem) {
@@ -318,7 +323,7 @@
 
 .custom-md .vb-cards, .custom-md .vb-stats {
     > ul {
-        --vb-card: 12rem;
+        --vb-card: 13rem;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vb-card)), 1fr));
         gap: 0.75rem;
