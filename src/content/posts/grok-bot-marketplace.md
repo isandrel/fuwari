@@ -1,7 +1,7 @@
 ---
 title: "Pick a Grok Bot by What It Refuses to Do"
 published: 2026-12-27
-description: "Grok Bot's Marketplace lists 711 plugins and 97 ready-made Bots. I would choose by the limits a listing states, and in 8 of the 31 that were read, none was found."
+description: "Grok Bot's Marketplace lists 711 plugins and 97 ready-made Bots. I would choose by the limits a listing states, not by its features. With two prompts to check a listing yourself."
 image: ""
 tags: [AI Agents, Automation, Development Workflow]
 category: "Development"
@@ -24,8 +24,7 @@ Its [Marketplace](https://grok.com/marketplace) holds two different things:
 [711 plugins](https://grok.com/marketplace/plugins), which connect an app, and 97
 ready-made Bots, which are copies of someone's instructions.
 
-I have not installed any of them. This is a view on how to choose, with a count
-of what the listings say.
+I have not installed any of them. This is a view on how to choose.
 
 ## Most lists rank by what a Bot can do
 
@@ -34,68 +33,17 @@ the wrong end to start from, because every listing has features. A limit tells
 you more. It is short, it can be tested, and it shows that the author thought
 about the day when something goes wrong.
 
-So three questions were put to each Bot on the Marketplace's front page:
+So I would put three questions to a listing:
 
-:::funnel[Fewer than half of the listings contain a flat "never"]
-| Question | Listings left |
-| --- | --- |
-| Could the listing be read? | 31 |
-| Does it name something the Bot won't do, or won't do without a yes? | 23 |
-| Does it have no scheduled jobs, or say that they start switched off? | 20 |
-| Does it rule out at least one action completely? | 13 |
+:::table[Three questions before a Bot gets an account]
+| Ask | A clear answer | Still open |
+| --- | --- | --- |
+| **What will it never do with my accounts, data or messages?** | [Email Inbox Manager](https://grok.com/marketplace/bots/email-inbox-manager) archives but never deletes, and sends only after a yes | A line about its job only, such as "it plans and others do the work" |
+| **What starts by itself?** | Email Inbox Manager's own jobs are off at first | [Credit Card Max](https://grok.com/marketplace/bots/credit-card-max) has three jobs, and I found no word on whether they start switched off |
+| **Does anything skip the question?** | No command or flag that approves by itself | [Researchy](https://grok.com/marketplace/bots/researchy) shows a command with `--always-approve`, which [skips most approvals](https://docs.grok.com/build/features/permissions), and I found no reason given |
 
-My count, December 27, 2026. An AI agent read the pages through a tool that often returns a summary, and the answers were not checked word for word against the originals. The front page showed 33 of the 97 Bots, and two pages did not load. It is not a random sample, and some answers were a judgment call.
+Listings as read on December 27, 2026, by an AI agent, through a tool that often returns a summary. Open the page before you rely on a line.
 :::
-
-<details>
-<summary>All 31 listings, with the answers</summary>
-
-:::table[What each listing says]{sortable=true}
-| Bot | Rules an action out | Asks for a yes | Own jobs at first |
-| --- | --- | --- | --- |
-| [Clip Bot](https://grok.com/marketplace/bots/clip-bot) | Yes | Yes | Off |
-| [Copy Humanizer](https://grok.com/marketplace/bots/human-copywriter) | Yes | No | Off |
-| [Credit Card Max](https://grok.com/marketplace/bots/credit-card-max) | No | No | Not said |
-| [Critiquito](https://grok.com/marketplace/bots/critiquito) | Yes | Yes | Off |
-| [Director Bot](https://grok.com/marketplace/bots/video-director) | No | No | None |
-| [dr eggbot](https://grok.com/marketplace/bots/dr-eggbot-v2) | No | No | Not said |
-| [Email Inbox Manager](https://grok.com/marketplace/bots/email-inbox-manager) | Yes | Yes | Off |
-| [Event Request Desk](https://grok.com/marketplace/bots/event-request-desk) | No | Yes | Off |
-| [Flora](https://grok.com/marketplace/bots/flora) | No | No | Off |
-| [Game Art Director](https://grok.com/marketplace/bots/sable-game-art) | No | Yes | Off |
-| [GTM Loop Closer](https://grok.com/marketplace/bots/follow-through-agent) | No | Yes | Off |
-| [Home robots](https://grok.com/marketplace/bots/home-robots) | No | No | None |
-| [Imogen the Impala Image Interpreter](https://grok.com/marketplace/bots/imogen) | No | No | None |
-| [Lingxi's Engineer Bot](https://grok.com/marketplace/bots/engineer-bot) | Yes | Yes | Not said |
-| [Meeting Recap Deck](https://grok.com/marketplace/bots/echo) | No | Yes | Off |
-| [Office Ops Desk](https://grok.com/marketplace/bots/office-ops-desk) | Yes | Yes | Off |
-| [Outbound Prospecting](https://grok.com/marketplace/bots/pg) | No | Yes | Off |
-| [Overheard](https://grok.com/marketplace/bots/overheard) | Yes | No | Off |
-| [PM bot](https://grok.com/marketplace/bots/pm-bot) | Yes | Yes | Not said |
-| [Projects Manager](https://grok.com/marketplace/bots/projects-manager) | No | No | None |
-| [Proto Bot](https://grok.com/marketplace/bots/proto-bot) | No | Yes | Off |
-| [Recruiting Coordinator](https://grok.com/marketplace/bots/mr-toms) | Yes | Yes | Off |
-| [Researchy](https://grok.com/marketplace/bots/researchy) | No | No | None |
-| [Sales Call Coach](https://grok.com/marketplace/bots/sales-call-coach) | Yes | Yes | Off |
-| [SEO & AEO Desk](https://grok.com/marketplace/bots/seo-aeo-desk) | Yes | Yes | Off |
-| [Startup QA Bot](https://grok.com/marketplace/bots/startup-qa-bot) | Yes | No | Off |
-| [Stills & Clips Desk](https://grok.com/marketplace/bots/image-gen-bot) | Yes | No | Off |
-| [tinkabot](https://grok.com/marketplace/bots/tinkabot) | No | Yes | None |
-| [Tradbot](https://grok.com/marketplace/bots/tradbot-2) | No | Yes | Not said |
-| [Workflow Builder](https://grok.com/marketplace/bots/apprentice) | Yes | No | None |
-| [Your 2027 Jumpstart Bot](https://grok.com/marketplace/bots/2027-jumpstart-bot) | Yes | Yes | None |
-
-"No" means that no such line was found. Copy Humanizer, for example, rules out publishing, so it has nothing to ask about.
-:::
-
-</details>
-
-A page that states no limit does not show that the Bot has none. The limit may be
-in instructions that the page leaves out. It does mean that you have to ask before
-you hand over an account.
-
-Being featured is no shortcut. For two of the four Bots in the featured row, dr
-eggbot and Projects Manager, no limit was found in the text that could be read.
 
 ## The three Bots I would start with
 
@@ -108,34 +56,33 @@ eggbot and Projects Manager, no limit was found in the text that could be read.
 
 - **[Startup QA Bot](https://grok.com/marketplace/bots/startup-qa-bot)**
 
-  Walks through your product on weekdays. It uses its own test account and never changes real data.
+  Walks through your product on weekdays. It never sends, pays, deletes or changes real data.
 
   **If you run a small product**
 
 - **[Workflow Builder](https://grok.com/marketplace/bots/apprentice)**
 
-  Turns a screen recording into a written workflow. It never builds or runs the Bot itself.
+  Turns a screen recording into a written workflow. It leaves your tools and documents alone, and it does not run unattended.
 
   **If you want your own Bot later**
 
 These are the listings' own promises, in my words. I found no hands-on report for any of the three.
 :::
 
-## The ones I would leave for now
+## When you can't find the line
 
-These four reach something that matters, and no limit was found in their listings.
-Open the page before you decide, because a line may have been missed.
+A page that states no limit does not show that the Bot has none. The line may stand
+further down, or in instructions that the page leaves out.
 
-| Bot | What it reaches | What the listing leaves open |
-| --- | --- | --- |
-| **[Projects Manager](https://grok.com/marketplace/bots/projects-manager)** | Slack and Notion | Whether it asks before it posts or changes a page |
-| **[Credit Card Max](https://grok.com/marketplace/bots/credit-card-max)** | Card and bank data | What it won't do with that data, and whether its three jobs start switched off |
-| **[dr eggbot](https://grok.com/marketplace/bots/dr-eggbot-v2)** | Your other Bots and their chats | Where it stops. It asks a few questions first, then leans toward acting |
-| **[Researchy](https://grok.com/marketplace/bots/researchy)** | A command line | Why its command uses `--always-approve`, which [skips the question](https://docs.grok.com/build/features/permissions) before most tool calls |
+I wanted to give a number here: how many listings state a limit. I left it out,
+because a second reading found lines that the first one had missed. So "I found no
+limit" is a reason to ask, not a verdict on the Bot.
 
-I could be wrong about dr eggbot. [One user](https://www.clearmud.ai/blog/i-installed-3-different-grok-bot-templates-from-strangers)
-let it check 31 Bots, liked the result and kept it. That is better evidence than a
-listing, and one good report on the others would move them up too.
+Until the answer is clear, I would keep my accounts out of it. A report from someone
+who ran the Bot can settle it too. [One
+user](https://www.clearmud.ai/blog/i-installed-3-different-grok-bot-templates-from-strangers)
+let dr eggbot check 31 Bots, liked the result and kept it. That is better evidence
+than any listing.
 
 ## A plugin refuses nothing, so you have to
 
