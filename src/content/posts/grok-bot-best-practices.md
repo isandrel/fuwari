@@ -88,8 +88,8 @@ confirmation email does not prove that the booking was saved.
 
 *Added on December 27, 2026:* a second model is not enough either. In [a study of
 customer-service agents](https://arxiv.org/abs/2611.14581), a small model acting as
-judge approved at least 10 of 11 forbidden database changes. A simple rule caught
-all 11. I write more about judges in [Your Agent Didn't Get Worse. Your Test
+judge approved at least 10 of 11 wrong database changes that a simple rule had
+flagged. I write more about judges in [Your Agent Didn't Get Worse. Your Test
 Did.](/posts/your-agent-didnt-get-worse-your-test-did/)
 
 ## The rule I would add
