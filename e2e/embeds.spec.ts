@@ -139,7 +139,7 @@ test("a tick stays while the rest of the answer arrives", async ({ page }) => {
 	const jacket = answer.getByLabel("Rain jacket");
 	await expect(jacket).toBeHidden();
 	await answer.getByLabel("Water").check();
-	await answer.getByText("All", { exact: true }).click();
+	await answer.locator(".switch label", { hasText: "All" }).click();
 	await expect(jacket).toBeVisible();
 	await expect(answer.getByLabel("Water")).toBeChecked();
 	expect((await answer.boundingBox())?.height).toBeCloseTo(height, 0);

@@ -37,8 +37,8 @@ A mock-up with made-up walks. With two cards you carry the numbers from one to t
 :::
 
 ChatGPT's old weather card had this problem. It held one place, so two places
-meant [two cards](https://openai.com/index/how-we-built-intelligent-ui/) and no
-comparison. This is a good place to change something.
+meant [two cards](https://openai.com/index/how-we-built-intelligent-ui/), one after
+the other. This is a good place to change something.
 
 ## A button is not part of the answer
 
@@ -55,10 +55,10 @@ menu holds the button.
 
 ### The best objection
 
-A redesign always annoys people at first. In
+A redesign usually annoys people at first. In
 [a reader poll](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/)
-on this one, 70% said they hate it and switched back, but annoyed readers are the
-ones who vote. OpenAI removed the button to make the app simpler, and some users
+on this one, 70% said they hate it and switched back, but annoyed readers are
+more likely to vote. OpenAI removed the button to make the app simpler, and some users
 like the cleaner look. By spring, the anger may be gone.
 
 That is fair, and I still disagree. The screen has one thing less, and the person
