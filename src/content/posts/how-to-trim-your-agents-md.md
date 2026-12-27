@@ -62,9 +62,9 @@ places, and an agent tends to believe it.
 | Line in the file | Why |
 | --- | --- |
 | A map of the folders | The agent reads the code, and the map goes out of date |
-| "You are a senior engineer" or "write clean code" | It says nothing about your project |
-| "Think hard" or "be thorough" | An effort setting controls this now |
-| "Run the tests and check your work" | GPT-6 Astra does this anyway, and may then test too much |
+| “You are a senior engineer” or “write clean code” | It says nothing about your project |
+| “Think hard” or “be thorough” | An effort setting controls this now |
+| “Run the tests and check your work” | GPT-6 Astra does this anyway, and may then test too much |
 | Formatting rules | A formatter applies them every time |
 | A fix for a mistake from months ago | A different model probably made it. See if it comes back |
 
@@ -123,10 +123,7 @@ Propose to cut a line when:
 - a formatter, a linter, or a test already enforces it
 - it is general advice, such as "write clean code"
 
-If a line is wrong, propose the corrected line. If a line that stays is
-wordy, propose a shorter one. Do not cut a business, security, or release
-rule that the code does not show. List those rules and ask me whether each
-one is still true.
+If a line is wrong, propose the corrected line. If a line that stays is wordy, propose a shorter one. Do not cut a business, security, or release rule that the code does not show. List those rules and ask me whether each one is still true.
 
 Show a table with the line, your proposal, and the evidence. Then wait.
 ```
