@@ -20,6 +20,8 @@ A paragraph after the data is the caption. Name the source here.
 
 | Block | Shows | Holds |
 | --- | --- | --- |
+| `read` | What a post responds to, at its top. See [Kinds of post](#kinds-of-post) | `- **[Title](https://…)** author, date`, then their point |
+| `claim` | The one sentence that a post argues for, at its top | One paragraph |
 | `takeaways` | The few points to leave with. Needs a title | `- One point` |
 | `stats` | Two to four separate findings | `- **40% lower** what it means` |
 | `bars` | Amounts to compare, with a range if known | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
@@ -55,6 +57,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `theme/sizes.toml` | Spacing, corners, height of bars, size of text |
 | `theme/motion.toml` | What moves, and how fast |
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
+| `posts/kinds.toml` | The kinds of post: name, icon and color, and the block each opens with |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
 | `elements/table.toml` | Every table of a post |
 | `elements/admonition.toml` | Notes: a tone for each type |
@@ -93,7 +96,7 @@ design:
     tones: [violet, rose]
 ```
 
-This takes every section except `tones` and `colors`, which are for the whole site.
+This takes every section except `tones`, `colors`, `code` and `kinds`, which are for the whole site.
 
 ### For one block
 
@@ -141,6 +144,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `cards` | `min-width` | `"13rem"` | Narrowest card before the row breaks |
 | `cards` | `code-min-width` | `"18rem"` | The same when a card holds code |
 | `cards` | `columns` | `0` | Cards in a row when there is room. `0` fits as many as the width allows, and four go two by two |
+| `claim` | `tones` | `["blue"]` | Not visible: the sentence has the color of a heading |
+| `claim` | `name` | `"1.375rem"` | Overrides the size above |
 | `compare` | `tones` | `["blue", "amber"]` | One for each column |
 | `compare` | `name` | `"1.0625rem"` | Overrides the size above |
 | `compare` | `figure` | `"1.875rem"` | Text: the values of the first row |
@@ -149,6 +154,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `funnel` | `bar` | `"1.25rem"` | Overrides the size above |
 | `funnel` | `share-digits` | `2` | Significant digits of the share between two steps. The number format follows `siteConfig.lang` |
 | `funnel` | `share-prefix` | `"↓ "` | Before that share |
+| `read` | `tones` | `["blue"]` | Not visible: the card has an outline and no color |
+| `read` | `title` | `"What I read"` | When the block has no title of its own |
 | `references` | `tones` | `["blue"]` | Under the pointer |
 | `references` | `title` | `"References"` | When the block has no title of its own |
 | `references` | `more` | `"Further reading"` | Over the sources that the text does not link |
@@ -194,6 +201,16 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
 | `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
 
+`posts/kinds.toml` has one table for each kind, by the name that the front matter uses:
+
+| Key | `reading` | `idea` | What it does |
+| --- | --- | --- | --- |
+| `label` | `"Reading notes"` | `"My take"` | The words beside the length of the post |
+| `icon` | `"menu-book-outline-rounded"` | `"lightbulb-outline-rounded"` | A name from [Material Symbols](https://icon-sets.iconify.design/material-symbols/) |
+| `tone` | `"blue"` | `"amber"` | Color of both |
+| `opens` | `"read"` | `"claim"` | The block that must stand first |
+| `without` | `["claim"]` | `["read", "references"]` | Blocks that stop the build |
+
 Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four that blocks use are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
 
 ## How motion is used
@@ -232,6 +249,22 @@ These touch files of the theme, so look here after an update from upstream Fuwar
 | `src/pages/posts/[...slug].astro` | `PostMentions` after the text of the post | The posts that link here |
 
 All styles are in `src/styles/visual-blocks.css`.
+
+## Kinds of post
+
+`kind` in the front matter says what a post is. Its name shows beside the length of the post, on the post and in the lists, and as an icon in the archive.
+
+| | `kind: reading` | `kind: idea` |
+| --- | --- | --- |
+| For | I read something, understood it, and have my own view of it | A thought of my own |
+| Opens with | `:::read`: what I read, and their point | `:::claim`: the sentence I argue for |
+| Then | `:::takeaways[My reading]`, then the post | Argument, example, drawing, objection |
+| Sources | `:::references` at the end | Few, linked in the sentence. No list |
+| Example | `src/content/posts/example-reading-notes.md` | `src/content/posts/example-my-take.md` |
+
+A post without `kind`, such as a guide, looks as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
+
+`src/components/PostKind.astro` draws the label. These files of the theme show it: `src/components/PostCard.astro`, `src/components/ArchivePanel.svelte`, `src/pages/archive.astro` and `src/pages/posts/[...slug].astro`.
 
 ## Sources and links between posts
 

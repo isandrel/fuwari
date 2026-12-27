@@ -41,7 +41,7 @@ export type Context = Content & {
 
 export type Block = {
 	/** The Markdown it is written around. */
-	data: "table" | "ul" | "ol";
+	data: "table" | "ul" | "ol" | "p";
 	tagName?: string;
 	/** Draws the title itself, instead of getting it above. */
 	ownTitle?: boolean;

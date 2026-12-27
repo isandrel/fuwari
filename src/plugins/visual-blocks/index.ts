@@ -18,6 +18,7 @@ import { type Context, isBlank, isElement } from "./define";
 import {
 	type BlockOptions,
 	type Design,
+	kindOf,
 	readFrontMatter,
 	resolveBlock,
 	sectionOf,
@@ -51,6 +52,28 @@ function hiddenLines(file: VFile): number {
 	return lines(readFileSync(file.path, "utf8")) - lines(String(file.value));
 }
 
+/** A post of a kind opens with its block, and holds none that belongs elsewhere. */
+function checkKind(tree: Root, file: VFile, name: string, design: Design) {
+	const chosen: unknown = file.data.astro?.frontmatter?.kind;
+	if (chosen === undefined) return;
+	const fail = (problem: string): never => {
+		throw new Error(`${name}, kind in the front matter: ${problem}`);
+	};
+	let kind: ReturnType<typeof kindOf>;
+	try {
+		kind = kindOf(design, String(chosen));
+	} catch (error) {
+		return fail((error as Error).message);
+	}
+	const first = tree.children.find(({ type }) => type !== "html");
+	if (first?.type !== "containerDirective" || first.name !== kind.opens)
+		fail(`"${kind.name}" opens with :::${kind.opens}`);
+	visit(tree, "containerDirective", (node: ContainerDirective) => {
+		if (kind.without.includes(node.name))
+			fail(`"${kind.name}" goes without :::${node.name}`);
+	});
+}
+
 /**
  * Works out the options of every block, and stops the build at a wrong one. The
  * later wins: config/default, config/site, `design` in the front matter, {} after
@@ -60,6 +83,7 @@ export function remarkBlockOptions({ design }: { design: Design }) {
 	return (tree: Root, file: VFile) => {
 		const name = file.path?.split("/").slice(-2).join("/") ?? "post";
 		const post = readFrontMatter(name, file);
+		checkKind(tree, file, name, design);
 		const hidden = hiddenLines(file);
 		const resolve = (
 			node: ContainerDirective | LeafDirective,
@@ -181,10 +205,6 @@ const fence = new RegExp(
 /** For feed readers: the same title, table or list, and caption, without the `:::` lines. */
 export const visualBlocksToMarkdown = (markdown: string, design: Design) =>
 	markdown.replace(fence, (_match, _colons, name, label, content) => {
-		const title =
-			label ??
-			(name === "references"
-				? sectionOf(design, "references").title
-				: undefined);
+		const title = label ?? sectionOf(design, name).title;
 		return `${title ? `**${title}**\n\n` : ""}${content}`;
 	});

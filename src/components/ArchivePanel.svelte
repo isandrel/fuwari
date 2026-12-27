@@ -8,6 +8,11 @@ import { getPostUrlBySlug } from "../utils/url-utils";
 export let tags: string[] = [];
 export let categories: string[] = [];
 export let sortedPosts: Post[] = [];
+/** The kinds of post, with the inside of an SVG icon for each. */
+export let kinds: Record<
+	string,
+	{ label: string; tone: string; body: string }
+> = {};
 
 const params = new URLSearchParams(window.location.search);
 tags = params.has("tag") ? params.getAll("tag") : [];
@@ -20,6 +25,7 @@ interface Post {
 		title: string;
 		tags: string[];
 		category?: string | null;
+		kind?: string;
 		published: Date;
 	};
 }
@@ -106,7 +112,7 @@ onMount(async () => {
             {#each group.posts as post}
                 <a
                         href={getPostUrlBySlug(post.slug)}
-                        aria-label={post.data.title}
+                        aria-label={post.data.kind && kinds[post.data.kind] ? `${kinds[post.data.kind].label}: ${post.data.title}` : post.data.title}
                         class="group btn-plain !block h-10 w-full rounded-lg hover:text-[initial]"
                 >
                     <div class="flex flex-row justify-start items-center h-full">
@@ -133,6 +139,11 @@ onMount(async () => {
                      group-hover:translate-x-1 transition-all group-hover:text-[var(--primary)]
                      text-75 pr-8 whitespace-nowrap overflow-ellipsis overflow-hidden"
                         >
+                            {#if post.data.kind && kinds[post.data.kind]}
+                                <span class="post-kind post-kind-icon" data-tone={kinds[post.data.kind].tone} title={kinds[post.data.kind].label}>
+                                    <svg viewBox="0 0 24 24" role="img" aria-label={kinds[post.data.kind].label}>{@html kinds[post.data.kind].body}</svg>
+                                </span>
+                            {/if}
                             {post.data.title}
                         </div>
 
