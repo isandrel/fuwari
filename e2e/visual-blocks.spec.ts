@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const theme of ["light", "dark"]) {
-	test(`blocks fit the page in ${theme} mode`, async ({ page }, testInfo) => {
+	test(`blocks fit the page in ${theme} mode`, async ({ page }) => {
 		await page.addInitScript(
 			(value) => localStorage.setItem("theme", value),
 			theme,
@@ -23,12 +23,6 @@ for (const theme of ["light", "dark"]) {
 		await expect(page.locator("html")).toHaveClass(
 			theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b)/,
 		);
-		await page.locator("#post-container").screenshot({
-			animations: "disabled",
-			path: `test-results/pictures/visual-blocks-${theme}-${testInfo.project.name}.png`,
-			style: "astro-dev-toolbar { display: none }",
-		});
-
 		const outside = await page.locator(".vb").evaluateAll((blocks) =>
 			blocks.flatMap((block) => {
 				const edge = block.getBoundingClientRect();
