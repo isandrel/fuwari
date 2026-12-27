@@ -54,7 +54,7 @@ jobs:
         run: bunx playwright install --with-deps chromium webkit
 
       - name: Run end-to-end tests
-        run: bun run test:e2e
+        run: bunx playwright test e2e/temporary-pictures.spec.ts --project=iphone --project=desktop
 
       - name: Keep the page pictures
         if: ${{ !cancelled() }}

@@ -5,12 +5,14 @@ description: "Once an answer can look like anything, the buttons around it must 
 image: ""
 tags: [GenAI, AI, Generative UI, UX]
 category: "Development"
+kind: idea
 draft: false
 lang: "en"
 ---
 
-Once an answer can look like anything, nothing around it may move. People can
-take one surprise on a screen, and an AI product should spend it on the answer.
+:::claim
+Once an answer can look like anything, nothing around it may move. People can take one surprise on a screen, and an AI product should spend it on the answer.
+:::
 
 ChatGPT spent it well at first. In October, its answers
 [began to take any shape](https://openai.com/index/gpt-6-for-everyone/). Then came a
@@ -61,17 +63,11 @@ to know it first.
 
 ### The best objection
 
-A redesign usually annoys people at first. In
-[a reader poll by Android Authority](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/)
-on this one, 70% said they hate it and switched back, but I would guess that
-annoyed readers are more likely to vote. OpenAI removed the button to make the app
-simpler, and some users like the cleaner look. By spring, the anger may be gone.
+:::cards{columns=1}
+- **A redesign usually annoys people at first, and by spring the anger may be gone**
 
-That is fair, and I still disagree. [Lell Blog](https://lell.blog/posts/chatgpt-hid-new-chat/)
-has argued that the new app is tidier, not simpler. My reason is a different one.
-In an app that always looks the same, hiding a button can work, because people
-learn its new place once. Here, the rest of the screen has just stopped looking
-the same. The few buttons that stay put are now all that people can know by heart.
+  That is fair, and I still disagree. In an app that always looks the same, hiding a button can work, because people learn its new place once. Here, the rest of the screen has just stopped looking the same. The few buttons that stay put are now all that people can know by heart.
+:::
 
 OpenAI may not be sure either. The article by Android Authority says Bleuel hinted
 that the button may come back.
@@ -165,7 +161,7 @@ learn again.
 The first one checks an interface that you already have. Give it to a coding
 agent in your repository, or to a chat with a few screenshots.
 
-```text title="Find the wrong surprises" showLineNumbers=false
+```prompt title="Find the wrong surprises"
 Review the AI interface in the attached screenshots or code. My rule: only the answer may surprise people. Find what else can.
 
 Check five points:
@@ -183,7 +179,7 @@ Return one table with at most seven problems, ranked by how many people meet the
 The second one goes into the system prompt of your own product. Change the
 shapes to those that your app can draw.
 
-```text title="Let the answer take the right shape" showLineNumbers=false
+```prompt title="Let the answer take the right shape"
 Choose the shape of each answer by the question:
 - One fact: one sentence.
 - Two to four things compared: your pick in one sentence, then one table with a column for each thing.

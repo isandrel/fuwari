@@ -4,12 +4,18 @@ import { umamiConfig } from "../src/config";
 
 const origin = `http://localhost:${draftPort}`;
 const shots: [string, string, string | null, string][] = [
-	["reading", "posts/example-reading-notes/", null, "light"],
-	["reading-dark", "posts/example-reading-notes/", null, "dark"],
-	["take", "posts/example-my-take/", null, "light"],
-	["archive", "archive/", null, "light"],
+	["real-reading", "posts/agent-distraction/", null, "light"],
+	["real-idea", "posts/your-ai-product-gets-one-surprise/", null, "light"],
+	["real-idea-dark", "posts/your-ai-product-gets-one-surprise/", null, "dark"],
+	["real-objection", "posts/your-ai-product-gets-one-surprise/", "#the-best-objection", "light"],
+	["real-prompt", "posts/your-ai-product-gets-one-surprise/", "#two-prompts-to-copy", "light"],
+	["real-archive", "archive/", null, "light"],
+	["home", "", null, "light"],
+	["example-reading", "posts/example-reading-notes/", null, "light"],
+	["example-take", "posts/example-my-take/", null, "light"],
 	["prompt", "posts/visual-blocks/", "#prompts-to-copy", "light"],
 	["fold", "posts/visual-blocks/", ".vb-table:has(.vb-fold)", "light"],
+	["fold-dark", "posts/visual-blocks/", ".vb-table:has(.vb-fold)", "dark"],
 ];
 for (const [name, address, place, theme] of shots)
 	test(`picture ${name}`, async ({ page }, { project }) => {
