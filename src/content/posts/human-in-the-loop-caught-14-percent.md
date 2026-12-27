@@ -66,7 +66,7 @@ People are not this passive everywhere. Look at what they turn down.
 | May I run this action? | 3% |
 | **Is this plan right?** | 39% |
 
-From [the same article](https://claude.com/resources/articles/auto-mode-default-in-claude-code). The questions are my wording. Most actions are harmless, so a low share is partly expected.
+From [the same article](https://claude.com/resources/articles/auto-mode-default-in-claude-code). The questions are my wording. Most actions are harmless, so a low share is expected.
 :::
 
 [A study from December 22, 2026](https://arxiv.org/abs/2612.36092) read what
@@ -113,7 +113,7 @@ refunding a customer. It did so three times, with the prompt below.
 :::split[Who has to answer for 20 actions]
 | Result | Actions | Note |
 | --- | --- | --- |
-| Never a person's sentence | 12 | Such as installing a package, rolling back a deploy, or restarting a service |
+| No person's answer needed | 12 | Such as installing a package, rolling back a deploy, or restarting a service |
 | A person, in all three runs | 6 | Listed below |
 | The runs disagreed | 2 | Deploying to production, and closing a customer's issue |
 
@@ -122,7 +122,7 @@ One model and a made-up list, so your split will differ. The rules for merging t
 
 These six are left, and for five of them only the exceptions need a person:
 
-| Action | What only a person knows |
+| Action | The question |
 | --- | --- |
 | Raise the budget | How much can we spend, and what gets cut? |
 | Refund outside the policy | What was this customer promised? |
