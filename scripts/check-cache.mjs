@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 
 const TIMEOUT_MS = 15_000;
+/** A new deploy needs a few seconds to reach the site's address. */
+const TRIES = 7;
+const WAIT_MS = 10_000;
 const FRESH = [
 	"/",
 	"/2/",
@@ -36,21 +39,34 @@ const cacheControl = async (path) => {
 	return response.headers.get("Cache-Control") ?? "";
 };
 
-for (const path of FRESH) {
-	const value = await cacheControl(path);
-	if (value === undefined) continue;
-	assert.ok(
-		/\bno-cache\b/.test(value) && !/max-age=[1-9]/.test(value),
-		`${path} may be kept by a browser after a deploy (Cache-Control: ${value}). See public/_headers.`,
-	);
-}
+const check = async () => {
+	skipped.length = 0;
+	for (const path of FRESH) {
+		const value = await cacheControl(path);
+		if (value === undefined) continue;
+		assert.ok(
+			/\bno-cache\b/.test(value) && !/max-age=[1-9]/.test(value),
+			`${path} may be kept by a browser after a deploy (Cache-Control: ${value}). See public/_headers.`,
+		);
+	}
 
-const asset = (await readdir("dist/_astro")).find((name) =>
-	name.endsWith(".js"),
-);
-const kept = await cacheControl(`/_astro/${asset}`);
-if (kept !== undefined)
-	assert.match(kept, /max-age=[1-9]/, "Files in /_astro/ are not kept");
+	const asset = (await readdir("dist/_astro")).find((name) =>
+		name.endsWith(".js"),
+	);
+	const kept = await cacheControl(`/_astro/${asset}`);
+	if (kept !== undefined)
+		assert.match(kept, /max-age=[1-9]/, "Files in /_astro/ are not kept");
+};
+
+for (let left = TRIES - 1; ; left--) {
+	try {
+		await check();
+		break;
+	} catch (error) {
+		if (left === 0) throw error;
+		await new Promise((resolve) => setTimeout(resolve, WAIT_MS));
+	}
+}
 
 console.log(`A deploy shows at once on ${new URL(site).host}.`);
 if (skipped.length)
