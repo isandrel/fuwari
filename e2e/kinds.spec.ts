@@ -45,3 +45,17 @@ test("the archive marks each kind, and leaves other posts alone", async ({
 		type: "jpeg",
 	});
 });
+
+test("a short intro stands above the card of what was read", async ({
+	page,
+}) => {
+	await page.goto(`${origin}/posts/example-reading-notes/`);
+	const intro = page.getByText("Notes on a study of where work waits");
+	await expect(intro).toBeInViewport();
+	const [above, card] = await Promise.all([
+		intro.boundingBox(),
+		page.locator(".vb-read").boundingBox(),
+	]);
+	if (!above || !card) throw new Error("The intro or the card is missing");
+	expect(above.y + above.height).toBeLessThanOrEqual(card.y);
+});
