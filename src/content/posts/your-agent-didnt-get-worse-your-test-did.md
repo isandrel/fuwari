@@ -64,10 +64,10 @@ tell you which of two good agents is better.
 :::bars[The margin of error around a score of 50%]
 | Tasks in the test | Points either way |
 | --- | --- |
-| 29 | 18.2 |
-| 100 | 9.8 |
-| 500 | 4.4 |
-| 731 | 3.6 |
+| 29 tasks | 18.2 points |
+| 100 tasks | 9.8 points |
+| 500 tasks | 4.4 points |
+| 731 tasks | 3.6 points |
 
 My arithmetic: a 95% range for one run of each task, treating the tasks as a random sample. Running the same tasks again reduces the noise between runs, but it does not add new tasks.
 :::
