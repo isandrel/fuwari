@@ -21,7 +21,6 @@ import {
 	kindOf,
 	readFrontMatter,
 	resolveBlock,
-	sectionOf,
 } from "./design";
 
 /** Carries the options of a block, and its place for messages, from Markdown to HTML. */
@@ -203,15 +202,3 @@ export const visualBlocks = (locale: string) =>
 				draw(name, properties ?? {}, children, locale),
 		]),
 	);
-
-const fence = new RegExp(
-	`^(:{3,})(${Object.keys(blocks).join("|")})(?:\\[(.*)\\])?(?:\\{.*\\})?[ \\t]*\\n([\\s\\S]*?)^\\1[ \\t]*$`,
-	"gm",
-);
-
-/** For feed readers: the same title, table or list, and caption, without the `:::` lines. */
-export const visualBlocksToMarkdown = (markdown: string, design: Design) =>
-	markdown.replace(fence, (_match, _colons, name, label, content) => {
-		const title = label ?? sectionOf(design, name).title;
-		return `${title ? `**${title}**\n\n` : ""}${content}`;
-	});

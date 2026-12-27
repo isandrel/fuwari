@@ -13,6 +13,8 @@ const postsCollection = defineCollection({
 		lang: z.string().optional().default(""),
 		/** One of config/default/posts/kinds.toml */
 		kind: z.string().optional(),
+		/** Values from the config folder that this post sets again */
+		design: z.record(z.record(z.unknown())).optional(),
 
 		/* For internal use */
 		prevTitle: z.string().default(""),

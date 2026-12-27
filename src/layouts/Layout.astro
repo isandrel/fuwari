@@ -86,6 +86,7 @@ const bannerOffset =
 		<title>{pageTitle}</title>
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="sitemap" href={new URL("sitemap.xml", Astro.site).href} />
+		<link rel="describedby" type="text/plain" href={new URL("llms.txt", Astro.site).href} />
 
 		<meta charset="UTF-8" />
 		<meta name="description" content={pageDescription}>
@@ -216,6 +217,7 @@ const bannerOffset =
 
 <script>
 import "../scripts/umami-stats";
+import "../scripts/copy-markdown";
 import "../scripts/diagrams";
 import "../scripts/embeds";
 import "../scripts/visual-blocks";

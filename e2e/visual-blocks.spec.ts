@@ -224,7 +224,9 @@ test("the feed holds the data as plain tables and lists", async ({
 }) => {
 	const feed = await (await request.get(`${origin}/rss.xml`)).text();
 	expect(feed).toContain("Large batches took longer");
-	expect(feed).not.toMatch(
+	// The guide shows how a block is written, and its samples stay as they are.
+	const text = feed.replace(/&lt;pre&gt;.*?&lt;\/pre&gt;/gs, "");
+	expect(text).not.toMatch(
 		new RegExp(`:::(${Object.keys(blocks).join("|")})(\\[|\\n)`),
 	);
 });

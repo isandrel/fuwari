@@ -2,13 +2,18 @@
    whose names change. Give an address to check another copy of the site. */
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
+import { publishedPaths } from "./drafts.mjs";
 
 const TIMEOUT_MS = 15_000;
 /** A new deploy needs a few seconds to reach the site's address. */
 const TRIES = 7;
 const WAIT_MS = 10_000;
+const [post] = await publishedPaths();
 const FRESH = [
 	"/",
+	post,
+	`${post}index.md`,
+	"/llms.txt",
 	"/2/",
 	"/archive/",
 	"/rss.xml",

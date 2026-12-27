@@ -1,16 +1,13 @@
 import rss from "@astrojs/rss";
 import { getSortedPosts } from "@utils/content-utils";
+import { bodyToMarkdown } from "@utils/markdown-utils";
 import { url } from "@utils/url-utils";
 import type { APIContext } from "astro";
 import MarkdownIt from "markdown-it";
 import sanitizeHtml from "sanitize-html";
 import { siteConfig } from "@/config";
-import { embedsToMarkdown } from "@/plugins/embeds";
-import { visualBlocksToMarkdown } from "@/plugins/visual-blocks";
-import { loadDesign } from "@/plugins/visual-blocks/design";
 
 const parser = new MarkdownIt();
-const design = loadDesign();
 
 function stripInvalidXmlChars(str: string): string {
 	return str.replace(
@@ -28,11 +25,7 @@ export async function GET(context: APIContext) {
 		description: siteConfig.subtitle || "No description",
 		site: context.site ?? "https://blog.isandrel.com/",
 		items: blog.map((post) => {
-			const content =
-				typeof post.body === "string" ? post.body : String(post.body || "");
-			const cleanedContent = stripInvalidXmlChars(
-				visualBlocksToMarkdown(embedsToMarkdown(content), design),
-			);
+			const cleanedContent = stripInvalidXmlChars(bodyToMarkdown(post));
 			return {
 				title: post.data.title,
 				pubDate: post.data.published,

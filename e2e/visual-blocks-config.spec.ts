@@ -3,11 +3,7 @@ import { expect, test } from "@playwright/test";
 import rehypeComponents from "rehype-components";
 import remarkDirective from "remark-directive";
 import { parseDirectiveNode } from "../src/plugins/remark-directive-rehype.js";
-import {
-	remarkBlockOptions,
-	visualBlocks,
-	visualBlocksToMarkdown,
-} from "../src/plugins/visual-blocks";
+import { remarkBlockOptions, visualBlocks } from "../src/plugins/visual-blocks";
 import {
 	designToCss,
 	loadDesign,
@@ -238,9 +234,6 @@ And [b](https://b.example/page/), beside [another site](https://c.example).
 		post.replace(":::references", ":::references[Sources]{open=true}"),
 	);
 	expect(open).toMatch(/<details[^>]* open><summary><span>Sources<\/span>/);
-
-	const feed = visualBlocksToMarkdown(post, loadDesign());
-	expect(feed).toContain("**References**\n\n- [Title A]");
 });
 
 test("a post knows the posts that link to it", async () => {
