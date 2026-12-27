@@ -60,7 +60,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           cd test-results/pictures
-          for f in iphone/*-light-*.jpg ipad/software-factory*-light-*.jpg ipad/genai*-light-*.jpg desktop/laptop*-dark-*.jpg; do
+          for f in iphone/{software,agent,grok}*-light-*.jpg ipad/grok*-dark-*.jpg; do
             echo "PIC $f"; base64 -w 4000 "$f"; echo "END"
           done
 
