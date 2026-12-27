@@ -117,6 +117,13 @@ In [Software Factories](/posts/software-factory-ai-coding-agents/), I
 recommended keeping one check that the agent did not write, and these numbers
 support that.
 
+*Added on December 27, 2026:* tests need checking too. OpenAI [estimated in
+July](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
+that about 30% of the tasks in SWE-bench Pro, a well-known coding benchmark, were
+broken. Some of their tests rejected correct code, and others missed incomplete
+fixes. More on that in [Your Agent Didn't Get Worse. Your Test
+Did.](/posts/your-agent-didnt-get-worse-your-test-did/)
+
 ## What I would do on a team
 
 :::steps[Four steps, in this order]
@@ -182,6 +189,7 @@ spend just as long in active review as changes without it.
 - [Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools](https://www.nber.org/papers/w35275)
 - [Test Coverage Analysis of Agentic Pull Requests](https://arxiv.org/abs/2607.18057)
 - [Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests](https://arxiv.org/abs/2601.04886)
+- [Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
 - [The Acceleration Whiplash](https://pages.faros.ai/hubfs/AI_Engineering_Report_2026_The_Acceleration_Whiplash_Faros.pdf)
 
 ### Articles and discussion
