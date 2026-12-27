@@ -1,7 +1,7 @@
 ---
 title: "Make It a Check the Second Time"
 published: 2026-12-27
-description: "Lauren Tan turns every correction to a coding agent into a check. What the evidence supports, what checks cost, and when I would write one."
+description: "Lauren Tan turns corrections to a coding agent into checks. What the evidence supports, what checks cost, and when I would write one."
 image: ""
 tags: [Coding Agents, AI Coding, Context Engineering, Development Workflow]
 category: "Development"
@@ -18,10 +18,11 @@ lang: "en"
 ## What she argues
 
 Lauren Tan works on Grok Bot. In [a talk on November 11,
-2026](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine), she
-said that "every time we correct our agents, it turns into one of these
-deterministic checks." A lint rule, a type, or a test can reject the mistake
-each time, so nobody has to remember the correction. Written instructions, such
+2026](https://ai.engineer/code/2026/talks/lauren-tan), she said that "every time
+we correct our agents, it turns into one of these deterministic checks," or the
+team changes the design so that the mistake cannot happen. A lint rule, a type,
+or a test can reject the mistake each time, so nobody has to remember the
+correction. Written instructions, such
 as `AGENTS.md`, are the smallest layer and cover decisions that need judgment.
 
 :::stats[Her team's numbers]
@@ -174,7 +175,8 @@ The talk page says that this cost has already fallen for her team.
 
 ### Main source
 
-- [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)
+- [All Code Is Slop (Except Mine)](https://ai.engineer/code/2026/talks/lauren-tan), the talk with its transcript
+- [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine), the talk page with the charts
 
 ### Research
 
