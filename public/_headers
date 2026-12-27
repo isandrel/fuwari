@@ -1,0 +1,10 @@
+# Cloudflare Pages reads this file. Cloudflare turns the "ask again each time" of
+# Pages into "keep for 4 hours", so readers saw an old home page and archive after
+# a deploy. It leaves a private answer as it is. An unchanged page costs only a 304.
+/*
+  Cache-Control: private, no-cache
+
+# These names change with their content, so a browser may keep the files.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=14400

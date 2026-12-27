@@ -44,3 +44,6 @@ jobs:
 
       - name: Check the live visitor counters
         run: bun run check:analytics
+
+      - name: Check that the deploy shows at once
+        run: bun run check:cache
