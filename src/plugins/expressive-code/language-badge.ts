@@ -44,6 +44,17 @@ export function pluginLanguageBadge() {
             opacity: 0;
           }
         }
+        /* The badge must not cover code: a phone goes without it, and elsewhere the first line ends before it */
+        @media (max-width: 767px) {
+          & [data-language]::before {
+            display: none;
+          }
+        }
+        @media (min-width: 768px) {
+          & .ec-line:first-child .code {
+            padding-inline-end: 9.5rem;
+          }
+        }
       }
     `,
 	});

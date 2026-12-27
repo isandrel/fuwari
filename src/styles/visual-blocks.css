@@ -371,6 +371,10 @@
             .gutter, [data-language]:before {
                 display: none;
             }
+
+            .ec-line:first-child .code {
+                padding-inline-end: var(--ec-codePadInl) !important;
+            }
         }
     }
 }

@@ -112,7 +112,12 @@
     }
 
     .table-scroll {
+        margin: 2em 0;
         overflow-x: auto;
+
+        table {
+            margin: 0;
+        }
     }
 
     .katex-display-container {

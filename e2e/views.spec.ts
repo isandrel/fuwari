@@ -120,6 +120,32 @@ function findBrokenText(page: Page) {
 	});
 }
 
+/** First lines of code that run under the language badge. */
+function findCoveredCode(page: Page) {
+	return page.locator("pre[data-language]").evaluateAll((blocks) =>
+		blocks.flatMap((block) => {
+			const badge = getComputedStyle(block, "::before");
+			if (badge.display === "none" || badge.opacity === "0") return [];
+			const line = block.querySelector(".ec-line .code");
+			if (!line) return [];
+			const size = (value: string) => Number.parseFloat(value) || 0;
+			const start =
+				block.getBoundingClientRect().right -
+				size(badge.right) -
+				size(badge.marginRight) -
+				size(badge.width) -
+				size(badge.paddingLeft) -
+				size(badge.paddingRight);
+			const text = document.createRange();
+			text.selectNodeContents(line);
+			const end = Math.max(
+				...[...text.getClientRects()].map((rect) => rect.right),
+			);
+			return end > start ? [line.textContent?.slice(0, 60)] : [];
+		}),
+	);
+}
+
 /** The lowest contrast between a link in the text and what is behind it. */
 function weakestLinkContrast(page: Page) {
 	return page
@@ -187,6 +213,7 @@ for (const address of posts) {
 			}));
 			expect(content, "the page scrolls sideways").toBeLessThanOrEqual(screen);
 			expect(await findBrokenText(page)).toEqual({ cut: [], overlapping: [] });
+			expect(await findCoveredCode(page), "code under the badge").toEqual([]);
 
 			expect(await weakestLinkContrast(page)).toBeGreaterThanOrEqual(
 				SMALLEST_CONTRAST,
