@@ -138,8 +138,8 @@ the Bot.
 
 :::stats[Two Bots, five days, nobody asking]
 - **31 reads** were attempted while nobody was talking to the Bots
-- **5 apps** were involved: Google Calendar, Gmail, Slack, GitHub and Notion
 - **0 of them** reached the data, because a security gateway held them all
+- **5 apps** were involved: Google Calendar, Gmail, Slack, GitHub and Notion
 
 [NewCore](https://newcore.com/blog/grok-bot-unattended-agent-access), November 17, 2026. NewCore makes the gateway that was used.
 :::
