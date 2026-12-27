@@ -25,8 +25,9 @@ This guide walks through creating your own Google Drive OAuth client for rclone.
 
 ## Prerequisites
 
-> [!IMPORTANT]
-> The Google account you use to create the OAuth client in Google Cloud does not have to be the same account you later use with rclone. You can create the client in one account and authenticate rclone against another Google Drive account when you configure the remote.
+:::important
+The Google account you use to create the OAuth client in Google Cloud does not have to be the same account you later use with rclone. You can create the client in one account and authenticate rclone against another Google Drive account when you configure the remote.
+:::
 
 ### Required Tools
 
@@ -137,8 +138,9 @@ This step must also be done in the web console.
 3. Give the client a name such as `rclone-client`.
 4. Create the credential, then copy the **Client ID** and **Client Secret** or download the JSON for safekeeping.
 
-> [!IMPORTANT]
-> Save these credentials securely. You will need them for the rclone configuration step.
+:::important
+Save these credentials securely. You will need them for the rclone configuration step.
+:::
 
 ### Step 5: Configure Rclone
 
