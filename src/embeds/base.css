@@ -108,3 +108,97 @@ h4 {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
+
+/* Small drawings with a name each. The classes below color their shapes. */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1rem;
+}
+
+@container (min-width: 32rem) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery.four {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.gallery svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.5rem;
+}
+
+.gallery :is(strong, span) {
+    display: block;
+}
+
+text, .dark {
+    fill: var(--ink);
+}
+
+text {
+    font-weight: 600;
+}
+
+.soft {
+    fill: color-mix(in oklab, var(--ink) 25%, var(--surface));
+}
+
+.mark {
+    fill: var(--accent);
+}
+
+.box {
+    fill: var(--tint);
+    stroke: var(--line);
+}
+
+.line, .dark-line, .ring, .hair, .dash, .tick {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.line {
+    stroke-width: 2.5;
+}
+
+.dark-line {
+    stroke: var(--ink);
+}
+
+.hair, .dash {
+    stroke: color-mix(in oklab, var(--ink) 18%, var(--surface));
+    stroke-width: 1;
+}
+
+.dash {
+    stroke-dasharray: 3 4;
+}
+
+.tick {
+    stroke: var(--surface);
+}
+
+.surface, .knob {
+    fill: var(--surface);
+    stroke: var(--line);
+}
+
+.knob {
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+.road {
+    fill: none;
+    stroke: var(--surface);
+    stroke-width: 6;
+}

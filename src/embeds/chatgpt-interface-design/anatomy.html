@@ -1,0 +1,104 @@
+<style>
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        align-self: start;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 16px;
+        background: var(--tint);
+    }
+
+    .card p {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .tiny {
+        color: color-mix(in oklab, var(--ink) 75%, var(--tint));
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    .big {
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 42px;
+        white-space: nowrap;
+    }
+
+    .rule {
+        height: 21px;
+        margin: 0;
+        background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+    }
+
+    .rule .n {
+        margin-left: auto;
+    }
+
+    .detail {
+        margin-bottom: 6px;
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .n {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--surface);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 18px;
+        text-align: center;
+    }
+
+    ol {
+        display: grid;
+        gap: 0.5rem;
+        align-content: center;
+    }
+
+    ol li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+</style>
+<div class="frame">
+    <div class="columns">
+        <div class="cards">
+            <div class="card">
+                <p class="tiny">Lake loop <span class="n">1</span></p>
+                <p class="big">6 km <span class="n">2</span></p>
+                <p class="rule"><span class="n">4</span></p>
+                <p class="tiny">Time</p>
+                <p class="detail">1 h 30 <span class="n">3</span></p>
+                <p class="tiny">Climb</p>
+                <p class="detail">40 m</p>
+            </div>
+            <div class="card">
+                <p class="tiny">Ridge path</p>
+                <p class="big">9 km</p>
+                <p class="rule"></p>
+                <p class="tiny">Time</p>
+                <p class="detail">3 h</p>
+                <p class="tiny">Climb</p>
+                <p class="detail">420 m</p>
+            </div>
+        </div>
+        <ol>
+            <li><span class="n">1</span><span><strong>Label:</strong> 12 px and grey</span></li>
+            <li><span class="n">2</span><span><strong>Number:</strong> 36 px, the only large thing on the card</span></li>
+            <li><span class="n">3</span><span><strong>Details:</strong> 14 px, in the same rows on both cards</span></li>
+            <li><span class="n">4</span><span><strong>Line:</strong> 1 px and faint</span></li>
+        </ol>
+    </div>
+</div>

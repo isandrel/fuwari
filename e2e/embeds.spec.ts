@@ -2,7 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { draftPort } from "../playwright.config";
 import { umamiConfig } from "../src/config";
 
-const post = "/posts/your-ai-product-gets-one-surprise/";
+const post = "/posts/chatgpt-interface-design/";
 /** The examples are a draft, so they come from the development server. */
 const example = `http://localhost:${draftPort}/posts/visual-blocks/`;
 
@@ -109,7 +109,9 @@ test("a sample follows the switch between light and dark", async ({ page }) => {
 		localStorage.theme ??= "light";
 	});
 	await page.goto(post);
-	const text = sample(page, "One question, two shapes").locator(".answer");
+	const text = sample(page, "The same question in two views").locator(
+		".answer",
+	);
 	const light = await color(text);
 	await page.locator("#scheme-switch").click();
 	await expect.poll(() => color(text)).not.toBe(light);
@@ -124,9 +126,7 @@ test("a sample is there after a change of page without a reload", async ({
 	});
 	await page.locator(`main a[href="${post}"]`).first().click();
 	await expect(
-		sample(page, "What one hidden button costs").getByText(
-			"Before: New chat takes one tap",
-		),
+		sample(page, "What makes a card easy to scan").getByText("Ridge path"),
 	).toBeVisible();
 	await expect(page.locator(".vb-embed template")).toHaveCount(0);
 	await expect(page.locator("body")).toHaveAttribute("data-same-load", "yes");
@@ -134,7 +134,7 @@ test("a sample is there after a change of page without a reload", async ({
 
 test("a tick stays while the rest of the answer arrives", async ({ page }) => {
 	await page.goto(post);
-	const answer = sample(page, "A tick must survive the rest of the answer");
+	const answer = sample(page, "An answer you can use before it is complete");
 	const { height } = (await answer.boundingBox()) ?? { height: 0 };
 	const jacket = answer.getByLabel("Rain jacket");
 	await expect(jacket).toBeHidden();
@@ -147,28 +147,27 @@ test("a tick stays while the rest of the answer arrives", async ({ page }) => {
 
 test("each choice shows its own answer", async ({ page }) => {
 	await page.goto(post);
-	const phones = sample(page, "Find New chat three times");
-	const time = phones.getByText("That is the usual time for the loop.");
-	const list = phones.getByText("Pack light.");
+	const phone = sample(page, "Only the answer changes");
+	const time = phone.getByText("That is the usual time for the loop.");
+	const list = phone.getByText("Pack light.");
 	for (const [choice, shown, hidden] of [
 		["2", list, time],
 		["3", time, list],
 	] as const) {
-		await phones.locator(".switch label", { hasText: choice }).click();
-		await expect(shown.first()).toBeVisible();
-		await expect(hidden.first()).toBeHidden();
+		await phone.locator(".switch label", { hasText: choice }).click();
+		await expect(shown).toBeVisible();
+		await expect(hidden).toBeHidden();
 	}
 });
 
-test("the number of guests changes by keyboard", async ({ page }) => {
+test("a choice changes by keyboard", async ({ page }) => {
 	await page.goto(post);
-	const plans = sample(page, "Two lines, one number");
-	const apart = plans.getByText("75 g apart", { exact: true });
-	await expect(apart).toBeVisible();
-	await plans.getByRole("radio", { name: "5" }).focus();
+	const phone = sample(page, "Only the answer changes");
+	const list = phone.getByText("Pack light.");
+	await expect(list).toBeHidden();
+	await phone.getByRole("radio", { name: "1" }).focus();
 	await page.keyboard.press("ArrowRight");
-	await expect(plans.getByText("They agree, by luck")).toBeVisible();
-	await expect(apart).toBeHidden();
+	await expect(list).toBeVisible();
 });
 
 test.describe("without JavaScript", () => {
@@ -176,15 +175,15 @@ test.describe("without JavaScript", () => {
 
 	test("the samples are there and work", async ({ page }) => {
 		await page.goto(post);
-		const plans = sample(page, "Two lines, one number");
-		await plans.getByText("6", { exact: true }).click();
-		await expect(plans.getByText("They agree, by luck")).toBeVisible();
+		const phone = sample(page, "Only the answer changes");
+		await phone.getByText("2", { exact: true }).click();
+		await expect(phone.getByText("Pack light.")).toBeVisible();
 	});
 });
 
 test("the feed names a sample and holds its caption", async ({ request }) => {
 	const feed = await (await request.get("/rss.xml")).text();
-	expect(feed).toContain("Two lines, one number");
-	expect(feed).toContain("With six, both versions look right");
-	expect(feed).not.toContain(":::embed[Two lines");
+	expect(feed).toContain("The same question in two views");
+	expect(feed).toContain("In one table you read across");
+	expect(feed).not.toContain(":::embed[The same question");
 });
