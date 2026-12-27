@@ -1,5 +1,5 @@
 ---
-title: "Make It a Check the Second Time"
+title: "When to Turn an Agent's Mistake Into an Automatic Check"
 published: 2026-12-27
 description: "Lauren Tan turns corrections to a coding agent into checks. What the evidence supports, what checks cost, and when I would write one."
 image: ""

@@ -210,7 +210,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `label` | `"Reading notes"` | `"My take"` | The words beside the length of the post |
 | `icon` | `"menu-book-outline-rounded"` | `"lightbulb-outline-rounded"` | A name from [Material Symbols](https://icon-sets.iconify.design/material-symbols/) |
 | `tone` | `"blue"` | `"amber"` | Color of both |
-| `opens` | `"read"` | `"claim"` | The block that must stand first |
+| `opens` | `"read"` | `"claim"` | The block at the top |
+| `intro` | `1` | `0` | How many paragraphs may stand before that block |
 | `without` | `["claim"]` | `["read", "references"]` | Blocks that stop the build |
 
 Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four that blocks use are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
@@ -259,13 +260,13 @@ All styles are in `src/styles/visual-blocks.css`.
 
 | | `kind: reading` | `kind: idea` |
 | --- | --- | --- |
-| For | I read something, understood it, and have my own view of it | A thought of my own |
-| Opens with | `:::read`: what I read, and their point | `:::claim`: the sentence I argue for |
-| Then | `:::takeaways[My reading]`, then the post | Argument, example, drawing, objection |
+| For | Notes on one text or a few | A view of my own that I argue for |
+| Opens with | One or two sentences on what the post covers, if needed. Then `:::read`: what I read, and their point | `:::claim`: the sentence I argue for |
+| Then | `:::takeaways[My reading]`, or `[In short]` without a view of my own, then the post | Argument, example, drawing, objection |
 | Sources | `:::references` at the end | Few, linked in the sentence. No list |
 | Example | `src/content/posts/example-reading-notes.md` | `src/content/posts/example-my-take.md` |
 
-A post without `kind`, such as a guide, looks as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
+Most posts, such as explainers and guides, need no `kind` and look as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
 
 `src/components/PostKind.astro` draws the label. These files of the theme show it: `src/components/PostCard.astro`, `src/components/ArchivePanel.svelte`, `src/pages/archive.astro` and `src/pages/posts/[...slug].astro`.
 
