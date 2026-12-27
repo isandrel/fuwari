@@ -7,7 +7,17 @@ description: Write, revise, check and publish a post on Isandrel's Blog (this re
 
 ## 1. Agree on the topic
 
-Use the topic and angle the owner gives. Read [references/editorial.md](references/editorial.md) first: it holds the reader, the two kinds of post and the checks before publishing, and wins over the general advice below.
+Use the topic and angle the owner gives. Choose the kind of post first, because it decides the layout:
+
+| Kind | Write it when | Front matter | Copy the order from |
+|---|---|---|---|
+| Reading notes | The owner read others and has an own understanding of it | `kind: reading` | `src/content/posts/example-reading-notes.md` |
+| My take | The thought is the owner's own | `kind: idea` | `src/content/posts/example-my-take.md` |
+| Guide | The reader follows steps, or looks something up | none | an existing guide |
+
+Send the owner the thesis as one sentence before you draft the post, with an exact Chinese translation. It is theirs to accept or change.
+
+Read [references/editorial.md](references/editorial.md) first: it holds the reader, the two kinds of post and the checks before publishing, and wins over the general advice below.
 
 Search `src/content/posts/` for the subject. Update an existing post (set `updated:`) instead of writing a second one on the same thing.
 
@@ -27,6 +37,7 @@ description: "One sentence on what the reader gets. Search results and link prev
 image: ""            # or ./cover.jpg, with the post in its own folder as index.md
 tags: [Cloudflare Workers, Self-Hosting]
 category: "Development"
+kind: reading        # or idea; leave the line out for a guide
 draft: true          # until the owner approves it
 lang: "en"
 ---
@@ -47,7 +58,32 @@ grep -rhE '^(tags|category):' src/content/posts | sort | uniq -c
 - Run the commands you publish, or say that they were not run.
 - Replace real domains, account IDs, tokens and paths with obvious placeholders.
 - Never mention the author's employer, or whether the author has one. Describe products by public facts, with a source, and not as recommendations.
-- End with `## References`: links titled with the source's own title.
+- Name sources as described in "Sources and other posts" below.
+
+### Whose thought it is
+
+A post shows the owner's own thinking. It is not a retelling.
+
+**Reading notes (`kind: reading`)**
+
+1. `:::read` says what was read: title, author, date, link, and their point in one or two sentences. Everything in this card is theirs.
+2. `:::takeaways[My reading]` says what the owner makes of it.
+3. The rest is that reading: what the source shows and does not show, where the owner disagrees, what the owner would do. It weighs more than the summary. As a check, take out every sentence that the authors could have written; most of the post must still be there.
+4. `:::references` at the end.
+
+**My take (`kind: idea`)**
+
+1. `:::claim` holds one sentence that a well-informed reader could disagree with and that no source of the post makes. The title says the same thing shorter.
+2. Then the argument, an example or a drawing, and the strongest objection with an honest answer: `:::cards{columns=1}`, with the objection as the bold name and the answer under it.
+3. Sources are evidence, linked in the sentence that needs them. There is no list at the end.
+
+**Both**
+
+- At least one thing that exists nowhere else: a test that was really run, a rule for a decision, a drawing.
+- Never invent experience, numbers or feelings for the owner. Write "I think" only for what the owner has accepted.
+- A sharp claim draws attention. Hype, a rhetorical question and "nobody talks about this" do not.
+- When a study supports a rule, read its detailed tables for the cases that go against the rule, and say so in the post.
+- Explain one process in one form: a drawing, a list of steps or prose, not two of them.
 
 ### Show it instead of describing it
 
@@ -55,6 +91,8 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 
 | The reader needs | Write | One line |
 |---|---|---|
+| What the post responds to, at the top of reading notes | `:::read` | `- **[Title](https://…)** author, date` |
+| The sentence that the post argues for, at the top of a take | `:::claim` | One paragraph |
 | The few points to leave with, at the top | `:::takeaways[Title]` | `- One point` |
 | Two to four separate findings | `:::stats[Title]` | `- **40% lower** what it means` |
 | Amounts to compare, with a range if known | `:::bars[Title]` | `\| Tokens \| +77% \| 60% \| 96% \|` |
@@ -65,7 +103,9 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 | One value over time, with one event | `:::trend[Title]` | `\| Week 3 \| 24 h \| A limit on open items \|` |
 | A short procedure at a glance | `:::steps[Title]` | `1. **Do this** why or how` |
 | A flow with branches or a loop | a `mermaid` fence with `accTitle` and `accDescr` | |
+| A prompt or checklist to copy | a `prompt` fence | `Read <the file> …` |
 | Many facts about many things | an ordinary table | |
+| Where the claims come from, at the end | `:::references` | `- [Title of the source](https://…)` |
 
 `src/content/posts/visual-blocks.md` shows each block with its full Markdown. Copy from there. It is a draft, so open it in `bun run dev`.
 
@@ -74,10 +114,54 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - A paragraph after the table or list becomes the caption. Name the source with a link there. Say when a figure is an estimate, a correlation, or the author's own arithmetic, and what a range line stands for.
 - A block keeps its defaults unless the content asks for something else. Then change that block, not the CSS: `:::cards[Title]{tone="violet" columns=1}`, or `design:` in the front matter for the whole post. All keys: `docs/visual-blocks.md`. A value for the whole site goes in `config/site/`, never in `config/default/`.
 - Blocks move a little when they come into view and answer to the pointer, a tap and the keyboard. The text must not depend on it. To keep one still: `{enter=false hover=false}`.
-- Plain tables, notes and `::github` cards have the same look without a block. Put `:::table[Title]{sortable=true}` around a long table that readers will want to sort, and nothing around the others.
+- Plain tables, notes and `::github` cards have the same look without a block. Put `:::table[Title]{sortable=true}` around a long table that readers will want to sort, and nothing around the others. `{fold=true}` closes a long table under its title.
+- A count in a post comes with its full table: "31 of 132" needs the 132, folded, so that a reader can check it.
 - The blocks bring their own colors: a soft fill, with the figure or the point in the same color. Do not add a colored strip to the edge of a card, a gradient border or a glow.
 - In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
+
+### When no block fits
+
+Go through the table above for every post, before you force content into the nearest block or fall back to prose. Then one of these is true:
+
+- A block fits. Use it, and change its look with its own keys.
+- A block almost fits. Give it the missing key or column for every post, not a special case for this one.
+- A new block is needed. Two posts could use it, and it shows something that the others cannot.
+
+A change to a block is its own pull request, merged before the post: generic, with every value in `config/default/`, overrides in `config/site/`, the front matter and `{}`, an example in `src/content/posts/visual-blocks.md`, tests in `e2e/`, and its rows in `docs/visual-blocks.md` and the table above. `docs/visual-blocks.md` ("Add or remove a block") has the steps. When other posts are being written at the same time, first ask whether someone is already building it.
+
+### Give the reader something to use
+
+Where the topic allows it, a post holds one or two short prompts, or a checklist, that the reader can copy and use right away. Leave them out where they would be forced: an opinion on a study may need none.
+
+- Write them in our own words, for the reader's own project: name the goal, the limits, and what a finished answer looks like. Put a part to fill in between `<angle brackets>`.
+- Run each one before publishing, as it stands in the post, and say in the report on what and with what result. Change the text and run it again when the result is not what the post says. Run it on a case where nothing is wrong, too: it must not invent a problem. A prompt that was not run does not go in. A result that goes against the claim of the post is reported in the post.
+- Put it where the reader needs it, with a sentence before it on when to use it. Up to about 15 lines; a longer one is usually two prompts.
+- Use a `prompt` fence, which wraps on a phone, has a copy button and marks the parts in `<angle brackets>`. The title says what it is for:
+
+  ````markdown
+  ```prompt title="Prompt: find the stale rules"
+  Read AGENTS.md in <your repository>. For each rule, name the file that proves it is still true.
+  ```
+  ````
+
+### Sources and other posts
+
+1. Link the source on the words that name it or its finding, at the first place that rests on it: `[a study of 24 tasks](https://…)`. The sentence must make sense without opening the link. Link it again only where a reader would ask for it again.
+2. End the post with one list, but for a take, each link titled with the source's own title:
+
+   ```markdown
+   :::references
+   - [Agent Distraction](https://developers.googleblog.com/agent-distraction/)
+   :::
+   ```
+
+   Numbers, order, the way back and the closed list come from the block. Write no numbers, no `## References` heading and no groups inside it. The address must be the same as in the text.
+3. List what the text rests on. A product's home page or a command's manual that is only a convenience stays a link in the text. Keep an entry that the text does not link only when it is worth reading on its own.
+4. Look for posts here on the same subject (`rg -il "agents.md" src/content/posts`) and link one where it carries the point further, in a sentence that says what the reader finds there: `/posts/agent-distraction/`. One or two are enough. Never add a list of related posts; add a link from the older post when it helps its reader.
+5. Point to another part of the same post with `#its-heading` instead of "see below".
+
+The build stops at a link to a post, a draft or a section that does not exist.
 
 Other Markdown extras, each with a full example in this repository:
 
@@ -92,8 +176,14 @@ Other Markdown extras, each with a full example in this repository:
 ## 4. Check
 
 1. Read it in `bun run dev` at phone, tablet and desktop width, light and dark: visual blocks, diagrams, tables, long code lines, links, cover. `e2e/views.spec.ts` checks every published post on an iPhone, an iPad, an Android phone and a desktop, and keeps pictures of the whole page: look at them.
-2. Go through both lists in [references/editorial.md](references/editorial.md): "Before publishing" and "Confidentiality check".
-3. Set `draft: false`, then run `bun run check`, `bun run build` and `bun run test:e2e`. A draft is left out of the build, so a build with `draft: true` proves nothing about the post.
+2. Read it once more as a reader, from the title to the end, on a phone-sized screen, before anyone else sees it:
+   - Cut what says the same thing twice, in the text or beside a visual. Cut a sentence that the reader would not miss.
+   - Split a paragraph of more than four sentences, and a card that needs a second reading.
+   - Cover the text around each visual: its title, labels and caption must be enough to understand it.
+   - Follow every number in the text to its source, and every link to another post.
+   - Do it again after a change. Say in the report what you cut and why.
+3. Go through both lists in [references/editorial.md](references/editorial.md): "Before publishing" and "Confidentiality check".
+4. Set `draft: false`, then run `bun run check`, `bun run build` and `bun run test:e2e`. A draft is left out of the build, so a build with `draft: true` proves nothing about the post.
 
 Without a local install, push the branch and let the pull request run them.
 

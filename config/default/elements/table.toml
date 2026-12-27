@@ -3,3 +3,4 @@ tones = ["blue"]
 padding = "0.625rem 0.875rem"  # inside a cell
 pin = true                     # the first column stays while a wide table scrolls
 sortable = false               # a press on a column name sorts the rows
+fold = false                   # closed under its title until a reader opens it
