@@ -61,7 +61,7 @@ design:
 
 A new visual block needs nothing here: its name comes from `src/plugins/visual-blocks/blocks.ts`.
 
-The function runs only for `/posts/*`, not for the `.md` files, pictures or other pages. Each run counts toward the [daily limit of Workers](https://developers.cloudflare.com/pages/functions/pricing/) on the free plan, which all Workers of an account share. On another host, leave `functions/` and `public/_routes.json` out: everything but the third row of the first table still works.
+The function runs only for `/posts/*`, not for the `.md` files, pictures or other pages. Each run counts toward the [daily limit of Workers](https://developers.cloudflare.com/pages/functions/pricing/) on the free plan, which all Workers of an account share. After each deploy, `scripts/check-cache.mjs` asks the live site for a post with that header and without it. On another host, leave `functions/` and `public/_routes.json` out: everything but the third row of the first table still works.
 
 These files of the theme were changed, each by a few lines: `src/pages/posts/[...slug].astro` (the button and the link in the head), `src/layouts/Layout.astro` (the script and the link to the list), `src/pages/rss.xml.ts` (the same text for the feed), `src/content/config.ts` (`design` in the front matter), `src/global.d.ts` (a type).
 
