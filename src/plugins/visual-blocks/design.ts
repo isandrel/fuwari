@@ -90,6 +90,7 @@ const schema = z
 				radius: z.string(),
 				"font-size": z.string(),
 				"line-height": z.string(),
+				prompt: z.object({ tone: z.string() }).strict(),
 				marks: z
 					.object({ del: z.number(), ins: z.number(), mark: z.number() })
 					.strict(),
@@ -164,6 +165,7 @@ export function readDesign(layers: Layer[]): Design {
 		checkTones(sectionOf(design, name).tones ?? [], name, "tones");
 	for (const [type, name] of Object.entries(data.admonition.types))
 		checkTones([name], "admonition", "types", type);
+	checkTones([data.code.prompt.tone], "code", "prompt", "tone");
 	for (const [name, { tone }] of Object.entries(data.kinds))
 		checkTones([tone], "kinds", name, "tone");
 	for (const [shape, name] of Object.entries(data.diagram.shapes))

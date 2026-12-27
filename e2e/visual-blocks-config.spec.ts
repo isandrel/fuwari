@@ -89,6 +89,12 @@ test("a table alone is drawn like :::table, and numbers stand on the right", asy
 		`:::table[Files]{sortable=true pin=false}\n${rows}\n:::`,
 	);
 	expect(block).toContain("data-sortable");
+	const folded = await write(`:::table[Files]{fold=true}\n${rows}\n:::`);
+	expect(folded).toMatch(/<summary><span>Files<\/span><span[^>]*>\d+<\/span>/);
+	expect(folded).not.toContain("vb-title");
+	await expect(write(`:::table{fold=true}\n${rows}\n:::`)).rejects.toThrow(
+		"needs a [Title] to fold under",
+	);
 	expect(block).not.toContain("data-pin");
 	expect(block).toContain('<p class="vb-title">Files</p>');
 	const bars = await write(table("bars", "A | 1"));
@@ -233,7 +239,7 @@ And [b](https://b.example/page/), beside [another site](https://c.example).
 	const open = await write(
 		post.replace(":::references", ":::references[Sources]{open=true}"),
 	);
-	expect(open).toMatch(/<details open.*<span>Sources<\/span>/);
+	expect(open).toMatch(/<details[^>]* open><summary><span>Sources<\/span>/);
 
 	const feed = visualBlocksToMarkdown(post, loadDesign());
 	expect(feed).toContain("**References**\n\n- [Title A]");
@@ -279,5 +285,5 @@ test("a kind of post opens with its block", async () => {
 		'"idea" goes without :::references',
 	);
 	await expect(as("reading", "Text")).rejects.toThrow("opens with :::read");
-	await expect(as("essay", "Text")).rejects.toThrow("there are idea, reading");
+	await expect(as("essay", "Text")).rejects.toThrow("there are reading, idea");
 });

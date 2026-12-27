@@ -103,6 +103,7 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 | One value over time, with one event | `:::trend[Title]` | `\| Week 3 \| 24 h \| A limit on open items \|` |
 | A short procedure at a glance | `:::steps[Title]` | `1. **Do this** why or how` |
 | A flow with branches or a loop | a `mermaid` fence with `accTitle` and `accDescr` | |
+| A prompt or checklist to copy | a `prompt` fence | `Read <the file> …` |
 | Many facts about many things | an ordinary table | |
 | Where the claims come from, at the end | `:::references` | `- [Title of the source](https://…)` |
 
@@ -113,7 +114,8 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - A paragraph after the table or list becomes the caption. Name the source with a link there. Say when a figure is an estimate, a correlation, or the author's own arithmetic, and what a range line stands for.
 - A block keeps its defaults unless the content asks for something else. Then change that block, not the CSS: `:::cards[Title]{tone="violet" columns=1}`, or `design:` in the front matter for the whole post. All keys: `docs/visual-blocks.md`. A value for the whole site goes in `config/site/`, never in `config/default/`.
 - Blocks move a little when they come into view and answer to the pointer, a tap and the keyboard. The text must not depend on it. To keep one still: `{enter=false hover=false}`.
-- Plain tables, notes and `::github` cards have the same look without a block. Put `:::table[Title]{sortable=true}` around a long table that readers will want to sort, and nothing around the others.
+- Plain tables, notes and `::github` cards have the same look without a block. Put `:::table[Title]{sortable=true}` around a long table that readers will want to sort, and nothing around the others. `{fold=true}` closes a long table under its title.
+- A count in a post comes with its full table: "31 of 132" needs the 132, folded, so that a reader can check it.
 - The blocks bring their own colors: a soft fill, with the figure or the point in the same color. Do not add a colored strip to the edge of a card, a gradient border or a glow.
 - In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
@@ -132,14 +134,14 @@ A change to a block is its own pull request, merged before the post: generic, wi
 
 Where the topic allows it, a post holds one or two short prompts, or a checklist, that the reader can copy and use right away. Leave them out where they would be forced: an opinion on a study may need none.
 
-- Write them in our own words, for the reader's own project: name the goal, the limits, and what a finished answer looks like. Mark a part to fill in with `<angle brackets>`.
-- Run each one before publishing, as it stands in the post, and say in the report on what and with what result. Change the text and run it again when the result is not what the post says. A prompt that was not run does not go in. A result that goes against the claim of the post is reported in the post.
+- Write them in our own words, for the reader's own project: name the goal, the limits, and what a finished answer looks like. Put a part to fill in between `<angle brackets>`.
+- Run each one before publishing, as it stands in the post, and say in the report on what and with what result. Change the text and run it again when the result is not what the post says. Run it on a case where nothing is wrong, too: it must not invent a problem. A prompt that was not run does not go in. A result that goes against the claim of the post is reported in the post.
 - Put it where the reader needs it, with a sentence before it on when to use it. Up to about 15 lines; a longer one is usually two prompts.
-- Use a fence, which wraps on a phone and has a copy button. The title says what it is:
+- Use a `prompt` fence, which wraps on a phone, has a copy button and marks the parts in `<angle brackets>`. The title says what it is for:
 
   ````markdown
-  ```text title="Prompt: find the stale rules" showLineNumbers=false
-  Read AGENTS.md. For each rule, name the file that proves it is still true.
+  ```prompt title="Prompt: find the stale rules"
+  Read AGENTS.md in <your repository>. For each rule, name the file that proves it is still true.
   ```
   ````
 

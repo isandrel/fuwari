@@ -875,6 +875,16 @@
     text-wrap: pretty;
 }
 
+/* A part of a prompt that the reader fills in. Code stands on a dark panel in both modes. */
+.custom-md .prompt-blank {
+    padding: 0.0625rem 0.25rem;
+    border-radius: 0.25rem;
+    background: oklch(0.36 0.06 var(--vb-hue));
+    color: oklch(0.88 0.09 var(--vb-hue));
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
 /* The kind of a post, beside its length, and as an icon in the archive */
 .post-kind {
     display: inline-flex;
@@ -898,15 +908,15 @@
     }
 }
 
-/* The sources of a post and the posts that link to it: quiet, at the end */
-.custom-md :is(.vb-references details), .vb-mentions {
+/* What opens on a press, and the posts that link to this one: quiet */
+.custom-md .vb-fold, .vb-mentions {
     border: 1px solid var(--line-divider);
     border-radius: var(--vb-radius);
     line-height: 1.55;
 }
 
-.custom-md .vb-references {
-    summary {
+.custom-md .vb-fold {
+    > summary {
         display: flex;
         align-items: center;
         gap: 0.5rem;
@@ -943,7 +953,7 @@
         }
     }
 
-    details[open] summary {
+    &[open] > summary {
         border-end-start-radius: 0;
         border-end-end-radius: 0;
 
@@ -960,6 +970,16 @@
         font-variant-numeric: tabular-nums;
     }
 
+    > .vb-scroll {
+        margin: 0;
+        border-width: 1px 0 0;
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+}
+
+/* The sources of a post, at its end */
+.custom-md .vb-references {
     summary + div {
         padding: 0.25rem 1.25rem 1rem;
         font-size: var(--vb-body);
@@ -1111,7 +1131,7 @@
 }
 
 @media print {
-    .custom-md .vb-references details::details-content {
+    .custom-md .vb-fold::details-content {
         content-visibility: visible;
         height: auto;
     }

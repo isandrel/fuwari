@@ -24,7 +24,7 @@ A paragraph after the data is the caption. Name the source here.
 | `claim` | The one sentence that a post argues for, at its top | One paragraph |
 | `takeaways` | The few points to leave with. Needs a title | `- One point` |
 | `stats` | Two to four separate findings | `- **40% lower** what it means` |
-| `bars` | Amounts to compare, with a range if known | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
+| `bars` | Amounts to compare, with a range if known. A row without a value starts a group, so pairs stand together | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
 | `split` | The parts of one whole | `\| Part \| Share \|`, and optionally `\| Note \|` |
 | `funnel` | How many are left after each step | `\| Step \| Count \|` |
 | `cards` | Two to four things side by side, or code before and after | `- **Name** what it is` |
@@ -187,6 +187,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `table` | `padding` | `"0.625rem 0.875rem"` | Inside a cell |
 | `table` | `pin` | `true` | The first column stays while a wide table scrolls |
 | `table` | `sortable` | `false` | A press on a column name sorts the rows |
+| `table` | `fold` | `false` | Closed under its title, with the count of its rows. Needs a title |
 | `admonition` | `types` | `note` blue, `tip` cyan, `important` violet, `warning` amber, `caution` rose | The tone of each type |
 | `admonition` | `padding` | `"0.875rem 1.125rem 0.875rem 1.5rem"` | Inside a note |
 | `github` | `tones` | `["blue"]` | Color of the card |
@@ -199,6 +200,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `link` | `mentions` | `true`, on this site `false` | The posts that link to a post are listed at its end |
 | `link` | `mentions-title` | `"Mentioned in"` | Over them |
 | `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
+| `code` | `prompt.tone` | `"amber"` | A part of a prompt that the reader fills in |
 | `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
 
 `posts/kinds.toml` has one table for each kind, by the name that the front matter uses:
@@ -296,15 +298,15 @@ The files are `references.ts` (the list), `links.ts` (numbers, checks and the ca
 
 ## Prompts to copy
 
-A `text` fence is enough, also for a longer prompt: lines wrap to the width of the screen, and the copy button returns them as they were written.
+A `prompt` fence holds a prompt or a checklist that the reader copies. Lines wrap to the width of the screen, the copy button returns them as they were written, and `<angle brackets>` mark what the reader fills in.
 
 ````markdown
-```text title="Prompt" showLineNumbers=false
-Read AGENTS.md. For each rule, name the file that proves it is still true.
+```prompt title="Prompt: find the stale rules"
+Read AGENTS.md in <your repository>. For each rule, name the file that proves it is still true.
 ```
 ````
 
-`collapse={8-20}` folds lines of a very long one. Corners and size of text are in `config/default/elements/code.toml`.
+The color of the blanks is `prompt.tone` in `config/default/elements/code.toml`. `collapse={8-20}` folds lines of a very long one. The code is in `src/plugins/expressive-code/prompt.ts`.
 
 ## Diagrams
 

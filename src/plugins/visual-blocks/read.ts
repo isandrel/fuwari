@@ -22,6 +22,12 @@ export const read = defineBlock({
 				!name.children.some((n) => isElement(n, "a"))
 			)
 				context.fail(`items must open with a bold link: "${textOf(name)}"`);
+			// A list without empty lines has no paragraphs around its text.
+			if (
+				isElement(body, "div") &&
+				!body.children.some((node) => isElement(node, "p"))
+			)
+				body.children = [h("p", body.children)];
 			const byline = isElement(body, "div") ? body.children[0] : undefined;
 			if (!isElement(byline, "p"))
 				return context.fail(`needs the author and the date: "${textOf(name)}"`);

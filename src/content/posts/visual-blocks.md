@@ -548,6 +548,26 @@ Press a column name to sort.
 :::
 ````
 
+A long table that only some readers need folds under its title. The number is the count of its rows:
+
+:::table[Every folder, one by one]{fold=true}
+| Folder | Files | Size | Last change |
+| --- | --- | --- | --- |
+| Handover log | 38 | 2.4 MB | 2026-11-02 |
+| Archive | 1,204 | 310 MB | 2025-06-30 |
+| Queue notes | 9 | 0.1 MB | 2026-12-19 |
+| Drafts | 57 | 4.8 MB | 2026-12-20 |
+| Templates | 12 | 0.6 MB | 2026-08-14 |
+:::
+
+````markdown
+:::table[Every folder, one by one]{fold=true}
+| Folder | Files | Size | Last change |
+| --- | --- | --- | --- |
+| Handover log | 38 | 2.4 MB | 2026-11-02 |
+:::
+````
+
 :::note
 A note, from `:::note` or `> [!NOTE]`.
 :::
@@ -590,10 +610,10 @@ Most of the waiting came from [handovers](https://example.com/study).
 
 ## Prompts to copy
 
-A prompt or a checklist for the reader goes in a `text` fence with a title and without line numbers. Long lines wrap, also on a phone, and the copy button gives them back as they were written:
+A prompt or a checklist for the reader goes in a `prompt` fence with a title. Long lines wrap, also on a phone, and the copy button gives them back as they were written. What stands in `<angle brackets>` is marked as a part to fill in.
 
-```text title="Prompt" showLineNumbers=false
-Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+```prompt title="Prompt: what are we waiting for?"
+Read the last ten items in <your review queue>. For each one, say in one line what it waits for: a person, a check, or a decision.
 
 - Name the item and the day it was opened.
 - Do not change or close anything.
@@ -601,8 +621,8 @@ Read the last ten items in our review queue. For each one, say in one line what 
 ```
 
 ````markdown
-```text title="Prompt" showLineNumbers=false
-Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+```prompt title="Prompt: what are we waiting for?"
+Read the last ten items in <your review queue>. For each one, say in one line what it waits for: a person, a check, or a decision.
 ```
 ````
 

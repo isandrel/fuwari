@@ -160,6 +160,10 @@ function draw(
 		element.properties.dataTone = options.tones[index % options.tones.length];
 		return element;
 	};
+	const ownTitle =
+		typeof block.ownTitle === "function"
+			? block.ownTitle(options)
+			: block.ownTitle;
 	const caption = nodes;
 	const body = block.draw(
 		{ title: label?.children, data, caption, locale, fail, paint },
@@ -176,7 +180,7 @@ function draw(
 				"data-hover": options.hover ? "" : undefined,
 			},
 			[
-				label && !block.ownTitle
+				label && !ownTitle
 					? h("p", { class: "vb-title" }, label.children)
 					: null,
 				...body,

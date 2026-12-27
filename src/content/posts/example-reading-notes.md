@@ -44,8 +44,8 @@ They count a handover each time an item changes hands. In my view the count matt
 
 Write the owner on the item before it moves, and look at the waiting time again after two weeks.
 
-```text title="Prompt" showLineNumbers=false
-List the items in this board that changed teams in the last two weeks. For each one, name the owner after the change, or write "nobody".
+```prompt title="Prompt: who owns it now?"
+List the items in <your board> that changed teams in the last two weeks. For each one, name the owner after the change, or write "nobody".
 ```
 
 :::references
