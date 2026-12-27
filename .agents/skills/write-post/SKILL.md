@@ -107,6 +107,20 @@ Merging publishes. One post, one pull request:
 
 Never open a new post's address, in a browser or with a fetch, before the "Deploy to Cloudflare Pages" run for its merge has finished. Until then the address shows the home page, and Cloudflare can keep that copy there for up to a week. After the deploy, look first with a query added, such as `?check=1`, then open the live address and check that the post is on the home page, in the archive and in `/rss.xml`.
 
+## Keep old posts true
+
+What to do depends on what the reader came for:
+
+| Post | When a fact is out of date |
+|---|---|
+| A guide or a list of tools | Correct the post itself and keep its address. Set `updated:`, and end the post with one short line in italics: what changed, and when |
+| A dated opinion or a report | Leave it as it was written. Correct only what was wrong, and say so in a line. A new view is a new post, and each links the other |
+| A post that another one replaces | Keep it, with a `:::note` at the top that links the new one |
+
+- `updated:` is for new content. Leave it alone for a typo, a new look or another layout.
+- Check each new fact at its official source on that day, and link it where it stands.
+- One post, one pull request, as above. Show the owner every new sentence with an exact Chinese translation before it is published.
+
 ## Hide or restore a post
 
 Set `draft: true` or `draft: false` and merge. Keep the file. Before hiding, search the repository for links to the post and fix them.
