@@ -117,6 +117,29 @@ problem, and the easiest way to make code faster is to skip the hard cases.
 The share of failed patches is for the runs with the OpenHands agent.
 :::
 
+### Even the benchmarks struggle to measure speed
+
+*Added on December 27, 2026.*
+
+A later study took the official fixes from three speed benchmarks and timed them
+again on four types of cloud machine. These are the fixes that agents are compared
+with, so their speedup should be easy to repeat.
+
+:::bars[Official fixes that passed every repeat]
+| Benchmark | Share of tasks |
+| --- | --- |
+| SWE-fficiency | 83% |
+| GSO | 38% |
+| SWE-Perf | 8% |
+
+My arithmetic from 411 of 498, 39 of 102, and 11 of 140 tasks. To pass, a fix had to meet the benchmark's own rules in every run on every machine. The authors call this a conservative test. Source: [Chen et al.](https://arxiv.org/abs/2607.01211), July 2026.
+:::
+
+So a speedup from one run on one machine is weak proof. I would ask for several
+runs before and after, on the same machine, and I would not trust a small gain. In
+[Your Agent Didn't Get Worse. Your Test Did.](/posts/your-agent-didnt-get-worse-your-test-did/),
+I look at the same problem in coding benchmarks.
+
 ## The whole prompt
 
 :::cards[From half a prompt to a whole one]
@@ -183,6 +206,7 @@ not the ambition.
 - [Do "Delusional Prompts" Really Work?](https://note.com/takibisan/n/n745c44bf1456)
 - [Delusional vs. modest prompts: 18 Claude Code runs on marked](https://github.com/johnmicahmiguel/delusional-vs-modest-prompts)
 - [SWE-fficiency: Can Language Models Optimize Real-World Repositories on Real Workloads?](https://arxiv.org/abs/2511.06090)
+- [Are Performance-Optimization Benchmarks Reliably Measuring Coding Agents?](https://arxiv.org/abs/2607.01211)
 
 ### Commentary
 
