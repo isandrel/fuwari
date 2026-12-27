@@ -278,6 +278,13 @@ test("a kind of post opens with its block", async () => {
 		"vb-claim",
 	);
 	expect(await as("reading", read, "Text", references)).toContain("vb-read");
+	expect(await as("reading", "What this covers.", read)).toMatch(
+		/What this covers[\s\S]*vb-read/,
+	);
+	for (const start of [["One.", "Two."], ["## Heading"]])
+		await expect(as("reading", ...start, read)).rejects.toThrow(
+			"opens with :::read, after 1 paragraph(s) at most",
+		);
 	await expect(as("idea", "Text", claim)).rejects.toThrow(
 		'"idea" opens with :::claim',
 	);
