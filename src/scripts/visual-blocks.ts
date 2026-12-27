@@ -22,6 +22,10 @@ function start(): void {
 		import("./table-sort")
 			.then(({ setUpSorting }) => setUpSorting(sortable))
 			.catch(report);
+	if (document.querySelector(".vb-peek, .vb-references"))
+		import("./link-cards")
+			.then(({ setUpLinks }) => setUpLinks(document))
+			.catch(report);
 }
 
 document.addEventListener("swup:enable", start);

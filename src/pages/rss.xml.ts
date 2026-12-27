@@ -7,8 +7,10 @@ import sanitizeHtml from "sanitize-html";
 import { siteConfig } from "@/config";
 import { embedsToMarkdown } from "@/plugins/embeds";
 import { visualBlocksToMarkdown } from "@/plugins/visual-blocks";
+import { loadDesign } from "@/plugins/visual-blocks/design";
 
 const parser = new MarkdownIt();
+const design = loadDesign();
 
 function stripInvalidXmlChars(str: string): string {
 	return str.replace(
@@ -29,7 +31,7 @@ export async function GET(context: APIContext) {
 			const content =
 				typeof post.body === "string" ? post.body : String(post.body || "");
 			const cleanedContent = stripInvalidXmlChars(
-				visualBlocksToMarkdown(embedsToMarkdown(content)),
+				visualBlocksToMarkdown(embedsToMarkdown(content), design),
 			);
 			return {
 				title: post.data.title,

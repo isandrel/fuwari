@@ -165,7 +165,7 @@ learn again.
 The first one checks an interface that you already have. Give it to a coding
 agent in your repository, or to a chat with a few screenshots.
 
-```text title="Find the wrong surprises"
+```text title="Find the wrong surprises" showLineNumbers=false
 Review the AI interface in the attached screenshots or code. My rule: only the answer may surprise people. Find what else can.
 
 Check five points:
@@ -183,7 +183,7 @@ Return one table with at most seven problems, ranked by how many people meet the
 The second one goes into the system prompt of your own product. Change the
 shapes to those that your app can draw.
 
-```text title="Let the answer take the right shape"
+```text title="Let the answer take the right shape" showLineNumbers=false
 Choose the shape of each answer by the question:
 - One fact: one sentence.
 - Two to four things compared: your pick in one sentence, then one table with a column for each thing.

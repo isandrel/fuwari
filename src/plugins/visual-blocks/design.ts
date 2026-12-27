@@ -42,6 +42,17 @@ const admonition = element
 	.extend({ types: z.record(z.string()) })
 	.strict();
 
+const link = element
+	.extend({
+		preview: z.boolean(),
+		delay: z.number().min(0),
+		width: z.string(),
+		all: z.string(),
+		mentions: z.boolean(),
+		"mentions-title": z.string(),
+	})
+	.strict();
+
 const schema = z
 	.object({
 		tones: z.record(tone),
@@ -62,6 +73,7 @@ const schema = z
 			.strict(),
 		admonition,
 		github: element.strict(),
+		link,
 		code: z
 			.object({
 				radius: z.string(),
@@ -137,7 +149,7 @@ export function readDesign(layers: Layer[]): Design {
 		);
 	};
 	const design = { ...data, layers };
-	for (const name of [...Object.keys(blocks), "github", "admonition"])
+	for (const name of [...Object.keys(blocks), "github", "admonition", "link"])
 		checkTones(sectionOf(design, name).tones ?? [], name, "tones");
 	for (const [type, name] of Object.entries(data.admonition.types))
 		checkTones([name], "admonition", "types", type);
@@ -148,11 +160,12 @@ export function readDesign(layers: Layer[]): Design {
 
 export type Design = z.infer<typeof schema> & { layers: Layer[] };
 
-const findToml = (folder: string): string[] =>
+/** Every file with this ending in a folder and the folders in it. */
+export const findFiles = (folder: string, ending: string): string[] =>
 	readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
 		const path = join(folder, entry.name);
-		if (entry.isDirectory()) return findToml(path);
-		return entry.name.endsWith(".toml") ? [path] : [];
+		if (entry.isDirectory()) return findFiles(path, ending);
+		return entry.name.endsWith(ending) ? [path] : [];
 	});
 
 /**
@@ -162,14 +175,16 @@ const findToml = (folder: string): string[] =>
  */
 export function loadDesign(folders = ["config/default", "config/site"]) {
 	return readDesign(
-		folders.flatMap(findToml).map((from) => {
-			try {
-				const values = parse(readFileSync(from, "utf8"));
-				return { from, values: { [basename(from, ".toml")]: values } };
-			} catch (error) {
-				throw new Error(`${from}: ${(error as Error).message}`);
-			}
-		}),
+		folders
+			.flatMap((folder) => findFiles(folder, ".toml"))
+			.map((from) => {
+				try {
+					const values = parse(readFileSync(from, "utf8"));
+					return { from, values: { [basename(from, ".toml")]: values } };
+				} catch (error) {
+					throw new Error(`${from}: ${(error as Error).message}`);
+				}
+			}),
 	);
 }
 
@@ -206,7 +221,7 @@ const declare = (values: Record<string, unknown>) =>
 		.map(([key, value]) => `--vb-${key}:${[value].flat().join(" ")}`)
 		.join(";");
 
-const sectionOf = (design: Design, name: string) =>
+export const sectionOf = (design: Design, name: string) =>
 	(design as unknown as Record<string, BlockOptions>)[name];
 
 const cssKeys = [...Object.keys(sizes.shape), "duration"];
@@ -232,6 +247,7 @@ export function designToCss(design: Design): string {
 		),
 		`.card-github{${declareSizes(design.github)}}`,
 		`.admonition{${declareSizes(design.admonition)}}`,
+		`.vb-peek{${declareSizes(design.link)}}`,
 		`:root.dark{${declare(colors.dark)}}`,
 		`.mermaid{${declare({ space: box.space, padding: box.padding, radius: box.radius, "box-radius": box["box-radius"] })}}`,
 	];

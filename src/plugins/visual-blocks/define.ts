@@ -43,6 +43,8 @@ export type Block = {
 	/** The Markdown it is written around. */
 	data: "table" | "ul" | "ol";
 	tagName?: string;
+	/** Draws the title itself, instead of getting it above. */
+	ownTitle?: boolean;
 	/** Keys of its file in config/default/blocks, besides `tones` and the sizes. */
 	options: z.ZodRawShape;
 	draw: (

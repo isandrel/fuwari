@@ -31,6 +31,7 @@ import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { loadDesign } from "./src/plugins/visual-blocks/design.ts";
+import { rehypeLinks } from "./src/plugins/visual-blocks/links.ts";
 import {
 	remarkBlockOptions,
 	visualBlocks,
@@ -168,6 +169,7 @@ export default defineConfig({
 					},
 				},
 			],
+			[rehypeLinks, { design }],
 			[
 				rehypeAutolinkHeadings,
 				{
