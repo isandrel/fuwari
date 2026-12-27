@@ -12,7 +12,13 @@ draft: false
 
 This guide walks through creating your own Google Drive OAuth client for rclone. The official [rclone Google Drive docs](https://rclone.org/drive/) strongly recommend using your own client ID instead of the shared default so you control the project, consent screen, and API quota for your setup. If you want the rclone-specific background first, see [making your own client ID](https://rclone.org/drive/#making-your-own-client-id).
 
-The flow is mostly CLI-driven, but a few steps still must be completed in the Google Cloud web console.
+:::steps[Five steps, two of them in the browser]
+1. **Create a project** In the terminal, with `gcloud`.
+2. **Enable the Google Drive API** In the terminal, with `gcloud`.
+3. **Configure the OAuth consent screen** In the Google Cloud web console.
+4. **Create the OAuth client ID** In the Google Cloud web console.
+5. **Configure rclone** In the terminal, with one sign-in in the browser.
+:::
 
 ---
 
@@ -92,9 +98,7 @@ If you have multiple Google accounts signed in, make sure you are viewing the co
 In the web console, complete these required pieces before creating the OAuth client:
 
 1. Enter the basic app information, such as the app name and contact emails.
-2. Choose an audience that fits your use case.
-   - For most personal setups, choose **External**.
-   - Choose **Internal** only if you are using a Google Workspace organization and only need access within that organization.
+2. Choose an audience that fits your use case. The two choices are compared below.
 3. Add the scopes rclone needs for Google Drive access. The official [rclone Drive guide](https://rclone.org/drive/#making-your-own-client-id) calls out these scopes:
    ```
    https://www.googleapis.com/auth/docs
@@ -103,6 +107,16 @@ In the web console, complete these required pieces before creating the OAuth cli
    ```
 4. If the app is still in Testing status, add yourself as a test user before trying to authenticate with rclone.
 5. Save the consent-screen configuration.
+
+:::cards[Which audience to choose in step 2]
+- **External**
+
+  For most personal setups.
+
+- **Internal**
+
+  Only if you are using a Google Workspace organization and only need access within that organization.
+:::
 
 > [!NOTE]
 > This section is one of the parts that cannot be completed purely from the CLI. Use the console for consent-screen setup, then return to the terminal for the rest of the workflow.
@@ -202,16 +216,23 @@ If those succeed, the remote is usually configured correctly. If you also want a
 
 For the first authentication, Google may show an unverified-app warning because this is your own OAuth client and not a broadly verified public app. The exact warning text can change, but the important point is that this is expected for a personal setup.
 
-If you keep the app as **External** and leave it in **Testing**:
+:::cards[An External app: Testing or production]
+- **Leave it in Testing**
 
-> [!WARNING]
-> **Testing mode vs. production**:
-> - Google limits **External** apps in **Testing** to listed test users.
-> - For apps requesting Drive scopes, the authorization expires after **7 days**.
-> - If you requested offline access, the refresh token expires on the same schedule, so you should expect to re-authenticate.
-> - Google documents this behavior in its general [OAuth 2.0 guidance](https://developers.google.com/identity/protocols/oauth2), where Testing-mode external apps receive refresh tokens that expire in 7 days unless they request only basic OpenID profile scopes.
+  - Only listed test users can sign in.
+  - For apps requesting Drive scopes, the authorization expires after **7 days**. If you requested offline access, the refresh token expires on the same schedule.
 
-If you want longer-lived authorizations for normal use, return to the web console and move the app toward production status. Google’s consent-screen and audience guidance is documented in [Configure OAuth consent](https://developers.google.com/workspace/guides/configure-oauth-consent). Whether you also need Google verification depends on the scopes you request and how widely you intend to distribute the app.
+  **Expect to re-authenticate every week**
+
+- **Move it toward production**
+
+  - For longer-lived authorizations in normal use.
+  - Whether you also need Google verification depends on the scopes you request and how widely you intend to distribute the app.
+
+  **Return to the web console to change the status**
+
+Google documents the 7 days in its general [OAuth 2.0 guidance](https://developers.google.com/identity/protocols/oauth2): Testing-mode external apps receive refresh tokens that expire in 7 days unless they request only basic OpenID profile scopes. The audience settings are in [Configure OAuth consent](https://developers.google.com/workspace/guides/configure-oauth-consent).
+:::
 
 ---
 
@@ -235,10 +256,12 @@ gcloud services list --enabled --project="$PROJECT_ID" | grep drive
 
 Common fixes:
 
-- **Access denied or app not available**: make sure the app is configured on the OAuth consent screen and your Google account is added as a test user when the app is still in Testing.
-- **Invalid client or unauthorized_client**: re-check the Client ID and Client Secret copied from the Google Cloud credentials page.
-- **Expired or revoked token**: run `rclone config reconnect gdrive:` and complete the sign-in flow again.
-- **No browser available**: use the headless-server flow from the configuration section and paste the generated token manually.
+| What you see | What to do |
+| --- | --- |
+| **Access denied or app not available** | Make sure the app is configured on the OAuth consent screen and your Google account is added as a test user when the app is still in Testing. |
+| **Invalid client or `unauthorized_client`** | Re-check the Client ID and Client Secret copied from the Google Cloud credentials page. |
+| **Expired or revoked token** | Run `rclone config reconnect gdrive:` and complete the sign-in flow again. |
+| **No browser available** | Use the headless-server flow from the configuration section and paste the generated token manually. |
 
 If the remote still fails, it is often faster to delete just the rclone remote and re-create it than to keep retrying a broken configuration.
 
