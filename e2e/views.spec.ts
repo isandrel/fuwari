@@ -250,8 +250,10 @@ test("a diagram follows the switch between light and dark", async ({
 		]);
 	const light = ["rgb(237, 233, 254)"];
 	const dark = ["rgb(49, 46, 129)"];
-	await expect.poll(fills).toEqual(light);
-	const diagrams = await page.locator(".mermaid > svg").count();
+	const drawn = page.locator(".mermaid > svg");
+	const diagrams = await page.locator(".mermaid").count();
+	await expect(drawn).toHaveCount(diagrams);
+	expect(await fills()).toEqual(light);
 	const names = await page.locator(".mermaid").allInnerTexts();
 
 	// The button goes from light to dark to System and back to light.
@@ -265,7 +267,7 @@ test("a diagram follows the switch between light and dark", async ({
 	await button.click();
 	await expect.poll(fills, "light on a dark device").toEqual(light);
 
-	await expect(page.locator(".mermaid > svg")).toHaveCount(diagrams);
+	await expect(drawn).toHaveCount(diagrams);
 	expect(await page.locator(".mermaid").allInnerTexts()).toEqual(names);
 });
 
