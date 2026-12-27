@@ -13,8 +13,8 @@ Once an answer can look like anything, nothing around it may move. People can
 take one surprise on a screen, and an AI product should spend it on the answer.
 
 ChatGPT spent it well at first. In October, its answers
-[began to take any shape](https://openai.com/index/gpt-6-for-everyone/). Then, in
-December, its phone app
+[began to take any shape](https://openai.com/index/gpt-6-for-everyone/). Then came a
+new design for its phone app, which began to roll out in November. It
 [took the **New chat** button off the screen](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/)
 and put it in a menu. I think it simplified the one part that should have stayed
 boring.
@@ -47,24 +47,34 @@ every day. You press it from memory. When it moves, you have to look for it
 again.
 
 :::embed[What one hidden button costs]{src="one-surprise/new-chat.html"}
-A mock-up, not the real screens. The total is my arithmetic: one more tap for each new chat, 365 days a year.
+A mock-up, not the real screens. The total is my arithmetic: one more tap for each new chat through the menu, 365 days a year.
 :::
 
 The taps are the small cost. The large one is that people must now know that the
 menu holds the button.
 
+There are shortcuts, such as a double tap on the Home tab. OpenAI's Justin Bleuel
+showed three, and he
+[called them "less obvious"](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/)
+himself. A shortcut that nobody can see has the same problem as the menu: you have
+to know it first.
+
 ### The best objection
 
 A redesign usually annoys people at first. In
-[a reader poll](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/)
-on this one, 70% said they hate it and switched back, but annoyed readers are
-more likely to vote. OpenAI removed the button to make the app simpler, and some users
-like the cleaner look. By spring, the anger may be gone.
+[a reader poll by Android Authority](https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/)
+on this one, 70% said they hate it and switched back, but I would guess that
+annoyed readers are more likely to vote. OpenAI removed the button to make the app
+simpler, and some users like the cleaner look. By spring, the anger may be gone.
 
-That is fair, and I still disagree. The screen has one thing less, and the person
-has one thing more to remember. In an app that always looks the same, that trade
-can work. Here, the rest of the screen has just stopped looking the same. The few
-buttons that stay put are now all that people can know by heart.
+That is fair, and I still disagree. [Lell Blog](https://lell.blog/posts/chatgpt-hid-new-chat/)
+has argued that the new app is tidier, not simpler. My reason is a different one.
+In an app that always looks the same, hiding a button can work, because people
+learn its new place once. Here, the rest of the screen has just stopped looking
+the same. The few buttons that stay put are now all that people can know by heart.
+
+OpenAI may not be sure either. The article by Android Authority says Bleuel hinted
+that the button may come back.
 
 ## Two things inside the answer must stay put too
 
@@ -85,8 +95,8 @@ is still being written, and it
 
 One of OpenAI's own [launch examples](https://openai.com/index/gpt-6-for-everyone/)
 plans a roast. The counter at the top starts at 5 people and 2.0 kg of lamb. The
-schedule below it still describes 2.4 kg for six. Each part is right alone, and
-together they confuse the cook.
+schedule below it is written for 2.4 kg and six people. Each part is right alone,
+and the cook has to notice that they do not match.
 
 :::embed[Two lines, one number]{src="one-surprise/one-number.html"}
 A mock-up with a made-up recipe. Change the number of guests. With six, both versions look right, so a quick test would miss the mistake.
