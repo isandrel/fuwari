@@ -10,6 +10,10 @@ draft: false
 lang: "en"
 ---
 
+This post covers what three studies from 2026 found about approving an agent's
+actions one by one, which actions a rule in code can decide, and which ones should
+wait for a person.
+
 :::read
 - **[Auto mode is now the default in Claude Code](https://claude.com/resources/articles/auto-mode-default-in-claude-code)** Anthropic, August 7, 2026
 
@@ -23,10 +27,6 @@ lang: "en"
 
   Analysts mostly chose what their agent preferred, and few of them credited it afterward.
 :::
-
-This post covers what these studies found about approving an agent's actions one by
-one, which actions a rule in code can decide, and which ones should wait for a
-person.
 
 :::takeaways[In short]
 - Many routine approvals can be a rule in code. Ask a person when the answer depends on something only they know, such as a promise or a budget.
