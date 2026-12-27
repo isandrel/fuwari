@@ -49,6 +49,24 @@ function frame(name, { title, caption }, body, tagName = "figure") {
 	);
 }
 
+/** Gives an element the color at this place in the settings, from the start again after the last. */
+function paint(element, colors, index) {
+	const { hue, light, dark } = colors[index % colors.length];
+	element.properties.className = [
+		...(element.properties.className ?? []),
+		"vb-color",
+	];
+	element.properties.style = [
+		element.properties.style,
+		`--vb-hue:calc(var(--hue) + ${hue})`,
+		`--vb-light:${light}`,
+		`--vb-dark:${dark}`,
+	]
+		.filter(Boolean)
+		.join(";");
+	return element;
+}
+
 /** Table rows as lists of cells, without the header row. */
 function readRows(name, table, widths) {
 	const body = table.children.find((node) => isElement(node, "tbody"));
@@ -83,9 +101,10 @@ const percent = (value, whole) => `${((value / whole) * 100).toFixed(2)}%`;
 
 /**
  * `| Label | Value |`, or `| Label | Value | Low | High |` to draw a range.
- * A label in bold brings its bar forward. A row without a value starts a group.
+ * A label in bold brings its bar forward. A row without a value starts a group
+ * with a color of its own.
  */
-function Bars(properties, children) {
+function Bars(properties, children, { colors }) {
 	const name = "bars";
 	const block = readBlock(name, properties, children, "table");
 	const rows = readRows(name, block.data, [2, 4]).map(
@@ -114,6 +133,7 @@ function Bars(properties, children) {
 		rows.some(hasFocus) && "vb-focused",
 	].filter(Boolean);
 
+	let group = -1;
 	return frame(
 		name,
 		block,
@@ -121,9 +141,11 @@ function Bars(properties, children) {
 			"ul",
 			{ class: classes },
 			rows.map((row) => {
-				if (!row.value)
+				if (!row.value) {
+					group += 1;
 					return h("li", { class: "vb-group" }, row.label.children);
-				return h("li", { class: hasFocus(row) ? "vb-focus" : null }, [
+				}
+				const bar = h("li", { class: hasFocus(row) ? "vb-focus" : null }, [
 					h("span", { class: "vb-label" }, row.label.children),
 					" ",
 					h("span", { class: "vb-value" }, row.value.text),
@@ -148,47 +170,48 @@ function Bars(properties, children) {
 							: null,
 					]),
 				]);
+				return paint(bar, colors, Math.max(group, 0));
 			}),
 		),
 	);
 }
 
 /** `| Part | Share |` or `| Part | Share | Note |`: one bar for the whole. */
-function Split(properties, children, { split: { shades, tolerance } }) {
+function Split(properties, children, { colors, split: { tolerance } }) {
 	const name = "split";
 	const block = readBlock(name, properties, children, "table");
 	const parts = readRows(name, block.data, [2, 3]).map(
 		([label, share, note]) => ({ label, share: readNumber(name, share), note }),
 	);
-	if (parts.length > shades.length)
-		fail(name, `holds up to ${shades.length} parts, one for each shade`);
+	if (parts.length > colors.length)
+		fail(name, `holds up to ${colors.length} parts, one for each color`);
 	const shares = parts.map(({ share }) => share);
 	requireOneUnit(name, shares);
 	const total = shares.reduce((sum, { value }) => sum + value, 0);
 	if (shares[0].unit === "%" && Math.abs(total - 100) > tolerance)
 		fail(name, `adds up to ${total}%, not 100%`);
 
-	const shade = (index) => `--vb-shade:${shades[index]}%`;
 	return frame(name, block, [
 		h(
 			"div",
 			{ class: "vb-whole", "aria-hidden": "true" },
 			shares.map(({ value }, index) =>
-				h("span", {
-					class: "vb-shade",
-					style: `${shade(index)};flex-grow:${value}`,
-				}),
+				paint(
+					h("span", { class: "vb-part", style: `flex-grow:${value}` }),
+					colors,
+					index,
+				),
 			),
 		),
 		h(
 			"ul",
 			parts.map(({ label, share, note }, index) =>
 				h("li", [
-					h("span", {
-						class: "vb-shade",
-						style: shade(index),
-						"aria-hidden": "true",
-					}),
+					paint(
+						h("span", { class: "vb-part", "aria-hidden": "true" }),
+						colors,
+						index,
+					),
 					h("span", { class: "vb-value" }, share.text),
 					" ",
 					h("span", { class: "vb-label" }, label.children),
@@ -256,11 +279,11 @@ function Funnel(properties, children, { locale, funnel: { shareDigits } }) {
 	);
 }
 
-/** Turns list items that open with **a bold name** into a name and a body. */
-function readItems(name, list) {
+/** Turns list items that open with **a bold name** into a name and a body, each in its color. */
+function readItems(name, list, colors) {
 	return list.children
 		.filter((node) => isElement(node, "li"))
-		.map((item) => {
+		.map((item, index) => {
 			const nodes = item.children.filter((node) => !isBlank(node));
 			const lead = isElement(nodes[0], "p") ? nodes[0].children : nodes;
 			if (!isElement(lead[0], "strong"))
@@ -270,10 +293,14 @@ function readItems(name, list) {
 			const body = nodes.filter(
 				(node) => !isElement(node, "p") || node.children.length > 0,
 			);
-			return h("li", [
-				h("p", { class: "vb-name" }, title.children),
-				body.length > 0 ? h("div", { class: "vb-body" }, body) : null,
-			]);
+			return paint(
+				h("li", [
+					h("p", { class: "vb-name" }, title.children),
+					body.length > 0 ? h("div", { class: "vb-body" }, body) : null,
+				]),
+				colors,
+				index,
+			);
 		});
 }
 
@@ -281,10 +308,10 @@ function readItems(name, list) {
  * A bullet list; every item becomes a card. Items can hold code blocks. A last
  * paragraph that is all bold is the point of the card and sits at its foot.
  */
-function Cards(properties, children) {
+function Cards(properties, children, { colors }) {
 	const name = "cards";
 	const block = readBlock(name, properties, children, "ul");
-	const items = readItems(name, block.data);
+	const items = readItems(name, block.data, colors);
 	for (const { children: parts } of items) {
 		const last = parts[1]?.children.at(-1);
 		if (isElement(last, "p") && isOnlyStrong(last))
@@ -294,17 +321,17 @@ function Cards(properties, children) {
 }
 
 /** A bullet list; the bold start of every item is shown as a large figure. */
-function Stats(properties, children) {
+function Stats(properties, children, { colors }) {
 	const name = "stats";
 	const block = readBlock(name, properties, children, "ul");
-	return frame(name, block, h("ul", readItems(name, block.data)));
+	return frame(name, block, h("ul", readItems(name, block.data, colors)));
 }
 
 /** A numbered list; every item is one short step. */
-function Steps(properties, children) {
+function Steps(properties, children, { colors }) {
 	const name = "steps";
 	const block = readBlock(name, properties, children, "ol");
-	return frame(name, block, h("ol", readItems(name, block.data)));
+	return frame(name, block, h("ol", readItems(name, block.data, colors)));
 }
 
 /** A bullet list with the few points a hurried reader should leave with. */
@@ -335,7 +362,8 @@ export const visualBlocks = (config) =>
 	Object.fromEntries(
 		Object.entries(blocks).map(([name, draw]) => [
 			name,
-			(properties, children) => draw(properties, children, config),
+			(properties, children) =>
+				paint(draw(properties, children, config), config.colors, 0),
 		]),
 	);
 

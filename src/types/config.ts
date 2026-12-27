@@ -111,8 +111,12 @@ export type UmamiConfig = {
 };
 
 export type VisualBlocksConfig = {
+	colors: {
+		hue: number;
+		light: number;
+		dark: number;
+	}[];
 	split: {
-		shades: number[];
 		tolerance: number;
 	};
 	funnel: {

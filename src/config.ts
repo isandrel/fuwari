@@ -82,10 +82,18 @@ export const expressiveCodeConfig: ExpressiveCodeConfig = {
 };
 
 // Charts, cards and steps in posts. Guide: docs/visual-blocks.md
-// Their colors and spacing are the variables at the top of src/styles/visual-blocks.css
+// Corners, spacing and the strength of tints are the variables at the top of src/styles/visual-blocks.css
 export const visualBlocksConfig: VisualBlocksConfig = {
+	// Taken in this order by cards, steps, groups of bars and the parts of a split.
+	// hue: degrees from the theme color, so 0 is the theme color itself.
+	// light, dark: lightness of bars in each mode, from 0 to 1. Neighbors differ, so color-blind readers can tell them apart
+	colors: [
+		{ hue: 0, light: 0.55, dark: 0.66 }, // Blue, with the theme color at 250
+		{ hue: 175, light: 0.66, dark: 0.69 }, // Amber
+		{ hue: 50, light: 0.5, dark: 0.55 }, // Violet
+		{ hue: 110, light: 0.62, dark: 0.69 }, // Rose
+	],
 	split: {
-		shades: [100, 60, 35, 18], // Strength of the color for each part, in percent. The number of shades is the most parts a split can have
 		tolerance: 2, // Published shares are rounded, so their sum may miss 100% by this many points
 	},
 	funnel: {
