@@ -56,14 +56,6 @@ jobs:
       - name: Run end-to-end tests
         run: bun run test:e2e
 
-      - name: TEMPORARY pictures in the log
-        if: ${{ !cancelled() }}
-        run: |
-          cd test-results/pictures
-          for f in {iphone,desktop}/visual-blocks-{light,dark}-*.jpg; do
-            [ -f "$f" ] || continue; echo "PIC $f"; base64 -w 4000 "$f"; echo "END"
-          done
-
       - name: Keep the page pictures
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
