@@ -1172,17 +1172,18 @@
     opacity: 1;
 }
 
+/* In a title bar the button is as tall as the bar allows */
+.custom-md .frame:is(.has-title, .is-terminal) .copy-btn {
+    top: 0.25rem;
+    height: 1.75rem;
+    width: 1.75rem;
+}
+
 /* A touch screen has no hover that could bring the button, so it stays, and the
    first line ends before it. */
 @media (hover: none) {
     .custom-md .copy-btn {
         opacity: 0.8;
-    }
-
-    .custom-md .frame:is(.has-title, .is-terminal) .copy-btn {
-        top: 0.25rem;
-        height: 1.75rem;
-        width: 1.75rem;
     }
 
     .custom-md .frame:not(.has-title, .is-terminal) .ec-line:first-child .code {
