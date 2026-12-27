@@ -1,42 +1,22 @@
-/* Visual blocks for posts: src/plugins/rehype-component-visual-blocks.mjs
-   Layout follows the width of the block, not of the window. */
+/* Visual blocks and diagrams in posts: src/plugins/visual-blocks. This file holds
+   the structure. The values are in the config folder and arrive as variables
+   (designToCss in src/plugins/visual-blocks/design.ts): a size `gap` is --vb-gap,
+   and a tone sets --vb-hue and --vb-lightness on whatever carries it.
+   Layout follows the width of the block, not of the window. The widths where it
+   changes stand here, because CSS cannot read them from a variable. */
 
-/* The look of all blocks. To change one block only, set the variable again on its
-   class, for example `.custom-md .vb-funnel { --vb-radius: 0; }`. */
-.custom-md .vb {
+.custom-md .vb, .custom-md [data-tone], .custom-md .mermaid .pele-node {
     /* Titles, labels and values */
     --vb-ink: var(--tw-prose-headings);
     /* Outline of panels */
     --vb-line: var(--line-divider);
-    --vb-radius: 1rem;
-    /* Space above and below a block */
-    --vb-space: 1.75rem;
-    /* Narrowest card before the row breaks; wide is for code and for four items */
-    --vb-card: 13rem;
-    --vb-card-wide: 18rem;
-}
-
-/* Every color comes from one hue. visualBlocksConfig in src/config.ts sets that
-   hue (--vb-hue) and the lightness of its bars (--vb-light, --vb-dark). The
-   strengths here are the same for all hues, so text stays readable in each. */
-.custom-md .vb-color {
     /* Bars and the parts of a split */
-    --vb-mark: oklch(var(--vb-light) 0.14 var(--vb-hue));
+    --vb-color-mark: oklch(var(--vb-lightness) var(--vb-mark-chroma) var(--vb-hue));
     /* Bars beside one that is brought forward */
-    --vb-mark-soft: color-mix(in oklab, var(--vb-mark) 38%, var(--card-bg));
-    /* Large figures, names of cards, numbers of steps (4.5:1 or more on the tint) */
-    --vb-accent: oklch(0.5 0.13 var(--vb-hue));
-    /* Behind cards, steps and takeaways, and between the steps of a funnel */
-    --vb-tint: oklch(0.965 0.02 var(--vb-hue));
-    /* Outline of cards, and the line between steps */
-    --vb-edge: oklch(0.9 0.045 var(--vb-hue));
-}
-
-.dark .custom-md .vb-color {
-    --vb-mark: oklch(var(--vb-dark) 0.125 var(--vb-hue));
-    --vb-accent: oklch(0.82 0.09 var(--vb-hue));
-    --vb-tint: oklch(0.285 0.035 var(--vb-hue));
-    --vb-edge: oklch(0.38 0.05 var(--vb-hue));
+    --vb-color-soft: color-mix(in oklab, var(--vb-color-mark) calc(var(--vb-mark-soft) * 100%), var(--card-bg));
+    --vb-color-accent: oklch(var(--vb-accent) var(--vb-hue));
+    --vb-color-tint: oklch(var(--vb-tint) var(--vb-hue));
+    --vb-color-edge: oklch(var(--vb-edge) var(--vb-hue));
 }
 
 .custom-md .vb {
@@ -76,11 +56,12 @@
 
     .vb-name {
         margin: 0;
+        font-size: var(--vb-name);
         font-weight: 700;
     }
 
     .vb-body {
-        font-size: 0.9375rem;
+        font-size: var(--vb-body);
         line-height: 1.6;
 
         > :first-child {
@@ -94,7 +75,7 @@
 
     > figcaption {
         margin-top: 0.875rem;
-        font-size: 0.875rem;
+        font-size: var(--vb-caption);
         line-height: 1.5;
 
         p {
@@ -108,8 +89,8 @@
 }
 
 /* Panels */
-.custom-md .vb-bars, .custom-md .vb-funnel, .custom-md .vb-split {
-    padding: 1.125rem 1.25rem;
+.custom-md :is(.vb-bars, .vb-funnel, .vb-split, .vb-trend) {
+    padding: var(--vb-padding);
     border: 1px solid var(--vb-line);
     border-radius: var(--vb-radius);
 }
@@ -132,24 +113,24 @@
         position: relative;
         display: block;
         grid-column: 1 / -1;
-        height: 1rem;
+        height: var(--vb-bar);
     }
 
     .vb-fill {
         display: block;
         min-width: 3px;
         height: 100%;
-        background: var(--vb-mark);
+        background: var(--vb-color-mark);
     }
 }
 
 .custom-md .vb-bars {
     .vb-fill {
-        border-radius: 0 0.25rem 0.25rem 0;
+        border-radius: 0 var(--vb-bar-radius) var(--vb-bar-radius) 0;
     }
 
     .vb-focused li:not(.vb-focus) .vb-fill {
-        background: var(--vb-mark-soft);
+        background: var(--vb-color-soft);
     }
 
     li.vb-group {
@@ -164,7 +145,7 @@
     }
 
     .vb-low-high {
-        font-size: 0.875rem;
+        font-size: var(--vb-caption);
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
     }
@@ -233,19 +214,15 @@
         gap: 0.5rem;
     }
 
-    .vb-track {
-        height: 1.25rem;
-    }
-
     .vb-fill {
         margin: 0 auto;
-        border-radius: 0.25rem;
+        border-radius: var(--vb-bar-radius);
     }
 
     .vb-share {
         position: relative;
         grid-column: 1 / -1;
-        font-size: 0.875rem;
+        font-size: var(--vb-caption);
         font-variant-numeric: tabular-nums;
         line-height: 1.75rem;
         text-align: center;
@@ -284,7 +261,7 @@
                 content: "";
                 position: absolute;
                 inset: 0;
-                background: var(--vb-tint);
+                background: var(--vb-color-tint);
                 clip-path: polygon(
                     calc(50% - var(--from) / 2) 0,
                     calc(50% + var(--from) / 2) 0,
@@ -297,23 +274,33 @@
 }
 
 .custom-md .vb-split {
-    .vb-whole {
-        display: flex;
-        gap: 2px;
-        height: 1.5rem;
-        border-radius: 0.25rem;
-        overflow: hidden;
-
-        .vb-part {
-            flex-basis: 0;
-        }
-    }
-
+    /* The bar is on top, made of one piece from each item below it */
     ul {
+        position: relative;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
         gap: 0.875rem 1.25rem;
-        margin-top: 1rem;
+        padding-top: calc(var(--vb-bar) + 1rem);
+    }
+
+    .vb-part {
+        position: absolute;
+        top: 0;
+        height: var(--vb-bar);
+        border-right: 2px solid var(--card-bg);
+    }
+
+    li:first-child .vb-part {
+        border-radius: var(--vb-bar-radius) 0 0 var(--vb-bar-radius);
+    }
+
+    li:last-child .vb-part {
+        border-right: 0;
+        border-radius: 0 var(--vb-bar-radius) var(--vb-bar-radius) 0;
+    }
+
+    .vb-part, .vb-swatch {
+        background: var(--vb-color-mark);
     }
 
     /* Four parts stay in one row when there is room, instead of three and one */
@@ -326,7 +313,7 @@
     li {
         line-height: 1.4;
 
-        .vb-part {
+        .vb-swatch {
             display: inline-block;
             width: 0.75rem;
             height: 0.75rem;
@@ -344,35 +331,23 @@
     }
 }
 
-/* One color per part, the same in the bar and in its key */
-.custom-md .vb-split .vb-part {
-    background: var(--vb-mark);
-}
 
 .custom-md .vb-cards, .custom-md .vb-stats {
-    > ul {
+    /* As many as fit, or --vb-columns of them when each keeps its narrowest width */
+    .vb-grid {
+        --vb-width: calc((100% - (var(--vb-columns, 99) - 1) * var(--vb-gap)) / var(--vb-columns, 99));
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vb-card)), 1fr));
-        gap: 0.75rem;
-    }
-
-    /* Code needs wider cards, and four items go two by two */
-    > ul:has(pre), > ul:has(> li:nth-child(4):last-child) {
-        --vb-card: var(--vb-card-wide);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--vb-min-width), var(--vb-width))), 1fr));
+        gap: var(--vb-gap);
     }
 
     > ul > li {
         display: flex;
         flex-direction: column;
         gap: 0.375rem;
-        padding: 1rem 1.125rem;
-        border: 1px solid var(--vb-edge);
+        padding: var(--vb-padding);
         border-radius: var(--vb-radius);
-        background: var(--vb-tint);
-    }
-
-    .vb-name {
-        color: var(--vb-accent);
+        background: var(--vb-color-tint);
     }
 
     .vb-body {
@@ -411,21 +386,20 @@
         .vb-point {
             margin-top: auto;
             padding-top: 0.625rem;
+
+            strong {
+                color: var(--vb-color-accent);
+            }
         }
     }
 }
 
 .custom-md .vb-stats {
     .vb-name {
-        font-size: 1.875rem;
+        color: var(--vb-color-accent);
         font-weight: 600;
         line-height: 1.2;
         letter-spacing: -0.01em;
-    }
-
-    .vb-body {
-        font-size: 0.875rem;
-        line-height: 1.5;
     }
 }
 
@@ -436,8 +410,8 @@
 
     ol > li {
         position: relative;
-        min-height: 1.875rem;
-        padding: 0 0 1.125rem 2.75rem;
+        min-height: var(--vb-marker);
+        padding: 0 0 1.125rem calc(var(--vb-marker) + 0.875rem);
         counter-increment: vb-step;
 
         &:before {
@@ -445,15 +419,14 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 1.875rem;
-            height: 1.875rem;
+            width: var(--vb-marker);
+            height: var(--vb-marker);
             border-radius: 50%;
-            background: var(--vb-tint);
-            box-shadow: inset 0 0 0 1px var(--vb-edge);
-            color: var(--vb-accent);
-            font-size: 0.9375rem;
+            background: var(--vb-color-tint);
+            color: var(--vb-color-accent);
+            font-size: calc(var(--vb-marker) / 2);
             font-weight: 700;
-            line-height: 1.875rem;
+            line-height: var(--vb-marker);
             text-align: center;
         }
 
@@ -461,10 +434,10 @@
         &:not(:last-child):after {
             content: "";
             position: absolute;
-            top: 2.125rem;
+            top: calc(var(--vb-marker) + 0.25rem);
             bottom: 0.25rem;
-            left: calc(0.9375rem - 1px);
-            border-left: 2px solid var(--vb-edge);
+            left: calc(var(--vb-marker) / 2 - 1px);
+            border-left: 2px solid var(--vb-color-edge);
         }
 
         &:last-child {
@@ -491,10 +464,9 @@
 }
 
 .custom-md .vb-takeaways {
-    padding: 1.125rem 1.25rem;
-    border: 1px solid var(--vb-edge);
+    padding: var(--vb-padding);
     border-radius: var(--vb-radius);
-    background: var(--vb-tint);
+    background: var(--vb-color-tint);
 
     .vb-title {
         display: flex;
@@ -507,7 +479,7 @@
             flex: none;
             width: 1.125rem;
             height: 1.125rem;
-            background: var(--vb-mark);
+            background: var(--vb-color-mark);
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l2 2 4-4M3 17l2 2 4-4M13 7h8M13 17h8'/%3E%3C/svg%3E") center / contain no-repeat;
         }
     }
@@ -519,5 +491,558 @@
 
     li + li {
         margin-top: 0.375rem;
+    }
+}
+
+/* A table laid out as a grid: names and figures form two cards, and the other rows
+   follow in the same two columns. The label stands above its row on a phone. */
+.custom-md .vb-compare {
+    table {
+        display: block;
+        margin: 0;
+        font-size: inherit;
+    }
+
+    thead, tbody {
+        display: block;
+        border: 0;
+    }
+
+    tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--vb-gap);
+        border: 0;
+    }
+
+    th, td {
+        padding: 0;
+        text-align: start;
+        vertical-align: top;
+    }
+
+    .vb-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    [data-tone] {
+        padding: var(--vb-padding);
+        background: var(--vb-color-tint);
+    }
+
+    .vb-heads [data-tone] {
+        padding-bottom: 0.25rem;
+        border-radius: var(--vb-radius) var(--vb-radius) 0 0;
+    }
+
+    .vb-figures [data-tone] {
+        padding-top: 0;
+        border-radius: 0 0 var(--vb-radius) var(--vb-radius);
+
+        .vb-body {
+            display: block;
+        }
+    }
+
+    .vb-figure {
+        color: var(--vb-color-accent);
+        font-size: var(--vb-figure);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+    }
+
+    .vb-row {
+        padding: 0.625rem 0;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--vb-line);
+        }
+
+        th {
+            grid-column: 1 / -1;
+            color: var(--tw-prose-captions);
+            font-weight: 400;
+        }
+
+        td {
+            color: var(--vb-ink);
+            padding-inline: 1.125rem;
+        }
+
+        th + td, td + td {
+            overflow-wrap: anywhere;
+        }
+
+        @container (max-width: 31.99rem) {
+            th {
+                padding-inline: 1.125rem;
+            }
+        }
+    }
+
+    /* The label moves to the left when there is room */
+    @container (min-width: 32rem) {
+        tr {
+            grid-template-columns: 8rem 1fr 1fr;
+        }
+
+        [data-tone]:nth-child(2) {
+            grid-column: 2;
+        }
+
+        .vb-row th {
+            grid-column: 1;
+        }
+    }
+}
+
+/* The line is an SVG stretched to its box. Dots and words are HTML on top of it,
+   so that they keep their shape. */
+.custom-md .vb-trend {
+    .vb-plot {
+        position: relative;
+        height: var(--vb-height);
+        margin: 2.25rem 0 2.75rem;
+        padding: 0 0.5rem 0 2.5rem;
+    }
+
+    .vb-marks span {
+        position: absolute;
+        right: 0;
+        left: 0;
+        color: var(--tw-prose-captions);
+        font-size: var(--vb-caption);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        transform: translateY(-50%);
+
+        &:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 0;
+            left: 2.5rem;
+            border-top: 1px dashed var(--vb-line);
+        }
+    }
+
+    .vb-area {
+        position: relative;
+        height: 100%;
+    }
+
+    svg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        clip-path: inset(-10% 0 -10% 0);
+    }
+
+    polygon {
+        fill: var(--vb-color-tint);
+        opacity: 0.7;
+    }
+
+    polyline {
+        fill: none;
+        stroke: var(--vb-color-mark);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.5px;
+        vector-effect: non-scaling-stroke;
+    }
+
+    ol {
+        position: absolute;
+        inset: 0;
+    }
+
+    /* Every point owns the strip around it, so the pointer always meets the nearest
+       one. --at is where the point is in its strip. */
+    li {
+        --at: 50%;
+        position: absolute;
+        top: 0;
+        left: calc(var(--x) - var(--vb-step) / 2);
+        width: var(--vb-step);
+        height: 100%;
+        line-height: 1.4;
+
+        &:first-child {
+            --at: 0%;
+            left: 0;
+            width: calc(var(--vb-step) / 2);
+        }
+
+        &:last-child {
+            --at: 100%;
+            width: calc(var(--vb-step) / 2);
+        }
+    }
+
+    .vb-dot {
+        position: absolute;
+        top: var(--y);
+        left: var(--at);
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--vb-color-mark);
+        transform: translate(-50%, -50%);
+    }
+
+    /* A ring marks where things stand now */
+    li:last-child .vb-dot {
+        width: 0.875rem;
+        height: 0.875rem;
+        border: 3px solid var(--vb-color-mark);
+        background: var(--card-bg);
+    }
+
+    li:before {
+        content: "";
+        position: absolute;
+        top: -0.75rem;
+        bottom: 0;
+        left: var(--at);
+        border-left: 1px solid var(--vb-ink);
+        opacity: 0;
+    }
+
+    .vb-noted:before {
+        opacity: 0.4;
+    }
+
+    .vb-note {
+        position: absolute;
+        bottom: calc(100% + 0.75rem);
+        left: var(--at);
+        width: max-content;
+        max-width: 12rem;
+        color: var(--vb-ink);
+        font-size: var(--vb-caption);
+        line-height: 1.3;
+    }
+
+    .vb-right .vb-note {
+        right: calc(100% - var(--at));
+        left: auto;
+        text-align: right;
+    }
+
+    /* Only the first and the last value stand under the line. The others show there
+       when their point is chosen, and screen readers read them all. */
+    .vb-point-text {
+        position: absolute;
+        top: calc(100% + 0.625rem);
+        left: var(--at);
+        width: max-content;
+        font-size: var(--vb-caption);
+        transform: translateX(calc(var(--at) * -1));
+    }
+
+    li:not(:first-child, :last-child) .vb-point-text {
+        clip-path: inset(50%);
+    }
+}
+
+/* Every table. The box around it scrolls, so a wide table is never cut off. */
+.custom-md .vb-table {
+    .vb-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--vb-line);
+        border-radius: var(--vb-radius);
+    }
+
+    table {
+        margin: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: var(--vb-body);
+        line-height: 1.55;
+    }
+
+    tr {
+        --vb-row: var(--card-bg);
+        background: var(--vb-row);
+    }
+
+    thead tr {
+        --vb-row: var(--vb-color-tint);
+    }
+
+    th, td {
+        padding: var(--vb-padding);
+        border: 0;
+        vertical-align: top;
+    }
+
+    th {
+        color: var(--vb-ink);
+        font-weight: 700;
+        vertical-align: bottom;
+    }
+
+    tbody td {
+        border-top: 1px solid var(--vb-line);
+    }
+
+    td:first-child {
+        color: var(--vb-ink);
+    }
+
+    .vb-number {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    [data-pin] :is(th, td):first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--vb-row);
+    }
+
+    /* Made by src/scripts/table-sort.ts */
+    th button {
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        text-align: inherit;
+
+        &:after {
+            content: "↕";
+            margin-left: 0.375rem;
+            opacity: 0.45;
+        }
+    }
+
+    [aria-sort] button:after {
+        opacity: 1;
+    }
+
+    [aria-sort="ascending"] button:after {
+        content: "↑";
+    }
+
+    [aria-sort="descending"] button:after {
+        content: "↓";
+    }
+}
+
+/* What the theme brings, in the same colors and corners. Their markup and icons are
+   the theme's: src/styles/markdown-extend.styl. */
+.custom-md blockquote.admonition {
+    --admonitions-color-note: var(--vb-color-accent);
+    --admonitions-color-tip: var(--vb-color-accent);
+    --admonitions-color-important: var(--vb-color-accent);
+    --admonitions-color-warning: var(--vb-color-accent);
+    --admonitions-color-caution: var(--vb-color-accent);
+    margin: var(--vb-space) 0;
+    padding: var(--vb-padding);
+    border: 0;
+    border-radius: var(--vb-radius);
+    background: var(--vb-color-tint);
+
+    &.admonition:before {
+        top: 0.875rem;
+        bottom: 0.875rem;
+        left: 0.625rem;
+        height: auto;
+        background: var(--vb-color-mark);
+    }
+
+    .bdm-title {
+        margin-bottom: 0.25rem;
+    }
+
+    .bdm-title + * {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.custom-md a.card-github {
+    margin: var(--vb-space) 0;
+    padding: var(--vb-padding);
+    border-radius: var(--vb-radius);
+    background: var(--vb-color-tint);
+
+    &:is(:hover, :focus-visible) {
+        background: color-mix(in oklab, var(--vb-color-mark) 9%, var(--vb-color-tint));
+        translate: 0 -2px;
+    }
+}
+
+/* Inside a card the corners follow those of the card. */
+.custom-md .vb .expressive-code {
+    --ec-brdRad: calc(var(--vb-radius) / 2);
+}
+
+.custom-md .copy-btn:focus-visible {
+    opacity: 1;
+}
+
+/* A touch screen has no hover that could bring the button, so it stays, and the
+   first line ends before it. */
+@media (hover: none) {
+    .custom-md .copy-btn {
+        opacity: 0.8;
+    }
+
+    .custom-md .frame:is(.has-title, .is-terminal) .copy-btn {
+        top: 0.25rem;
+        height: 1.75rem;
+        width: 1.75rem;
+    }
+
+    .custom-md .frame:not(.has-title, .is-terminal) .ec-line:first-child .code {
+        padding-inline-end: 3rem;
+    }
+}
+
+/* What stands out under the pointer, a finger or the keyboard. Every value can be
+   read without this, but for the points of a trend, which take the focus by
+   themselves. src/scripts/block-motion.ts lets a tap reach the other items. */
+.custom-md .vb[data-hover] {
+    .vb-grid > li, .vb-row, .vb-table :is(tr, td), .vb-steps li:before, .vb-track, .vb-part, .vb-swatch, .vb-dot {
+        transition: calc(var(--vb-duration) / 4) ease-out;
+        transition-property: background-color, color, opacity, scale, translate;
+    }
+
+    :is(li, tr):focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    li:focus-visible {
+        outline: 2px solid var(--vb-color-mark);
+        outline-offset: 2px;
+        border-radius: var(--vb-bar-radius);
+    }
+
+    .vb-grid > li:is(:hover, :focus-within) {
+        background: color-mix(in oklab, var(--vb-color-mark) 9%, var(--vb-color-tint));
+        translate: 0 -2px;
+    }
+
+    .vb-row:is(:hover, :focus-within) {
+        background: var(--vb-color-tint);
+    }
+
+    &.vb-table tbody tr:is(:hover, :focus-within) {
+        --vb-row: var(--vb-color-tint);
+    }
+
+    /* The others step back; their words keep their contrast */
+    :is(ul, ol):has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) :is(.vb-track, .vb-part, .vb-swatch) {
+        opacity: 0.35;
+    }
+
+    &.vb-steps li:is(:hover, :focus-within):before {
+        background: var(--vb-color-accent);
+        color: var(--card-bg);
+    }
+
+    &.vb-trend li:is(:hover, :focus-within) {
+        &:before {
+            opacity: 0.4;
+        }
+
+        .vb-dot {
+            scale: 1.5;
+        }
+
+        .vb-point-text {
+            clip-path: none;
+        }
+    }
+
+    /* The value of the chosen point takes the place of the first and the last */
+    &.vb-trend ol:has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) .vb-point-text {
+        opacity: 0;
+    }
+}
+
+/* Drawn once, when it comes into view. src/scripts/block-motion.ts sets data-enter
+   to "waiting" on blocks below the screen, so without it nothing is ever hidden. */
+.custom-md .vb[data-enter] {
+    .vb-fill, .vb-part, .vb-area svg, .vb-dot, .vb-range, .vb-note {
+        transition: var(--vb-duration) cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-property: transform, clip-path, opacity, scale;
+    }
+
+    .vb-fill {
+        transform-origin: left;
+    }
+
+    &.vb-funnel .vb-fill {
+        transform-origin: center;
+    }
+}
+
+@media screen {
+    .custom-md .vb[data-enter="waiting"] {
+        .vb-fill {
+            transform: scaleX(0);
+        }
+
+        .vb-part {
+            clip-path: inset(0 100% 0 0);
+        }
+
+        .vb-area svg {
+            clip-path: inset(-10% 100% -10% 0);
+        }
+
+        .vb-dot, .vb-range, .vb-note {
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .custom-md .vb *, .custom-md .vb *:before {
+        transition: none !important;
+    }
+}
+
+/* Diagrams, drawn by Pele from ```mermaid fences. All its variables and class
+   names: https://pele.run/theming */
+.custom-md .mermaid {
+    --pele-font: Roboto, ui-sans-serif, system-ui, sans-serif;
+    --pele-bg: var(--card-bg);
+    --pele-fg: var(--tw-prose-headings);
+    --pele-muted: var(--tw-prose-captions);
+    --pele-line: oklch(var(--vb-arrow) var(--hue));
+    --pele-surface: oklch(var(--vb-tint) var(--hue));
+    --pele-surface-alt: transparent;
+    --pele-border: oklch(var(--vb-outline) var(--hue));
+    --pele-accent: var(--btn-content);
+    --pele-radius: var(--vb-box-radius);
+    margin: var(--vb-space) 0;
+    padding: var(--vb-padding);
+    border: 1px solid var(--line-divider);
+    border-radius: var(--vb-radius);
+
+    svg {
+        display: block;
+        margin: 0 auto;
+    }
+
+    /* The shape tells what a box is, and the color repeats it */
+    .pele-node :is(rect, path, polygon, circle, ellipse):not([fill="none"]) {
+        fill: var(--vb-color-tint);
+        stroke: oklch(var(--vb-outline) var(--vb-hue));
     }
 }

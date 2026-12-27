@@ -1,0 +1,10 @@
+# Notes from :::note, :::tip and so on, or > [!NOTE]
+padding = "0.875rem 1.125rem 0.875rem 1.5rem"
+
+# The tone of each type
+[types]
+note = "blue"
+tip = "cyan"
+important = "violet"
+warning = "amber"
+caution = "rose"

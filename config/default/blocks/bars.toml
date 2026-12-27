@@ -1,0 +1,3 @@
+# Amounts to compare: :::bars[Title]
+tones = ["blue", "amber", "violet", "rose"]  # one for each group, or the first for all
+range-separator = "–"

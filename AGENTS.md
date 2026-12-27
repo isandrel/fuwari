@@ -8,9 +8,10 @@ Isandrel's Blog, live at <https://blog.isandrel.com>. A static [Astro](https://a
 |---|---|
 | `src/content/posts/` | Posts. The file or folder name is the address: `posts/my-post.md` becomes `/posts/my-post/` |
 | `src/content/spec/about.md` | The About page |
-| `src/config.ts` | Site title, profile, navigation, analytics, settings of the visual blocks |
+| `src/config.ts` | Site title, profile, navigation, analytics |
+| `config/` | Colors, sizes and limits of the visual blocks and diagrams, in TOML. `default/` comes with them, `site/` holds what this site changes |
 | `astro.config.mjs` | The site address (`site`) and Markdown plugins |
-| `src/plugins/` | Markdown extensions, such as the visual blocks (`rehype-component-visual-blocks.mjs`, styled in `src/styles/visual-blocks.css`, guide in `docs/visual-blocks.md`) |
+| `src/plugins/` | Markdown extensions, such as the visual blocks (`visual-blocks/`, styled in `src/styles/visual-blocks.css`, guide in `docs/visual-blocks.md`) |
 | `scripts/` | `new-post.js`, build checks (`check-seo.mjs`), live check (`check-analytics.mjs`) |
 | `e2e/` | Playwright tests for the built site, and for drafts on the development server |
 | `.agents/skills/` | Workflows: `write-post`, `check-analytics`. `.claude/skills` links here |

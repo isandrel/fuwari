@@ -1,27 +1,39 @@
-function escapeHtml(value) {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;");
-}
+import { render } from "pele";
+import {
+	diagramOptions,
+	readDesign,
+	readFrontMatter,
+} from "./visual-blocks/design.ts";
 
-function transformChildren(node) {
-	if (!Array.isArray(node.children)) return;
+const escapeAttribute = (value) =>
+	value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 
-	for (let index = 0; index < node.children.length; index += 1) {
-		const child = node.children[index];
-		if (child.type === "code" && child.lang === "mermaid") {
-			node.children[index] = {
-				type: "html",
-				value: `<div class="mermaid">${escapeHtml(child.value)}</div>`,
-			};
-			continue;
-		}
-
-		transformChildren(child);
-	}
-}
-
-export function remarkMermaid() {
-	return transformChildren;
+/**
+ * Draws every ```mermaid fence, so a post has its diagrams without JavaScript and
+ * a mistake in one stops the build. src/scripts/diagrams.ts then draws it again
+ * from data-source to fit the reader's screen.
+ * @param {{ design: import("./visual-blocks/design").Design }} settings
+ */
+export function remarkMermaid({ design }) {
+	return (tree, file) => {
+		const post = readFrontMatter(file.path ?? "post", file);
+		const options = diagramOptions(readDesign([...design.layers, post]));
+		let count = 0;
+		const draw = (source) => {
+			count += 1;
+			const { svg } = render(source, {
+				...options,
+				idPrefix: `diagram-${count}-`,
+			});
+			return `<div class="mermaid" data-source="${escapeAttribute(source)}" data-options="${escapeAttribute(JSON.stringify(options))}">${svg}</div>`;
+		};
+		const transform = (node) => {
+			node.children?.forEach((child, index) => {
+				if (child.type === "code" && child.lang === "mermaid")
+					node.children[index] = { type: "html", value: draw(child.value) };
+				else transform(child);
+			});
+		};
+		transform(tree);
+	};
 }

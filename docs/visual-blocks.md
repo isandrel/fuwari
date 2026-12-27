@@ -1,6 +1,6 @@
 # Visual blocks
 
-Charts, cards and steps for posts, written as plain Markdown. They are drawn when the site is built, need no JavaScript, and follow the theme's color and dark mode.
+Charts, cards and steps for posts, written as plain Markdown. They are drawn when the site is built, read the same without JavaScript, and follow the theme's color and dark mode. Their colors, sizes and limits are in the `config` folder.
 
 ## Write one
 
@@ -26,76 +26,231 @@ A paragraph after the data is the caption. Name the source here.
 | `split` | The parts of one whole | `\| Part \| Share \|`, and optionally `\| Note \|` |
 | `funnel` | How many are left after each step | `\| Step \| Count \|` |
 | `cards` | Two to four things side by side, or code before and after | `- **Name** what it is` |
+| `compare` | Two things, row by row. The first row becomes the large figures | `\| \| One \| Other \|` |
+| `trend` | One value over time, in equal steps, with one event | `\| Time \| Value \|`, and optionally `\| Note \|` |
 | `steps` | A short procedure | `1. **Do this** why or how` |
 
 Tables need a header row. Wrong data, such as mixed units or shares that miss 100%, stops the build and says why. The RSS feed gets the same data as ordinary tables and lists.
 
 Every block with its full Markdown is in [`src/content/posts/visual-blocks.md`](../src/content/posts/visual-blocks.md). That post is a draft: run the development server and open `/posts/visual-blocks/` to see it.
 
-## Change the settings
+## Change a value
 
-`visualBlocksConfig` in [`src/config.ts`](../src/config.ts):
+Every color, size and limit is in the `config` folder. Four layers, and the later one wins:
 
-| Setting | Default | What it does |
+| Layer | Where | For |
 | --- | --- | --- |
-| `colors` | Four: blue, amber, violet, rose | The palette, taken in this order. See below |
-| `split.tolerance` | `2` | How many points the shares may miss 100% by, because published shares are rounded |
-| `funnel.shareDigits` | `2` | Significant digits of the share between two steps |
+| 1 | `config/default/` | The values that come with the blocks. Leave these alone |
+| 2 | `config/site/` | This site's own values. Mirror the folders of `config/default` and write only what differs |
+| 3 | `design` in the front matter of a post | One post |
+| 4 | `{key=value}` after the title of a block | One block |
 
-The number format of that share follows `siteConfig.lang`.
+The name of a file is the name of its section, and a new file is found by itself:
 
-### The palette
-
-Cards, stats and steps take one color each, in the order of `colors`, and start again after the last. In `bars` every group has a color, and in `split` every part, so the number of colors is also the most parts a split can have. A chart that shows one series, such as a funnel, keeps to the first color.
-
-| Field | What it does |
+| File in `config/default` | Holds |
 | --- | --- |
-| `hue` | Degrees from the theme color. `0` is the theme color, so a new `siteConfig.themeColor.hue` moves the whole palette |
-| `light`, `dark` | How light the bars are in each mode, from 0 to 1 |
+| `theme/tones.toml` | The colors. One table for each |
+| `theme/colors.toml` | How strong a color is in a fill, a figure, a line, in light and in dark mode |
+| `theme/sizes.toml` | Spacing, corners, height of bars, size of text |
+| `theme/motion.toml` | What moves, and how fast |
+| `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
+| `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
+| `elements/table.toml` | Every table of a post |
+| `elements/admonition.toml` | Notes: a tone for each type |
+| `elements/github.toml` | The card of a repository |
+| `elements/code.toml` | Code blocks: corners, size of text, colors of marked lines |
 
-Color only decorates or repeats a label; no block relies on it alone. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, and `light` at 0.66 or less, `dark` at 0.55 or more, so that bars stand out from the page.
+### For the whole site
 
-## Change the look
+`config/site/theme/sizes.toml`:
 
-For corners, spacing and the strength of the tints, edit the variables at the top of [`src/styles/visual-blocks.css`](../src/styles/visual-blocks.css):
+```toml
+radius = "0.5rem"
+```
 
-| Variable | Used for |
-| --- | --- |
-| `--vb-mark` | Bars and the parts of a split |
-| `--vb-mark-soft` | Bars beside one that is brought forward |
-| `--vb-accent` | Large figures, names of cards, numbers of steps |
-| `--vb-tint` | Behind cards and takeaways, and between the steps of a funnel |
-| `--vb-edge` | Outlines of cards, and the line between steps |
-| `--vb-ink` | Titles, labels and values |
-| `--vb-line`, `--vb-radius` | Outlines of charts, and corners |
-| `--vb-space` | Space above and below a block |
-| `--vb-card`, `--vb-card-wide` | The narrowest card before a row breaks |
+`config/site/theme/tones.toml` adds a color, and `config/site/blocks/cards.toml` uses it:
+
+```toml
+[indigo]
+hue = 30
+light = 0.5
+dark = 0.6
+```
+
+```toml
+tones = ["indigo", "amber"]
+```
+
+### For one post
+
+```yaml
+design:
+  sizes:
+    space: 2.5rem
+  cards:
+    tones: [violet, rose]
+```
+
+This takes every section except `tones` and `colors`, which are for the whole site.
+
+### For one block
+
+```markdown
+:::cards[Two plans]{tone="violet" columns=1}
+```
+
+`tone` takes one color for the whole block, or a list with one for each item: `{tone="rose blue"}`. Every other key is written as in the TOML files. Put quotes around a value with a space or a dot.
+
+An unknown key, a wrong type or an unknown color stops the build and names the file, or the post and the line.
+
+### Every key
+
+`theme/sizes.toml`. The file of a block and a post can set these again for one block:
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `space` | `"1.75rem"` | Above and below a block |
+| `padding` | `"1.125rem 1.25rem"` | Inside a panel or card |
+| `gap` | `"0.75rem"` | Between cards |
+| `radius` | `"1rem"` | Corners of panels and cards |
+| `bar` | `"1rem"` | Height of a bar |
+| `bar-radius` | `"0.25rem"` | Corners of a bar |
+| `name` | `"1rem"` | Text: name of a card or step |
+| `body` | `"0.9375rem"` | Text: under a name |
+| `caption` | `"0.875rem"` | Text: caption, and range beside a value |
+
+`theme/motion.toml`, which a block and a post can set again too:
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `enter` | `true` | Bars grow and a line draws once, when they come into view |
+| `hover` | `true` | What is under the pointer, a finger or the keyboard stands out, and the points of a trend can be read one by one |
+| `duration` | `"700ms"` | Time for `enter`. A hover takes a quarter of it |
+
+`blocks/*.toml`:
+
+| Block | Key | Default | What it does |
+| --- | --- | --- | --- |
+| `bars` | `tones` | `["blue", "amber", "violet", "rose"]` | One for each group, or the first for all |
+| `bars` | `range-separator` | `"–"` | Between low and high |
+| `cards` | `tones` | `["blue", "amber", "violet", "rose"]` | Colors in order |
+| `cards` | `name` | `"1.0625rem"` | Overrides the size above |
+| `cards` | `padding` | `"1rem 1.125rem"` | Overrides the size above |
+| `cards` | `min-width` | `"13rem"` | Narrowest card before the row breaks |
+| `cards` | `code-min-width` | `"18rem"` | The same when a card holds code |
+| `cards` | `columns` | `0` | Cards in a row when there is room. `0` fits as many as the width allows, and four go two by two |
+| `compare` | `tones` | `["blue", "amber"]` | One for each column |
+| `compare` | `name` | `"1.0625rem"` | Overrides the size above |
+| `compare` | `figure` | `"1.875rem"` | Text: the values of the first row |
+| `compare` | `padding` | `"1rem 1.125rem"` | Overrides the size above |
+| `funnel` | `tones` | `["blue"]` | Colors in order |
+| `funnel` | `bar` | `"1.25rem"` | Overrides the size above |
+| `funnel` | `share-digits` | `2` | Significant digits of the share between two steps. The number format follows `siteConfig.lang` |
+| `funnel` | `share-prefix` | `"↓ "` | Before that share |
+| `split` | `tones` | `["blue", "amber", "violet", "rose"]` | One for each part, so their number is also the most parts |
+| `split` | `bar` | `"1.5rem"` | Overrides the size above |
+| `split` | `tolerance` | `2` | How many points the shares may miss 100% by, because published shares are rounded |
+| `stats` | `tones` | `["blue", "amber", "violet", "rose"]` | Colors in order |
+| `stats` | `name` | `"1.875rem"` | Overrides the size above |
+| `stats` | `padding` | `"1rem 1.125rem"` | Overrides the size above |
+| `stats` | `min-width` | `"13rem"` | Narrowest card before the row breaks |
+| `stats` | `columns` | `0` | Cards in a row when there is room. `0` fits as many as the width allows, and four go two by two |
+| `stats` | `count` | `true` | Figures count up once, when they come into view |
+| `steps` | `tones` | `["blue", "amber", "violet", "rose"]` | Colors in order |
+| `steps` | `marker` | `"1.875rem"` | Circle around the number |
+| `takeaways` | `tones` | `["blue"]` | Colors in order |
+| `trend` | `tones` | `["blue"]` | Colors in order |
+| `trend` | `height` | `"10rem"` | Height of the chart |
+| `trend` | `lines` | `3` | Faint lines across, about this many |
+| `trend` | `zero` | `true` | Start at zero. `false` starts near the smallest value |
+
+`elements/*.toml`, for what the theme draws from plain Markdown. `theme/sizes.toml` applies to the first three too, and a post can set their keys again:
+
+| Element | Key | Default | What it does |
+| --- | --- | --- | --- |
+| `table` | `tones` | `["blue"]` | Behind the column names, and behind the row under the pointer |
+| `table` | `padding` | `"0.625rem 0.875rem"` | Inside a cell |
+| `table` | `pin` | `true` | The first column stays while a wide table scrolls |
+| `table` | `sortable` | `false` | A press on a column name sorts the rows |
+| `admonition` | `types` | `note` blue, `tip` cyan, `important` violet, `warning` amber, `caution` rose | The tone of each type |
+| `admonition` | `padding` | `"0.875rem 1.125rem 0.875rem 1.5rem"` | Inside a note |
+| `github` | `tones` | `["blue"]` | Color of the card |
+| `github` | `padding` | `"1.125rem 1.375rem"` | Inside the card |
+| `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
+| `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
+
+Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four that blocks use are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
+
+## How motion is used
+
+Every value can be read without it, so a block is complete without JavaScript, on paper and in a feed. A hover also works as a tap, and the points of a trend with the arrow keys. Nothing moves for a reader who asks the device for less motion. To switch an effect off everywhere, write it in `config/site/theme/motion.toml`; for one block, `{enter=false hover=false}`.
+
+## How color is used
+
+Every item keeps its own color, and the words say the same without it. Color goes in the fill, the figure or the point of a card. Do not add a colored strip to the edge of a card, a gradient border or a glow: they carry no meaning and make a page look generated.
 
 The tests measure the contrast of all this text in both modes and fail below 4.5:1.
 
-To change one block only, or dark mode only, set the variable again lower in the same file:
+What stays in [`src/styles/visual-blocks.css`](../src/styles/visual-blocks.css) is structure: which part stands where, the small gaps inside a block, and the widths at which a layout changes, because CSS cannot read those from a variable.
 
-```css
-.custom-md .vb-funnel {
-    --vb-radius: 0;
-}
+## Tables, notes, repository cards and code
 
-.dark .custom-md .vb {
-    --vb-line: rgb(255 255 255 / 30%);
-}
+They need no change in a post. A plain table is drawn as if `:::table` stood around it, so write that only for a title, a caption or another value:
+
+```markdown
+:::table[Files in each folder]{sortable=true}
+| Folder | Files |
+| --- | --- |
+| Archive | 1,204 |
+:::
 ```
+
+A column that holds only numbers is set on the right, unless the Markdown says where it stands (`:-`). A note takes the same options: `:::note[Title]{tone="violet"}`, and so does `::github{repo="owner/name" tone="violet"}`. Quotes keep the look of the theme.
+
+These touch files of the theme, so look here after an update from upstream Fuwari:
+
+| File | Change | Why |
+| --- | --- | --- |
+| `src/plugins/rehype-component-admonition.mjs` | Passes `dataTone` and `style` on | Tone and overrides |
+| `src/plugins/rehype-component-github-card.mjs` | The same | Tone and overrides |
+| `astro.config.mjs` | Code blocks read `design.code`; `remarkBlockOptions` and `visualBlocks` are added | Values from the config folder |
+
+All styles are in `src/styles/visual-blocks.css`.
+
+## Diagrams
+
+A `mermaid` fence becomes a diagram in the same palette:
+
+````markdown
+```mermaid
+flowchart TB
+    accTitle: How an item moves
+    accDescr: The checks run, and a person accepts or returns the item.
+    Work[Do the work] --> Checks{Do the checks pass?}
+    Checks -->|yes| Store[(Database)]
+    Checks -->|no| Work
+```
+````
+
+[Pele](https://pele.run) draws it twice: at build time, so the post has its diagrams without JavaScript and a mistake stops the build, and in the browser, so it fits the screen, follows a turn of the phone and can be zoomed when it is wide. The script loads only on pages with a diagram. `accTitle` and `accDescr` are read by screen readers.
+
+The shape sets the color, so the color never says something on its own: `[a box]` takes the first color of the palette, `{a decision}` or `(a rounded box)` the second, and `[(stored data)]` the third.
+
+`config/default/elements/diagram.toml` holds these tones, the text size and the room between boxes.
 
 ## Add or remove a block
 
 To add one:
 
-1. Write a function in [`src/plugins/rehype-component-visual-blocks.mjs`](../src/plugins/rehype-component-visual-blocks.mjs). `readBlock` gives it the title, the table or list, and the caption; `frame` puts the result in the shared outline.
-2. Add it to `blocks` in the same file. The key is the name used in posts.
-3. Style `.vb-<name>` in `src/styles/visual-blocks.css`.
-4. Add an example to `src/content/posts/visual-blocks.md`. The end-to-end tests look there for every block in `blocks`.
+1. Write `src/plugins/visual-blocks/<name>.ts` with `defineBlock`: what it is written around, its own keys, and a function that draws it. The title, caption, tones and messages come from the shared code.
+2. Add it to `blocks` in `src/plugins/visual-blocks/blocks.ts`. The key is the name used in posts.
+3. Give its keys a value in `config/default/blocks/<name>.toml`.
+4. Style `.vb-<name>` in `src/styles/visual-blocks.css`, and add an example to `src/content/posts/visual-blocks.md`. The end-to-end tests look there for every block.
 
-To remove one, delete the same four things. A post that still uses the name then shows its content as plain text and tables.
+To remove one, delete the same things. A post that still uses the name then shows its content as plain text and tables.
+
+A new color needs only its table in a `tones.toml`.
 
 ## Use them in another Astro site
 
-Copy the plugin, the stylesheet, `visualBlocksConfig` with its type, and the `visualBlocks({ ... })` lines in `astro.config.mjs` with the three plugins they rely on: `remark-directive`, `src/plugins/remark-directive-rehype.js` and `rehype-components`. The stylesheet expects the theme's color variables (`--hue`, `--card-bg`, `--line-divider`) and headings color (`--tw-prose-headings`, from Tailwind Typography), and a `custom-md` class around the post.
+Copy the `config` folder, `src/plugins/visual-blocks`, the stylesheet, and from `astro.config.mjs` the lines with `loadDesign`, `remarkBlockOptions` and `visualBlocks`, with the three plugins they rely on: `remark-directive`, `src/plugins/remark-directive-rehype.js` and `rehype-components`. Put `designToCss(loadDesign())` in a `<style>` in the head, as in `src/layouts/Layout.astro`. The packages are `smol-toml` and, for diagrams, `pele`. The stylesheet expects the theme's color variables (`--hue`, `--card-bg`, `--line-divider`) and headings color (`--tw-prose-headings`, from Tailwind Typography), and a `custom-md` class around the post.

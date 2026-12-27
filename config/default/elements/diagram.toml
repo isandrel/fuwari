@@ -1,0 +1,15 @@
+# Diagrams from ```mermaid fences, drawn by https://pele.run
+space = "1.75rem"
+padding = "1rem"
+radius = "1rem"
+box-radius = "0.5rem"
+font-size = 15       # pixels, before a wide diagram shrinks to fit
+wrapping-width = 100 # longest line in a box, in pixels
+node-spacing = 20    # pixels between boxes
+
+# The shape of a box sets its tone. Names: https://pele.run/theming
+[shapes]
+rect = "blue"
+diam = "amber"     # {decision}
+rounded = "amber"  # (question)
+cyl = "violet"     # [(stored data)]

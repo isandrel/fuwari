@@ -71,7 +71,9 @@ function findBrokenText(page: Page) {
 				box !== post;
 				box = box.parentElement as Element
 			) {
-				const { overflowX, display } = getComputedStyle(box);
+				const { overflowX, display, clipPath } = getComputedStyle(box);
+				// Shown when the reader chooses its point.
+				if (clipPath.startsWith("inset(50%")) limit.hidden = true;
 				if (display.startsWith("inline") && display !== "inline-block")
 					continue;
 				if (overflowX === "auto" || overflowX === "scroll") {
@@ -146,11 +148,14 @@ function findCoveredCode(page: Page) {
 	);
 }
 
+/** Diagrams that fit this screen, as opposed to the picture from the build. */
+const drawn = '.mermaid[data-live="drawn"] > svg';
+
 /** The lowest contrast between a link or the text of a visual block and what is behind it. */
 function weakestContrast(page: Page) {
 	return page
 		.locator(
-			".markdown-content a:not(.no-styling, .anchor), .vb :is(.vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
+			".markdown-content a:not(.no-styling, .anchor), .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
 		)
 		.evaluateAll((texts) => {
 			const context = Object.assign(document.createElement("canvas"), {
@@ -200,9 +205,7 @@ for (const address of posts) {
 			);
 			await page.goto(address);
 			const diagrams = page.locator(".mermaid");
-			await expect(page.locator(".mermaid > svg")).toHaveCount(
-				await diagrams.count(),
-			);
+			await expect(page.locator(drawn)).toHaveCount(await diagrams.count());
 			await page.evaluate(() => document.fonts.ready);
 			await takePictures(
 				page,
@@ -221,16 +224,17 @@ for (const address of posts) {
 				SMALLEST_CONTRAST,
 			);
 
-			const labels = await diagrams.evaluateAll((boxes) =>
-				boxes.map((box) => {
-					const svg = box.querySelector("svg");
-					const label = svg?.querySelector(".nodeLabel");
-					if (!svg || !label) return 0;
-					const scale =
-						svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-					return scale * Number.parseFloat(getComputedStyle(label).fontSize);
-				}),
-			);
+			const labels = await diagrams
+				.locator(".pele-label, .pele-edge-label text")
+				.evaluateAll((texts) =>
+					texts.map((text) => {
+						const { ownerSVGElement: svg } = text as SVGTextElement;
+						if (!svg) return 0;
+						const scale =
+							svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+						return scale * Number.parseFloat(getComputedStyle(text).fontSize);
+					}),
+				);
 			for (const size of labels)
 				expect(size).toBeGreaterThanOrEqual(SMALLEST_LABEL);
 		});
@@ -245,32 +249,74 @@ test("a diagram follows the switch between light and dark", async ({
 		localStorage.theme ??= "light";
 	});
 	await page.goto("/posts/software-factory-ai-coding-agents/");
-	const shape = page.locator(".mermaid .node rect, .mermaid .node polygon");
-	const fills = () =>
-		shape.evaluateAll((shapes) => [
-			...new Set(shapes.map((node) => getComputedStyle(node).fill)),
-		]);
-	const light = ["rgb(237, 233, 254)"];
-	const dark = ["rgb(49, 46, 129)"];
-	const drawn = page.locator(".mermaid > svg");
-	const diagrams = await page.locator(".mermaid").count();
-	await expect(drawn).toHaveCount(diagrams);
-	expect(await fills()).toEqual(light);
-	const names = await page.locator(".mermaid").allInnerTexts();
+	await expect(page.locator(drawn)).toHaveCount(
+		await page.locator(".mermaid").count(),
+	);
+	const look = () =>
+		page
+			.locator(".mermaid .pele-node rect")
+			.first()
+			.evaluate((box) => getComputedStyle(box).fill);
+	const light = await look();
 
 	// The button goes from light to dark to System and back to light.
 	const button = page.locator("#scheme-switch");
 	await button.click();
-	await expect.poll(fills, "dark").toEqual(dark);
+	await expect.poll(look, "dark").not.toBe(light);
+	const dark = await look();
 	await button.click();
-	await expect.poll(fills, "System on a light device").toEqual(light);
+	await expect.poll(look, "System on a light device").toBe(light);
 	await page.emulateMedia({ colorScheme: "dark" });
-	await expect.poll(fills, "System on a dark device").toEqual(dark);
+	await expect.poll(look, "System on a dark device").toBe(dark);
 	await button.click();
-	await expect.poll(fills, "light on a dark device").toEqual(light);
+	await expect.poll(look, "light on a dark device").toBe(light);
+});
 
-	await expect(drawn).toHaveCount(diagrams);
-	expect(await page.locator(".mermaid").allInnerTexts()).toEqual(names);
+test("a diagram follows a turn of the device and a change of page", async ({
+	page,
+}) => {
+	const wide = { width: 900, height: 700 };
+	const narrow = { width: 375, height: 700 };
+	await page.setViewportSize(wide);
+	await page.goto("/posts/deploy-cloudflare-temp-email-with-github-actions/");
+	const diagram = page.locator(drawn);
+	await expect(diagram).toHaveCount(1);
+	const fits = () =>
+		diagram.evaluate((svg) => {
+			const box = svg.parentElement?.getBoundingClientRect();
+			const { left, right } = svg.getBoundingClientRect();
+			return box && left >= box.left && right <= box.right;
+		});
+	expect(await fits()).toBe(true);
+	await page.setViewportSize(narrow);
+	await expect.poll(fits).toBe(true);
+	await page.setViewportSize(wide);
+	await expect.poll(fits).toBe(true);
+
+	// Links inside the site change the page without a reload.
+	await page.evaluate(() => {
+		document.body.dataset.sameLoad = "yes";
+	});
+	await page.locator('a[href="/"]').first().click();
+	await expect(page.locator(".mermaid")).toHaveCount(0);
+	await page
+		.locator('a[href="/posts/make-it-a-check-the-second-time/"]')
+		.first()
+		.click();
+	await expect(page.locator(drawn)).toHaveCount(1);
+	await expect(page.locator("body")).toHaveAttribute("data-same-load", "yes");
+});
+
+test.describe("without JavaScript", () => {
+	test.use({ javaScriptEnabled: false });
+
+	test("a diagram and its description are there", async ({ page }) => {
+		await page.goto("/posts/make-it-a-check-the-second-time/");
+		await expect(page.locator(".mermaid > svg")).toBeVisible();
+		await expect(page.locator(".mermaid > svg title")).toHaveText(
+			"When a correction becomes a check",
+		);
+	});
 });
 
 test("the menu works by touch", async ({ page, hasTouch }) => {
