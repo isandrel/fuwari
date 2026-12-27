@@ -7,6 +7,11 @@ hue = 0
 light = 0.55
 dark = 0.66
 
+[cyan]
+hue = -35
+light = 0.6
+dark = 0.74
+
 [amber]
 hue = 175
 light = 0.66

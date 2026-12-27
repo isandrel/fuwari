@@ -20,6 +20,11 @@ export const sizes = z
 	})
 	.strict();
 
+/** Keys of config/default/theme/motion.toml. Set again in the same way. */
+export const motion = z
+	.object({ enter: z.boolean(), hover: z.boolean(), duration: length })
+	.strict();
+
 export type Content = {
 	title: ElementContent[] | undefined;
 	data: Element;
@@ -53,7 +58,10 @@ export function defineBlock<Shape extends z.ZodRawShape>(
 		options: Shape;
 		draw: (
 			context: Context,
-			options: z.infer<z.ZodObject<Shape>> & { tones: string[] },
+			options: z.infer<z.ZodObject<Shape>> & {
+				tones: string[];
+				hover: boolean;
+			},
 		) => (Element | null)[];
 	},
 ): Block {

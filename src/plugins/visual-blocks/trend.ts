@@ -1,7 +1,13 @@
 import { z } from "astro/zod";
 import { h, s } from "hastscript";
 import { toString as textOf } from "mdast-util-to-string";
-import { defineBlock, readAmount, readRows, requireOneUnit } from "./define";
+import {
+	defineBlock,
+	percent,
+	readAmount,
+	readRows,
+	requireOneUnit,
+} from "./define";
 
 /** Round numbers from below the smallest value to above the largest. */
 function scale(low: number, high: number, lines: number): number[] {
@@ -29,7 +35,7 @@ export const trend = defineBlock({
 		lines: z.number().int().min(1),
 		zero: z.boolean(),
 	},
-	draw(context, { height, lines, zero }) {
+	draw(context, { height, lines, zero, hover }) {
 		const { fail, locale } = context;
 		const points = readRows(context, [2, 3]).map(([time, value, note]) => ({
 			time,
@@ -58,54 +64,70 @@ export const trend = defineBlock({
 		const format = new Intl.NumberFormat(locale);
 
 		return [
-			h("div", { class: "vb-plot", style: `--vb-height:${height}` }, [
-				h(
-					"div",
-					{ class: "vb-marks", "aria-hidden": "true" },
-					marks.map((mark) =>
-						h("span", { style: `top:${y(mark)}%` }, format.format(mark)),
-					),
-				),
-				h("div", { class: "vb-area" }, [
-					s(
-						"svg",
-						{
-							viewBox: "0 0 100 100",
-							preserveAspectRatio: "none",
-							"aria-hidden": "true",
-						},
-						[
-							s("polygon", { points: `0,100 ${line.join(" ")} 100,100` }),
-							s("polyline", { points: line.join(" ") }),
-						],
-					),
+			h(
+				"div",
+				{
+					class: "vb-plot",
+					style: `--vb-height:${height};--vb-step:${percent(1, points.length - 1)}`,
+				},
+				[
 					h(
-						"ol",
-						points.map(({ time, value, note }, index) =>
-							h(
-								"li",
-								{
-									class: [
-										note ? "vb-noted" : "",
-										x(index) > 50 ? "vb-right" : "",
-									].filter(Boolean),
-									style: `--x:${x(index)}%;--y:${y(value.value)}%`,
-								},
-								[
-									h("span", { class: "vb-dot", "aria-hidden": "true" }),
-									note ? h("span", { class: "vb-note" }, note.children) : null,
-									" ",
-									h("span", { class: "vb-point-text" }, [
-										h("span", { class: "vb-label" }, time.children),
-										" ",
-										h("span", { class: "vb-value" }, value.text),
-									]),
-								],
-							),
+						"div",
+						{ class: "vb-marks", "aria-hidden": "true" },
+						marks.map((mark) =>
+							h("span", { style: `top:${y(mark)}%` }, format.format(mark)),
 						),
 					),
-				]),
-			]),
+					h("div", { class: "vb-area" }, [
+						s(
+							"svg",
+							{
+								viewBox: "0 0 100 100",
+								preserveAspectRatio: "none",
+								"aria-hidden": "true",
+							},
+							[
+								s("polygon", { points: `0,100 ${line.join(" ")} 100,100` }),
+								s("polyline", { points: line.join(" ") }),
+							],
+						),
+						h(
+							"ol",
+							points.map(({ time, value, note }, index) =>
+								h(
+									"li",
+									{
+										class: [
+											note ? "vb-noted" : "",
+											x(index) > 50 ? "vb-right" : "",
+										].filter(Boolean),
+										style: `--x:${x(index)}%;--y:${y(value.value)}%`,
+										// A tap opens any point. Tab stops once, at the last one,
+										// and the arrow keys go on from there.
+										tabindex: hover
+											? index === points.length - 1
+												? 0
+												: -1
+											: undefined,
+									},
+									[
+										h("span", { class: "vb-dot", "aria-hidden": "true" }),
+										note
+											? h("span", { class: "vb-note" }, note.children)
+											: null,
+										" ",
+										h("span", { class: "vb-point-text" }, [
+											h("span", { class: "vb-label" }, time.children),
+											" ",
+											h("span", { class: "vb-value" }, value.text),
+										]),
+									],
+								),
+							),
+						),
+					]),
+				],
+			),
 		];
 	},
 });

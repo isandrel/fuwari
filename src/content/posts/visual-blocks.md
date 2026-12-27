@@ -479,6 +479,62 @@ Colors, sizes and limits come from the `config` folder. Values in `{}` after the
 
 See [the guide](https://github.com/isandrel/fuwari/blob/main/docs/visual-blocks.md) for every value, and for changing one post or the whole site.
 
+## Tables and notes
+
+A plain Markdown table and a note need no block around them, and take the same colors and corners. Columns of numbers line up on the right. A wide table scrolls on a phone while its first column stays.
+
+| Team | Open items | Median wait | Rule in use | Next review |
+| --- | --- | --- | --- | --- |
+| Checkout | 14 | 2.5 h | Two for each person | January, with the whole group |
+| Search | 6 | 1.1 h | None | After the holidays |
+| Payments | 31 | 21 h | Finish before starting | February |
+
+`:::table` gives a table a title, a caption or its own values, such as names that sort the rows:
+
+:::table[Files in each folder]{sortable=true}
+| Folder | Files | Size | Last change |
+| --- | --- | --- | --- |
+| Handover log | 38 | 2.4 MB | 2026-11-02 |
+| Archive | 1,204 | 310 MB | 2025-06-30 |
+| Queue notes | 9 | 0.1 MB | 2026-12-19 |
+
+Press a column name to sort.
+:::
+
+````markdown
+:::table[Files in each folder]{sortable=true}
+| Folder | Files | Size | Last change |
+| --- | --- | --- | --- |
+| Handover log | 38 | 2.4 MB | 2026-11-02 |
+| Archive | 1,204 | 310 MB | 2025-06-30 |
+| Queue notes | 9 | 0.1 MB | 2026-12-19 |
+
+Press a column name to sort.
+:::
+````
+
+:::note
+A note, from `:::note` or `> [!NOTE]`.
+:::
+
+:::tip[A tip with its own title]
+Titles go in brackets, as with a block.
+:::
+
+:::important
+Something the reader must know.
+:::
+
+:::warning
+Something that may go wrong.
+:::
+
+:::caution{tone="violet"}
+Something with a cost, here in another color: `:::caution{tone="violet"}`.
+:::
+
+::github{repo="isandrel/fuwari"}
+
 ## Flows and small edits
 
 Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. Draw it from top to bottom (`TB`), so it fits a phone. It is drawn again when the screen turns, and a wide one can be zoomed.

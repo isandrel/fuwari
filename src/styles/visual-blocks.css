@@ -5,7 +5,7 @@
    Layout follows the width of the block, not of the window. The widths where it
    changes stand here, because CSS cannot read them from a variable. */
 
-.custom-md .vb, .custom-md .vb [data-tone], .custom-md .mermaid .pele-node {
+.custom-md .vb, .custom-md [data-tone], .custom-md .mermaid .pele-node {
     /* Titles, labels and values */
     --vb-ink: var(--tw-prose-headings);
     /* Outline of panels */
@@ -274,23 +274,33 @@
 }
 
 .custom-md .vb-split {
-    .vb-whole {
-        display: flex;
-        gap: 2px;
-        height: var(--vb-bar);
-        border-radius: var(--vb-bar-radius);
-        overflow: hidden;
-
-        .vb-part {
-            flex-basis: 0;
-        }
-    }
-
+    /* The bar is on top, made of one piece from each item below it */
     ul {
+        position: relative;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
         gap: 0.875rem 1.25rem;
-        margin-top: 1rem;
+        padding-top: calc(var(--vb-bar) + 1rem);
+    }
+
+    .vb-part {
+        position: absolute;
+        top: 0;
+        height: var(--vb-bar);
+        border-right: 2px solid var(--card-bg);
+    }
+
+    li:first-child .vb-part {
+        border-radius: var(--vb-bar-radius) 0 0 var(--vb-bar-radius);
+    }
+
+    li:last-child .vb-part {
+        border-right: 0;
+        border-radius: 0 var(--vb-bar-radius) var(--vb-bar-radius) 0;
+    }
+
+    .vb-part, .vb-swatch {
+        background: var(--vb-color-mark);
     }
 
     /* Four parts stay in one row when there is room, instead of three and one */
@@ -303,7 +313,7 @@
     li {
         line-height: 1.4;
 
-        .vb-part {
+        .vb-swatch {
             display: inline-block;
             width: 0.75rem;
             height: 0.75rem;
@@ -321,10 +331,6 @@
     }
 }
 
-/* One color per part, the same in the bar and in its key */
-.custom-md .vb-split .vb-part {
-    background: var(--vb-color-mark);
-}
 
 .custom-md .vb-cards, .custom-md .vb-stats {
     /* As many as fit, or --vb-columns of them when each keeps its narrowest width */
@@ -635,6 +641,7 @@
         width: 100%;
         height: 100%;
         overflow: visible;
+        clip-path: inset(-10% 0 -10% 0);
     }
 
     polygon {
@@ -656,17 +663,33 @@
         inset: 0;
     }
 
+    /* Every point owns the strip around it, so the pointer always meets the nearest
+       one. --at is where the point is in its strip. */
     li {
+        --at: 50%;
         position: absolute;
-        left: var(--x);
         top: 0;
+        left: calc(var(--x) - var(--vb-step) / 2);
+        width: var(--vb-step);
         height: 100%;
         line-height: 1.4;
+
+        &:first-child {
+            --at: 0%;
+            left: 0;
+            width: calc(var(--vb-step) / 2);
+        }
+
+        &:last-child {
+            --at: 100%;
+            width: calc(var(--vb-step) / 2);
+        }
     }
 
     .vb-dot {
         position: absolute;
         top: var(--y);
+        left: var(--at);
         width: 0.5rem;
         height: 0.5rem;
         border-radius: 50%;
@@ -682,18 +705,24 @@
         background: var(--card-bg);
     }
 
-    .vb-noted:before {
+    li:before {
         content: "";
         position: absolute;
         top: -0.75rem;
         bottom: 0;
+        left: var(--at);
         border-left: 1px solid var(--vb-ink);
+        opacity: 0;
+    }
+
+    .vb-noted:before {
         opacity: 0.4;
     }
 
     .vb-note {
         position: absolute;
         bottom: calc(100% + 0.75rem);
+        left: var(--at);
         width: max-content;
         max-width: 12rem;
         color: var(--vb-ink);
@@ -701,25 +730,290 @@
         line-height: 1.3;
     }
 
-    .vb-right .vb-note, .vb-right .vb-point-text {
-        right: 0;
+    .vb-right .vb-note {
+        right: calc(100% - var(--at));
+        left: auto;
         text-align: right;
     }
 
-    /* Only the first and the last value stand under the line. The others are read
-       out by screen readers. */
+    /* Only the first and the last value stand under the line. The others show there
+       when their point is chosen, and screen readers read them all. */
     .vb-point-text {
         position: absolute;
         top: calc(100% + 0.625rem);
+        left: var(--at);
         width: max-content;
         font-size: var(--vb-caption);
+        transform: translateX(calc(var(--at) * -1));
     }
 
     li:not(:first-child, :last-child) .vb-point-text {
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
         clip-path: inset(50%);
+    }
+}
+
+/* Every table. The box around it scrolls, so a wide table is never cut off. */
+.custom-md .vb-table {
+    .vb-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--vb-line);
+        border-radius: var(--vb-radius);
+    }
+
+    table {
+        margin: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: var(--vb-body);
+        line-height: 1.55;
+    }
+
+    tr {
+        --vb-row: var(--card-bg);
+        background: var(--vb-row);
+    }
+
+    thead tr {
+        --vb-row: var(--vb-color-tint);
+    }
+
+    th, td {
+        padding: var(--vb-padding);
+        border: 0;
+        vertical-align: top;
+    }
+
+    th {
+        color: var(--vb-ink);
+        font-weight: 700;
+        vertical-align: bottom;
+    }
+
+    tbody td {
+        border-top: 1px solid var(--vb-line);
+    }
+
+    td:first-child {
+        color: var(--vb-ink);
+    }
+
+    .vb-number {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    [data-pin] :is(th, td):first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--vb-row);
+    }
+
+    /* Made by src/scripts/table-sort.ts */
+    th button {
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        text-align: inherit;
+
+        &:after {
+            content: "↕";
+            margin-left: 0.375rem;
+            opacity: 0.45;
+        }
+    }
+
+    [aria-sort] button:after {
+        opacity: 1;
+    }
+
+    [aria-sort="ascending"] button:after {
+        content: "↑";
+    }
+
+    [aria-sort="descending"] button:after {
+        content: "↓";
+    }
+}
+
+/* What the theme brings, in the same colors and corners. Their markup and icons are
+   the theme's: src/styles/markdown-extend.styl. */
+.custom-md blockquote.admonition {
+    --admonitions-color-note: var(--vb-color-accent);
+    --admonitions-color-tip: var(--vb-color-accent);
+    --admonitions-color-important: var(--vb-color-accent);
+    --admonitions-color-warning: var(--vb-color-accent);
+    --admonitions-color-caution: var(--vb-color-accent);
+    margin: var(--vb-space) 0;
+    padding: var(--vb-padding);
+    border: 0;
+    border-radius: var(--vb-radius);
+    background: var(--vb-color-tint);
+
+    &.admonition:before {
+        top: 0.875rem;
+        bottom: 0.875rem;
+        left: 0.625rem;
+        height: auto;
+        background: var(--vb-color-mark);
+    }
+
+    .bdm-title {
+        margin-bottom: 0.25rem;
+    }
+
+    .bdm-title + * {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.custom-md a.card-github {
+    margin: var(--vb-space) 0;
+    padding: var(--vb-padding);
+    border-radius: var(--vb-radius);
+    background: var(--vb-color-tint);
+
+    &:is(:hover, :focus-visible) {
+        background: color-mix(in oklab, var(--vb-color-mark) 9%, var(--vb-color-tint));
+        translate: 0 -2px;
+    }
+}
+
+/* Inside a card the corners follow those of the card. */
+.custom-md .vb .expressive-code {
+    --ec-brdRad: calc(var(--vb-radius) / 2);
+}
+
+.custom-md .copy-btn:focus-visible {
+    opacity: 1;
+}
+
+/* A touch screen has no hover that could bring the button, so it stays, and the
+   first line ends before it. */
+@media (hover: none) {
+    .custom-md .copy-btn {
+        opacity: 0.8;
+    }
+
+    .custom-md .frame:is(.has-title, .is-terminal) .copy-btn {
+        top: 0.25rem;
+        height: 1.75rem;
+        width: 1.75rem;
+    }
+
+    .custom-md .frame:not(.has-title, .is-terminal) .ec-line:first-child .code {
+        padding-inline-end: 3rem;
+    }
+}
+
+/* What stands out under the pointer, a finger or the keyboard. Every value can be
+   read without this, but for the points of a trend, which take the focus by
+   themselves. src/scripts/block-motion.ts lets a tap reach the other items. */
+.custom-md .vb[data-hover] {
+    .vb-grid > li, .vb-row, .vb-table :is(tr, td), .vb-steps li:before, .vb-track, .vb-part, .vb-swatch, .vb-dot {
+        transition: calc(var(--vb-duration) / 4) ease-out;
+        transition-property: background-color, color, opacity, scale, translate;
+    }
+
+    :is(li, tr):focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    li:focus-visible {
+        outline: 2px solid var(--vb-color-mark);
+        outline-offset: 2px;
+        border-radius: var(--vb-bar-radius);
+    }
+
+    .vb-grid > li:is(:hover, :focus-within) {
+        background: color-mix(in oklab, var(--vb-color-mark) 9%, var(--vb-color-tint));
+        translate: 0 -2px;
+    }
+
+    .vb-row:is(:hover, :focus-within) {
+        background: var(--vb-color-tint);
+    }
+
+    &.vb-table tbody tr:is(:hover, :focus-within) {
+        --vb-row: var(--vb-color-tint);
+    }
+
+    /* The others step back; their words keep their contrast */
+    :is(ul, ol):has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) :is(.vb-track, .vb-part, .vb-swatch) {
+        opacity: 0.35;
+    }
+
+    &.vb-steps li:is(:hover, :focus-within):before {
+        background: var(--vb-color-accent);
+        color: var(--card-bg);
+    }
+
+    &.vb-trend li:is(:hover, :focus-within) {
+        &:before {
+            opacity: 0.4;
+        }
+
+        .vb-dot {
+            scale: 1.5;
+        }
+
+        .vb-point-text {
+            clip-path: none;
+        }
+    }
+
+    /* The value of the chosen point takes the place of the first and the last */
+    &.vb-trend ol:has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) .vb-point-text {
+        opacity: 0;
+    }
+}
+
+/* Drawn once, when it comes into view. src/scripts/block-motion.ts sets data-enter
+   to "waiting" on blocks below the screen, so without it nothing is ever hidden. */
+.custom-md .vb[data-enter] {
+    .vb-fill, .vb-part, .vb-area svg, .vb-dot, .vb-range, .vb-note {
+        transition: var(--vb-duration) cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-property: transform, clip-path, opacity, scale;
+    }
+
+    .vb-fill {
+        transform-origin: left;
+    }
+
+    &.vb-funnel .vb-fill {
+        transform-origin: center;
+    }
+}
+
+@media screen {
+    .custom-md .vb[data-enter="waiting"] {
+        .vb-fill {
+            transform: scaleX(0);
+        }
+
+        .vb-part {
+            clip-path: inset(0 100% 0 0);
+        }
+
+        .vb-area svg {
+            clip-path: inset(-10% 100% -10% 0);
+        }
+
+        .vb-dot, .vb-range, .vb-note {
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .custom-md .vb *, .custom-md .vb *:before {
+        transition: none !important;
     }
 }
 

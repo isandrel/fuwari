@@ -71,7 +71,9 @@ function findBrokenText(page: Page) {
 				box !== post;
 				box = box.parentElement as Element
 			) {
-				const { overflowX, display } = getComputedStyle(box);
+				const { overflowX, display, clipPath } = getComputedStyle(box);
+				// Shown when the reader chooses its point.
+				if (clipPath.startsWith("inset(50%")) limit.hidden = true;
 				if (display.startsWith("inline") && display !== "inline-block")
 					continue;
 				if (overflowX === "auto" || overflowX === "scroll") {
@@ -153,7 +155,7 @@ const drawn = '.mermaid[data-live="drawn"] > svg';
 function weakestContrast(page: Page) {
 	return page
 		.locator(
-			".markdown-content a:not(.no-styling, .anchor), .vb :is(.vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
+			".markdown-content a:not(.no-styling, .anchor), .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
 		)
 		.evaluateAll((texts) => {
 			const context = Object.assign(document.createElement("canvas"), {

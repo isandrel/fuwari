@@ -21,7 +21,6 @@ import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-cop
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
-import { rehypeTableScroll } from "./src/plugins/rehype-table-scroll.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
@@ -83,12 +82,12 @@ export default defineConfig({
 			},
 			styleOverrides: {
 				codeBackground: "var(--codeblock-bg)",
-				borderRadius: "0.75rem",
+				borderRadius: design.code.radius,
 				borderColor: "none",
-				codeFontSize: "0.875rem",
+				codeFontSize: design.code["font-size"],
 				codeFontFamily:
 					"'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-				codeLineHeight: "1.5rem",
+				codeLineHeight: design.code["line-height"],
 				frames: {
 					editorBackground: "var(--codeblock-bg)",
 					terminalBackground: "var(--codeblock-bg)",
@@ -101,9 +100,9 @@ export default defineConfig({
 					terminalTitlebarBorderBottomColor: "none",
 				},
 				textMarkers: {
-					delHue: 0,
-					insHue: 180,
-					markHue: 250,
+					delHue: design.code.marks.del,
+					insHue: design.code.marks.ins,
+					markHue: design.code.marks.mark,
 				},
 			},
 			frames: {
@@ -159,7 +158,6 @@ export default defineConfig({
 					},
 				},
 			],
-			rehypeTableScroll,
 			[
 				rehypeAutolinkHeadings,
 				{

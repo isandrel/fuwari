@@ -5,7 +5,7 @@ import type { RenderOptions } from "pele";
 import { parse } from "smol-toml";
 import type { VFile } from "vfile";
 import { blocks } from "./blocks";
-import { sizes } from "./define";
+import { motion, sizes } from "./define";
 
 const share = z.number().min(0).max(1);
 const strength = z.tuple([share, z.number().min(0)]);
@@ -28,17 +28,26 @@ export const blockOptions = Object.fromEntries(
 	Object.entries(blocks).map(([name, { options }]) => [
 		name,
 		sizes
+			.merge(motion)
 			.partial()
 			.extend({ tones: z.array(z.string()).min(1), ...options })
 			.strict(),
 	]),
 );
 
+/** What the theme brings and a post may set again. */
+const element = sizes.partial().extend({ tones: z.array(z.string()).min(1) });
+const admonition = element
+	.partial({ tones: true })
+	.extend({ types: z.record(z.string()) })
+	.strict();
+
 const schema = z
 	.object({
 		tones: z.record(tone),
 		colors: z.object({ light: colors, dark: colors }).strict(),
 		sizes,
+		motion,
 		diagram: z
 			.object({
 				space: z.string(),
@@ -49,6 +58,18 @@ const schema = z
 				"wrapping-width": z.number().positive(),
 				"node-spacing": z.number().positive(),
 				shapes: z.record(z.string()),
+			})
+			.strict(),
+		admonition,
+		github: element.strict(),
+		code: z
+			.object({
+				radius: z.string(),
+				"font-size": z.string(),
+				"line-height": z.string(),
+				marks: z
+					.object({ del: z.number(), ins: z.number(), mark: z.number() })
+					.strict(),
 			})
 			.strict(),
 		...blockOptions,
@@ -116,8 +137,10 @@ export function readDesign(layers: Layer[]): Design {
 		);
 	};
 	const design = { ...data, layers };
-	for (const name of Object.keys(blocks))
-		checkTones(sectionOf(design, name).tones, name, "tones");
+	for (const name of [...Object.keys(blocks), "github", "admonition"])
+		checkTones(sectionOf(design, name).tones ?? [], name, "tones");
+	for (const [type, name] of Object.entries(data.admonition.types))
+		checkTones([name], "admonition", "types", type);
 	for (const [shape, name] of Object.entries(data.diagram.shapes))
 		checkTones([name], "diagram", "shapes", shape);
 	return design;
@@ -155,10 +178,10 @@ export function readFrontMatter(place: string, file: VFile): Layer {
 	const from = `${place}, design in the front matter`;
 	const values: unknown = file.data.astro?.frontmatter?.design ?? {};
 	if (!isTable(values)) throw new Error(`${from}: must hold sections`);
-	const shared = ["tones", "colors"].find((name) => name in values);
+	const shared = ["tones", "colors", "code"].find((name) => name in values);
 	if (shared)
 		throw new Error(
-			`${from}: ${shared} are for the whole site, in config/site`,
+			`${from}: ${shared}: only for the whole site, in config/site`,
 		);
 	return { from, values };
 }
@@ -166,10 +189,14 @@ export function readFrontMatter(place: string, file: VFile): Layer {
 /** The options of one block after the post has its say, and the CSS for what it changes. */
 export function resolveBlock(design: Design, name: string, ...post: Layer[]) {
 	const changed = readDesign([...design.layers, ...post]);
-	const options = sectionOf(changed, name);
+	const options: Design["motion"] & BlockOptions = {
+		...changed.motion,
+		...sectionOf(changed, name),
+	};
+	const before = { ...design.motion, ...sectionOf(design, name) };
 	const style = [
-		declareSizes({ tones: [], ...changed.sizes }, design.sizes),
-		declareSizes(options, sectionOf(design, name)),
+		declareSizes(changed.sizes, design.sizes),
+		declareSizes(options, before),
 	];
 	return { options, style: style.filter(Boolean).join(";") };
 }
@@ -182,25 +209,29 @@ const declare = (values: Record<string, unknown>) =>
 const sectionOf = (design: Design, name: string) =>
 	(design as unknown as Record<string, BlockOptions>)[name];
 
-/** The sizes among these options as CSS variables, without those already set to the same. */
-const declareSizes = (options: BlockOptions, set: Partial<BlockOptions> = {}) =>
+const cssKeys = [...Object.keys(sizes.shape), "duration"];
+
+/** The CSS values among these options as variables, without those already set to the same. */
+const declareSizes = (options: Values, set: Values = {}) =>
 	declare(
 		Object.fromEntries(
 			Object.entries(options).filter(
-				([key, value]) => key in sizes.shape && value !== set[key],
+				([key, value]) => cssKeys.includes(key) && value !== set[key],
 			),
 		),
 	);
 
 /** The variables that src/styles/visual-blocks.css is written with. */
 export function designToCss(design: Design): string {
-	const { tones, colors, sizes, diagram } = design;
+	const { tones, colors, sizes, motion, diagram } = design;
 	const { shapes, ...box } = diagram;
 	const rules = [
-		`:root{${declare({ ...colors.light, ...sizes })}}`,
+		`:root{${declare({ ...colors.light, ...sizes, duration: motion.duration })}}`,
 		...Object.keys(blocks).map(
 			(name) => `.vb-${name}{${declareSizes(sectionOf(design, name))}}`,
 		),
+		`.card-github{${declareSizes(design.github)}}`,
+		`.admonition{${declareSizes(design.admonition)}}`,
 		`:root.dark{${declare(colors.dark)}}`,
 		`.mermaid{${declare({ space: box.space, padding: box.padding, radius: box.radius, "box-radius": box["box-radius"] })}}`,
 	];
