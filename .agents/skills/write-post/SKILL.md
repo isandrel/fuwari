@@ -80,6 +80,31 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
 
+### When no block fits
+
+Go through the table above for every post, before you force content into the nearest block or fall back to prose. Then one of these is true:
+
+- A block fits. Use it, and change its look with its own keys.
+- A block almost fits. Give it the missing key or column for every post, not a special case for this one.
+- A new block is needed. Two posts could use it, and it shows something that the others cannot.
+
+A change to a block is its own pull request, merged before the post: generic, with every value in `config/default/`, overrides in `config/site/`, the front matter and `{}`, an example in `src/content/posts/visual-blocks.md`, tests in `e2e/`, and its rows in `docs/visual-blocks.md` and the table above. `docs/visual-blocks.md` ("Add or remove a block") has the steps. When other posts are being written at the same time, first ask whether someone is already building it.
+
+### Give the reader something to use
+
+Where the topic allows it, a post holds one or two short prompts, or a checklist, that the reader can copy and use right away. Leave them out where they would be forced: an opinion on a study may need none.
+
+- Write them in our own words, for the reader's own project: name the goal, the limits, and what a finished answer looks like. Mark a part to fill in with `<angle brackets>`.
+- Run each one before publishing, as it stands in the post, and say in the report on what and with what result. Change the text and run it again when the result is not what the post says. A prompt that was not run does not go in.
+- Put it where the reader needs it, with a sentence before it on when to use it. Up to about 15 lines; a longer one is usually two prompts.
+- Use a fence, which wraps on a phone and has a copy button. The title says what it is:
+
+  ````markdown
+  ```text title="Prompt: find the stale rules" showLineNumbers=false
+  Read AGENTS.md. For each rule, name the file that proves it is still true.
+  ```
+  ````
+
 ### Sources and other posts
 
 1. Link the source on the words that name it or its finding, at the first place that rests on it: `[a study of 24 tasks](https://…)`. The sentence must make sense without opening the link. Link it again only where a reader would ask for it again.
@@ -111,8 +136,14 @@ Other Markdown extras, each with a full example in this repository:
 ## 4. Check
 
 1. Read it in `bun run dev` at phone, tablet and desktop width, light and dark: visual blocks, diagrams, tables, long code lines, links, cover. `e2e/views.spec.ts` checks every published post on an iPhone, an iPad, an Android phone and a desktop, and keeps pictures of the whole page: look at them.
-2. Go through both lists in [references/editorial.md](references/editorial.md): "Before publishing" and "Confidentiality check".
-3. Set `draft: false`, then run `bun run check`, `bun run build` and `bun run test:e2e`. A draft is left out of the build, so a build with `draft: true` proves nothing about the post.
+2. Read it once more as a reader, from the title to the end, on a phone-sized screen, before anyone else sees it:
+   - Cut what says the same thing twice, in the text or beside a visual. Cut a sentence that the reader would not miss.
+   - Split a paragraph of more than four sentences, and a card that needs a second reading.
+   - Cover the text around each visual: its title, labels and caption must be enough to understand it.
+   - Follow every number in the text to its source, and every link to another post.
+   - Do it again after a change. Say in the report what you cut and why.
+3. Go through both lists in [references/editorial.md](references/editorial.md): "Before publishing" and "Confidentiality check".
+4. Set `draft: false`, then run `bun run check`, `bun run build` and `bun run test:e2e`. A draft is left out of the build, so a build with `draft: true` proves nothing about the post.
 
 Without a local install, push the branch and let the pull request run them.
 

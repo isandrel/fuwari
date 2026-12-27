@@ -261,6 +261,18 @@ With `mentions`, a post lists the posts that link to it. Nothing is written for 
 
 The files are `references.ts` (the list), `links.ts` (numbers, checks and the card) and `posts.ts` (titles, and who links to whom) in `src/plugins/visual-blocks`, `src/scripts/link-cards.ts` and `src/components/PostMentions.astro`.
 
+## Prompts to copy
+
+A `text` fence is enough, also for a longer prompt: lines wrap to the width of the screen, and the copy button returns them as they were written.
+
+````markdown
+```text title="Prompt" showLineNumbers=false
+Read AGENTS.md. For each rule, name the file that proves it is still true.
+```
+````
+
+`collapse={8-20}` folds lines of a very long one. Corners and size of text are in `config/default/elements/code.toml`.
+
 ## Diagrams
 
 A `mermaid` fence becomes a diagram in the same palette:

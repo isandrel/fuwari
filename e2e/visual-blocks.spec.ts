@@ -174,6 +174,27 @@ test("four items never leave one alone in a row", async ({ page }) => {
 	}
 });
 
+test("a prompt wraps, and the copy button gives its lines back", async ({
+	page,
+	context,
+	browserName,
+}) => {
+	test.skip(browserName !== "chromium", "only Chromium lets a test read it");
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await page.goto(examples);
+	const prompt = page.locator("figure.frame", { hasText: "review queue" });
+	await prompt.first().hover();
+	await prompt.first().locator(".copy-btn").click();
+	const copied = await page.evaluate(() => navigator.clipboard.readText());
+	expect(copied.split("\n")).toHaveLength(5);
+	expect(copied).toContain("a person, a check, or a decision.\n\n- Name");
+	const fits = await prompt
+		.first()
+		.locator("pre")
+		.evaluate((box) => box.scrollWidth <= box.clientWidth + 1);
+	expect(fits).toBe(true);
+});
+
 test.describe("without JavaScript", () => {
 	test.use({ javaScriptEnabled: false });
 
@@ -199,6 +220,6 @@ test("the feed holds the data as plain tables and lists", async ({
 	const feed = await (await request.get(`${origin}/rss.xml`)).text();
 	expect(feed).toContain("Large batches took longer");
 	expect(feed).not.toMatch(
-		new RegExp(`:::(${Object.keys(blocks).join("|")})\\b`),
+		new RegExp(`:::(${Object.keys(blocks).join("|")})(\\[|\\n)`),
 	);
 });

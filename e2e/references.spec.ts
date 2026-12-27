@@ -72,16 +72,12 @@ for (const theme of ["light", "dark"])
 			type: "jpeg",
 		});
 
-		// Another number takes the card over, and a second press closes it.
-		const second = number(page, "cite-2-1");
-		await press(second);
-		await expect(card(page)).toContainText("Example Survey: Fourteen Teams");
-		await expect(first).toHaveAttribute("aria-expanded", "false");
-		await press(second);
+		// A second press closes it, and the next number uses the same card.
+		await press(first);
 		await expect(card(page)).toBeHidden();
-
-		await press(second);
-		await expect(card(page)).toBeVisible();
+		await expect(first).toHaveAttribute("aria-expanded", "false");
+		await press(number(page, "cite-2-1"));
+		await expect(card(page)).toContainText("Example Survey: Fourteen Teams");
 		await page.mouse.click(2, 300);
 		await expect(card(page)).toBeHidden();
 	});

@@ -553,6 +553,24 @@ Most of the waiting came from [handovers](https://example.com/study).
 :::
 ````
 
+## Prompts to copy
+
+A prompt or a checklist for the reader goes in a `text` fence with a title and without line numbers. Long lines wrap, also on a phone, and the copy button gives them back as they were written:
+
+```text title="Prompt" showLineNumbers=false
+Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+
+- Name the item and the day it was opened.
+- Do not change or close anything.
+- If you cannot tell, write "unknown" and what you would need to see.
+```
+
+````markdown
+```text title="Prompt" showLineNumbers=false
+Read the last ten items in our review queue. For each one, say in one line what it waits for: a person, a check, or a decision.
+```
+````
+
 ## Links between posts
 
 A link to another post is written with its address, as in [the example of code blocks](/posts/expressive-code/). A pointer or the Tab key shows its title, description and date. A link to a section of the same post is written with `#`, as in [Tables and notes](#tables-and-notes). A post, a draft or a section that is not there stops the build.
