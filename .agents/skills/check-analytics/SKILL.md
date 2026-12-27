@@ -24,7 +24,7 @@ reader's browser on the blog
 bun run check:analytics
 ```
 
-It reads the live site and adds no visit. If the machine cannot reach the site, start the deploy workflow by hand, or open `/public-stats` on the Worker and the blog in a browser.
+It reads the live site and adds no visit. The deploy workflow runs it after every deploy. From CI and other data centers, Cloudflare answers some requests with its bot page. The script then names what it could not check: look at those on the blog in an ordinary browser, and never try to get past the bot page.
 
 `/public-stats` opened directly sends no origin, so it can show numbers while the blog itself is refused. Always check from the blog's own page too.
 
@@ -37,7 +37,7 @@ It reads the live site and adds no visit. If the machine cannot reach the site, 
 | Numbers show but never rise | `/api/send` is refused, `data-domains` is not the blog's host, or the visitor is not counted | See below |
 | One post shows dashes | Its slug has characters that `POST_PATH_PATTERN` in the Worker refuses | Rename the slug before publishing, or widen the pattern |
 
-A visit may be missing on purpose: Umami skips automated browsers, ad blockers can stop the script, and `umami.disabled` in local storage turns it off. Test with an ordinary browser.
+A visit may be missing on purpose: Umami skips automated browsers, ad blockers can stop the script, and `umami.disabled` in local storage turns it off. Test with an ordinary browser: open one page, wait 5 minutes, reload, and expect one more page view.
 
 Visits that were refused while something was broken cannot be recovered. Say from which day the numbers are incomplete.
 
