@@ -845,12 +845,12 @@
     text-wrap: pretty;
 }
 
-/* A part of a prompt that the reader fills in. Code stands on a dark panel in both modes. */
+/* A part of a prompt that the reader fills in */
 .custom-md .prompt-blank {
     padding: 0.0625rem 0.25rem;
     border-radius: 0.25rem;
-    background: oklch(0.36 0.06 var(--vb-hue));
-    color: oklch(0.88 0.09 var(--vb-hue));
+    background: oklch(var(--vb-code-mark-is) var(--vb-hue));
+    color: oklch(var(--vb-code-word-is) var(--vb-hue));
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 }
@@ -1157,6 +1157,11 @@
 /* Inside a card the corners follow those of the card. */
 .custom-md .vb .expressive-code {
     --ec-brdRad: calc(var(--vb-radius) / 2);
+
+    /* Code stands out from the color of the card */
+    .frame {
+        --code-background: var(--card-bg);
+    }
 }
 
 .custom-md .copy-btn:focus-visible {

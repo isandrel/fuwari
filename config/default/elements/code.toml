@@ -8,8 +8,73 @@ line-height = "1.5rem"
 [prompt]
 tone = "amber"  # <a part to fill in>
 
+# How light each part is, and how much color it has: [lightness, chroma].
+# The hue is the theme color, or the tone of the word. The pairs that hold text stay
+# above a contrast of 4.5 with any theme color; e2e/code.spec.ts measures them.
+[light]
+surface = [0.97, 0.014]     # behind the code
+bar = [0.935, 0.03]         # title, closed lines, badge, copy button
+edge = [0.88, 0.04]         # outline, and the line beside the numbers
+text = [0.32, 0.04]
+quiet = [0.49, 0.035]       # comments, line numbers, badge
+word = [0.46, 0.14]         # words with a tone, from [syntax]
+mark = [0.925, 0.045]       # behind marked lines and words
+mark-edge = [0.5, 0.14]     # their outline, + and -
+
+[dark]
+surface = [0.27, 0.028]
+bar = [0.32, 0.036]
+edge = [0.38, 0.042]
+text = [0.92, 0.015]
+quiet = [0.77, 0.035]
+word = [0.83, 0.095]
+mark = [0.37, 0.06]
+mark-edge = [0.75, 0.1]
+
 # Marked lines: degrees of the color wheel, not from the theme color
 [marks]
 del = 0
 ins = 180
 mark = 250
+
+# Kinds of word. Each takes a tone from theme/tones.toml, or none to stay quiet.
+# scopes: names from the grammars, https://macromates.com/manual/en/language_grammars
+# The longer name wins, so "string.regexp" can differ from "string". style: italic or bold.
+# config/site can change a kind here or add one.
+[syntax.comment]
+scopes = ["comment", "punctuation.definition.comment"]
+style = "italic"
+
+[syntax.keyword]
+tone = "violet"
+scopes = ["keyword", "storage", "markup.changed"]
+
+[syntax.string]
+tone = "cyan"
+scopes = ["string", "punctuation.definition.string", "markup.inserted", "markup.inline.raw"]
+
+[syntax.number]
+tone = "amber"
+scopes = ["constant", "variable.language", "support.constant"]
+
+[syntax.function]
+tone = "blue"
+scopes = ["entity.name", "support.function", "markup.underline.link"]
+
+[syntax.property]
+tone = "rose"
+scopes = ["entity.name.tag", "entity.other.attribute-name", "support.type.property-name", "meta.property-name", "markup.deleted"]
+
+[syntax.heading]
+tone = "blue"
+scopes = ["markup.heading"]
+style = "bold"
+
+# Colored output of a command, from ```ansi: degrees of the color wheel
+[terminal]
+red = 25
+green = 150
+yellow = 85
+blue = 255
+magenta = 325
+cyan = 205

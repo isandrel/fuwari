@@ -16,15 +16,16 @@ import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
-import { expressiveCodeConfig, siteConfig } from "./src/config.ts";
-import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
-import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
-import { pluginPrompt } from "./src/plugins/expressive-code/prompt.ts";
+import { siteConfig } from "./src/config.ts";
 import {
 	EmbedComponent,
 	loadEmbeds,
 	remarkEmbeds,
 } from "./src/plugins/embeds.ts";
+import { codeStyle, codeTheme } from "./src/plugins/expressive-code/colors.ts";
+import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
+import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
+import { pluginPrompt } from "./src/plugins/expressive-code/prompt.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
@@ -32,11 +33,11 @@ import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { loadDesign } from "./src/plugins/visual-blocks/design.ts";
-import { rehypeLinks } from "./src/plugins/visual-blocks/links.ts";
 import {
 	remarkBlockOptions,
 	visualBlocks,
 } from "./src/plugins/visual-blocks/index.ts";
+import { rehypeLinks } from "./src/plugins/visual-blocks/links.ts";
 
 const design = loadDesign();
 const embeds = loadEmbeds();
@@ -73,7 +74,9 @@ export default defineConfig({
 			},
 		}),
 		expressiveCode({
-			themes: [expressiveCodeConfig.theme, expressiveCodeConfig.theme],
+			themes: [codeTheme(design.code)],
+			// Its colors are variables, which it cannot measure. e2e/code.spec.ts does.
+			minSyntaxHighlightingColorContrast: 0,
 			plugins: [
 				pluginCollapsibleSections(),
 				pluginLineNumbers(),
@@ -92,29 +95,9 @@ export default defineConfig({
 				},
 			},
 			styleOverrides: {
-				codeBackground: "var(--codeblock-bg)",
-				borderRadius: design.code.radius,
-				borderColor: "none",
-				codeFontSize: design.code["font-size"],
+				...codeStyle(design.code),
 				codeFontFamily:
 					"'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-				codeLineHeight: design.code["line-height"],
-				frames: {
-					editorBackground: "var(--codeblock-bg)",
-					terminalBackground: "var(--codeblock-bg)",
-					terminalTitlebarBackground: "var(--codeblock-topbar-bg)",
-					editorTabBarBackground: "var(--codeblock-topbar-bg)",
-					editorActiveTabBackground: "none",
-					editorActiveTabIndicatorBottomColor: "var(--primary)",
-					editorActiveTabIndicatorTopColor: "none",
-					editorTabBarBorderBottomColor: "var(--codeblock-topbar-bg)",
-					terminalTitlebarBorderBottomColor: "none",
-				},
-				textMarkers: {
-					delHue: design.code.marks.del,
-					insHue: design.code.marks.ins,
-					markHue: design.code.marks.mark,
-				},
 			},
 			frames: {
 				showCopyToClipboardButton: false,

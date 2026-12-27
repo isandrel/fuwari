@@ -98,10 +98,6 @@ export type BlogPostData = {
 	nextSlug?: string;
 };
 
-export type ExpressiveCodeConfig = {
-	theme: string;
-};
-
 export type UmamiConfig = {
 	enable: boolean;
 	baseUrl: string;

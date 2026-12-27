@@ -265,6 +265,28 @@ test("a post knows the posts that link to it", async () => {
 	expect(found.map(({ address }) => address)).toEqual(["/posts/one/"]);
 });
 
+test("code takes its colors from the config", () => {
+	const css = (code: Record<string, unknown>) =>
+		designToCss(withSite({ code }));
+	expect(css({})).toContain(
+		"--vb-code-syntax-string:oklch(var(--vb-code-word-is) calc(var(--hue) + -35))",
+	);
+	expect(
+		css({ syntax: { string: { tone: "rose" } }, dark: { surface: [0.2, 0] } }),
+	).toMatch(
+		/syntax-string:[^;]*\+ 110\)[\s\S]*:root\.dark\{--vb-code-surface-is:0\.2 0;/,
+	);
+	expect(css({ syntax: { name: { scopes: ["variable"] } } })).toContain(
+		"--vb-code-syntax-name:",
+	);
+	expect(() => css({ syntax: { string: { tone: "teal" } } })).toThrow(
+		'code.syntax.string.tone: no tone is called "teal"',
+	);
+	expect(() => css({ light: { surface: [97, 0] } })).toThrow(
+		"config/site/x.toml: code.light.surface.0",
+	);
+});
+
 test("a kind of post holds the blocks that belong to it", async () => {
 	const claim = ":::claim\nOne thing.\n:::";
 	const references = ":::references\n- [A](https://a.example)\n:::";
