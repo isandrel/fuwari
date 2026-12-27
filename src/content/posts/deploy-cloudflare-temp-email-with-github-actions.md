@@ -1,6 +1,7 @@
 ---
 title: "Deploy Cloudflare Temp Email with GitHub Actions"
 published: 2026-09-19
+updated: 2026-12-27
 description: "Deploy cloudflare_temp_email on Cloudflare Workers with Wrangler, GitHub Actions, D1, and Email Routing."
 image: ""
 tags: [Cloudflare, Bun, Wrangler, GitHub Actions, Email Routing, D1]
@@ -1109,7 +1110,12 @@ gh api --method PUT "repos/${REPOSITORY}/actions/permissions/workflow" \
   -F can_approve_pull_request_reviews=false
 ```
 
-This setting is repository-wide. Review every enabled workflow first, then enable
+`GITHUB_TOKEN` cannot merge upstream changes to `.github/workflows`. If a sync stops
+for that reason, use **Sync fork** by hand, or add a secret named
+`UPSTREAM_SYNC_TOKEN`: a fine-grained token for this fork only, with read and write
+access to **Contents** and **Workflows**.
+
+The setting above is repository-wide. Review every enabled workflow first, then enable
 the sync and backend workflows:
 
 ```bash
@@ -1301,3 +1307,5 @@ Confirm that no old provider MX records remain, then inspect the Worker error ta
 - [Wrangler installation](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
 - [Wrangler login, keyring, and logout](https://developers.cloudflare.com/workers/wrangler/commands/general/)
 - [mise Bun support](https://mise.jdx.dev/lang/bun.html)
+
+*Updated on December 27, 2026: added the token for upstream syncs that change workflow files.*
