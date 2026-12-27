@@ -52,7 +52,7 @@ function hiddenLines(file: VFile): number {
 	return lines(readFileSync(file.path, "utf8")) - lines(String(file.value));
 }
 
-/** A post of a kind opens with its block, after a short intro at most, and holds none that belongs elsewhere. */
+/** A post of a kind opens with its block, if it has one, and holds none that belongs elsewhere. */
 function checkKind(tree: Root, file: VFile, name: string, design: Design) {
 	const chosen: unknown = file.data.astro?.frontmatter?.kind;
 	if (chosen === undefined) return;
@@ -65,17 +65,12 @@ function checkKind(tree: Root, file: VFile, name: string, design: Design) {
 	} catch (error) {
 		return fail((error as Error).message);
 	}
-	const nodes = tree.children.filter(({ type }) => type !== "html");
-	const start = nodes.findIndex(({ type }) => type !== "paragraph");
-	const first = nodes[start];
+	const first = tree.children.find(({ type }) => type !== "html");
 	if (
-		start > kind.intro ||
-		first?.type !== "containerDirective" ||
-		first.name !== kind.opens
+		kind.opens &&
+		(first?.type !== "containerDirective" || first.name !== kind.opens)
 	)
-		fail(
-			`"${kind.name}" opens with :::${kind.opens}${kind.intro > 0 ? `, after ${kind.intro} paragraph(s) at most` : ""}`,
-		);
+		fail(`"${kind.name}" opens with :::${kind.opens}`);
 	visit(tree, "containerDirective", (node: ContainerDirective) => {
 		if (kind.without.includes(node.name))
 			fail(`"${kind.name}" goes without :::${node.name}`);

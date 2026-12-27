@@ -1,6 +1,6 @@
 # The kinds of post. `kind` in the front matter chooses one; a post without it has none.
 # icon: a name from https://icon-sets.iconify.design/material-symbols/
-# opens: the block at the top. intro: how many paragraphs may stand before it.
+# opens: the block at the very top, for a kind that needs one.
 # without: blocks that do not belong in it.
 
 # Notes on one text or a few
@@ -8,8 +8,6 @@
 label = "Reading notes"
 icon = "menu-book-outline-rounded"
 tone = "blue"
-opens = "read"
-intro = 1
 without = ["claim"]
 
 # A view of my own that I argue for, with few sources, linked where they are used
@@ -18,5 +16,4 @@ label = "My take"
 icon = "lightbulb-outline-rounded"
 tone = "amber"
 opens = "claim"
-intro = 0
-without = ["read", "references"]
+without = ["references"]
