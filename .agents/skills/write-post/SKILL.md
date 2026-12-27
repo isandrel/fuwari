@@ -84,7 +84,7 @@ A post needs no opinion. A clear explanation is enough reason to publish.
 
 **Reading notes (`kind: reading`)**
 
-1. `:::read` says what was read: title, author, date, link, and their point in one or two sentences. Everything in this card is theirs.
+1. One paragraph of one or two sentences may come first and say what the post covers. Then `:::read` says what was read: title, author, date, link, and their point in one or two sentences. Everything in this card is theirs.
 2. `:::takeaways[My reading]` says what the owner makes of it. When the owner has given no view, write `:::takeaways[In short]` with what the source shows.
 3. The rest explains the source: what it shows, what it does not show, and what a reader can do with it.
 4. `:::references` at the end.
