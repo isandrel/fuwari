@@ -1,0 +1,5 @@
+# Two things, row by row: :::compare[Title]
+tones = ["blue", "amber"]  # one for each column
+name = "1.0625rem"
+figure = "1.875rem"        # text: the values of the first row
+padding = "1rem 1.125rem"

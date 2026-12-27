@@ -1,0 +1,7 @@
+# Things side by side: :::cards[Title]
+tones = ["blue", "amber", "violet", "rose"]
+name = "1.0625rem"
+padding = "1rem 1.125rem"
+min-width = "13rem"
+code-min-width = "18rem"  # when a card holds code
+columns = 0

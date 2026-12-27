@@ -84,6 +84,8 @@ export function GithubCardComponent(properties, children) {
 			href: `https://github.com/${repo}`,
 			target: "_blank",
 			repo,
+			dataTone: properties.dataTone,
+			style: properties.style,
 		},
 		[
 			nTitle,

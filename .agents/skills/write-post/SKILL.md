@@ -60,7 +60,9 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 | Amounts to compare, with a range if known | `:::bars[Title]` | `\| Tokens \| +77% \| 60% \| 96% \|` |
 | The parts of one whole, up to four | `:::split[Title]` | `\| Still open \| 57% \| A note \|` |
 | How many are left after each step | `:::funnel[Title]` | `\| Read the comment \| 1,300 \|` |
-| Two to four things side by side, or code before and after | `:::cards[Title]` | `- **Name** what it is` |
+| Two to four things side by side in words, or code before and after | `:::cards[Title]` | `- **Name** what it is` |
+| Two things, row by row | `:::compare[Title]` | `\| Time to merge \| 2.5 h \| 21 h \|` |
+| One value over time, with one event | `:::trend[Title]` | `\| Week 3 \| 24 h \| A limit on open items \|` |
 | A short procedure at a glance | `:::steps[Title]` | `1. **Do this** why or how` |
 | A flow with branches or a loop | a `mermaid` fence with `accTitle` and `accDescr` | |
 | Many facts about many things | an ordinary table | |
@@ -70,6 +72,11 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - Close every block with `:::`. Tables need a header row.
 - Copy each value exactly as the source gives it. All values in one block share a unit.
 - A paragraph after the table or list becomes the caption. Name the source with a link there. Say when a figure is an estimate, a correlation, or the author's own arithmetic, and what a range line stands for.
+- A block keeps its defaults unless the content asks for something else. Then change that block, not the CSS: `:::cards[Title]{tone="violet" columns=1}`, or `design:` in the front matter for the whole post. All keys: `docs/visual-blocks.md`. A value for the whole site goes in `config/site/`, never in `config/default/`.
+- Blocks move a little when they come into view and answer to the pointer, a tap and the keyboard. The text must not depend on it. To keep one still: `{enter=false hover=false}`.
+- Plain tables, notes and `::github` cards have the same look without a block. Put `:::table[Title]{sortable=true}` around a long table that readers will want to sort, and nothing around the others.
+- The blocks bring their own colors: a soft fill, with the figure or the point in the same color. Do not add a colored strip to the edge of a card, a gradient border or a glow.
+- In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
 
 Other Markdown extras, each with a full example in this repository:
@@ -98,7 +105,21 @@ Merging publishes. One post, one pull request:
 2. In the chat, send the owner the link, what changed, anything outdated or wrong you found but left alone, and an exact Chinese translation of every new sentence. Report posts that are ready at about the same time together.
 3. Merge when the checks pass and the owner has said yes to that post. The owner may also merge it. A request to write a post is not approval to publish it.
 
-After the deploy, open the live address and check that the post is on the home page, in the archive and in `/rss.xml`.
+Never open a new post's address, in a browser or with a fetch, before the "Deploy to Cloudflare Pages" run for its merge has finished. Until then the address shows the home page, and Cloudflare can keep that copy there for up to a week. After the deploy, look first with a query added, such as `?check=1`, then open the live address and check that the post is on the home page, in the archive and in `/rss.xml`.
+
+## Keep old posts true
+
+What to do depends on what the reader came for:
+
+| Post | When a fact is out of date |
+|---|---|
+| A guide or a list of tools | Correct the post itself and keep its address. Set `updated:`, and end the post with one short line in italics: what changed, and when |
+| A dated opinion or a report | Leave it as it was written. Correct only what was wrong, and say so in a line. A new view is a new post, and each links the other |
+| A post that another one replaces | Keep it, with a `:::note` at the top that links the new one |
+
+- `updated:` is for new content. Leave it alone for a typo, a new look or another layout.
+- Check each new fact at its official source on that day, and link it where it stands.
+- One post, one pull request, as above. Show the owner every new sentence with an exact Chinese translation before it is published.
 
 ## Hide or restore a post
 

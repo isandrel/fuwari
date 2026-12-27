@@ -1,0 +1,5 @@
+# How many are left after each step: :::funnel[Title]
+tones = ["blue"]
+bar = "1.25rem"
+share-digits = 2  # significant digits of the share between two steps
+share-prefix = "↓ "

@@ -1,0 +1,168 @@
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import { expect, test } from "@playwright/test";
+import rehypeComponents from "rehype-components";
+import remarkDirective from "remark-directive";
+import { parseDirectiveNode } from "../src/plugins/remark-directive-rehype.js";
+import { remarkBlockOptions, visualBlocks } from "../src/plugins/visual-blocks";
+import {
+	designToCss,
+	loadDesign,
+	readDesign,
+} from "../src/plugins/visual-blocks/design";
+
+/** Draws one block as a post would, from its Markdown. No page is opened. */
+async function write(
+	markdown: string,
+	{ design = loadDesign(), frontmatter = {}, locale = "en" } = {},
+) {
+	const processor = await createMarkdownProcessor({
+		syntaxHighlight: false,
+		remarkPlugins: [
+			remarkDirective,
+			[remarkBlockOptions, { design }],
+			parseDirectiveNode,
+		],
+		rehypePlugins: [[rehypeComponents, { components: visualBlocks(locale) }]],
+	});
+	const fileURL = new URL("file:///posts/example.md");
+	const { code } = await processor.render(markdown, { fileURL, frontmatter });
+	return code;
+}
+
+const cards = (options = "") =>
+	`:::cards${options}\n- **A** one\n- **B** two\n- **C** three\n:::`;
+const table = (name: string, ...rows: string[]) =>
+	`:::${name}\n| A | B |\n| - | - |\n${rows.map((row) => `| ${row} |`).join("\n")}\n:::`;
+/** A layer over the defaults, as from a file in config/site. */
+const withSite = (values: Record<string, unknown>) =>
+	readDesign([...loadDesign().layers, { from: "config/site/x.toml", values }]);
+
+test("a value comes from the block, the post, the site, then the defaults", async () => {
+	const tones = (html: string) =>
+		[...html.matchAll(/<li data-tone="(\w+)"/g)].map(([, tone]) => tone);
+	const design = withSite({
+		cards: { tones: ["rose"], columns: 3 },
+		sizes: { radius: "0" },
+	});
+	const frontmatter = { design: { cards: { tones: ["violet"] } } };
+
+	expect(tones(await write(cards()))).toEqual(["blue", "amber", "violet"]);
+	const site = await write(cards(), { design });
+	expect(tones(site)).toEqual(["rose", "rose", "rose"]);
+	expect(site).toContain("--vb-columns:3");
+	expect(designToCss(design)).toContain("--vb-radius:0;");
+	expect(tones(await write(cards(), { design, frontmatter }))).toEqual([
+		"violet",
+		"violet",
+		"violet",
+	]);
+	const block = await write(
+		cards('{tone="amber blue" columns=1 radius="2rem"}'),
+		{ design, frontmatter },
+	);
+	expect(tones(block)).toEqual(["amber", "blue", "amber"]);
+	expect(block).toContain("--vb-columns:1");
+	expect(block).toContain('style="--vb-radius:2rem"');
+});
+
+test("a table alone is drawn like :::table, and numbers stand on the right", async () => {
+	const rows = [
+		"| Item | Count | Size | Note |",
+		"| - | - | - | :- |",
+		"| A | 1,200 | 2.5 GB | 1 |",
+		"| B | ~80 | — | 2 |",
+	].join("\n");
+	const alone = await write(rows);
+	expect(alone).toContain('class="vb vb-table"');
+	expect(alone.match(/class="vb-number"/g)).toHaveLength(6);
+	expect(alone).not.toContain("data-sortable");
+	const block = await write(
+		`:::table[Files]{sortable=true pin=false}\n${rows}\n:::`,
+	);
+	expect(block).toContain("data-sortable");
+	expect(block).not.toContain("data-pin");
+	expect(block).toContain('<p class="vb-title">Files</p>');
+	const bars = await write(table("bars", "A | 1"));
+	expect(bars).not.toContain("vb-table");
+});
+
+test("a note takes its tone from the config or the post", async () => {
+	expect(await write(":::warning\nText\n:::")).toContain('data-tone="amber"');
+	const note = await write(':::note{tone="rose" radius="0.25rem"}\nText\n:::');
+	expect(note).toContain('data-tone="rose"');
+	expect(note).toContain("--vb-radius:0.25rem");
+	await expect(write(":::note{color=red}\nText\n:::")).rejects.toThrow(
+		"example.md:1: admonition.color: unknown key",
+	);
+	await expect(write('::github{repo="a/b" tone="red"}')).rejects.toThrow(
+		'no tone is called "red"',
+	);
+});
+
+test("each effect can be switched off", async () => {
+	expect(await write(cards())).toMatch(/data-enter="" data-hover=""/);
+	const still = await write(cards("{enter=false hover=false}"));
+	expect(still).not.toMatch(/data-enter|data-hover/);
+	const stats = (options: string) =>
+		write(`:::stats${options}\n- **5** a\n:::`);
+	expect(await stats("")).toContain("data-count");
+	expect(await stats("{count=false}")).not.toContain("data-count");
+});
+
+test("the number format follows the language", async () => {
+	const markdown = table("funnel{share-digits=1}", "A | 80", "B | 10");
+	expect(await write(markdown, { locale: "tr" })).toContain("↓ %10");
+});
+
+test("a wrong setting stops the build and says where", async () => {
+	expect(() => withSite({ cards: { colour: "red" } })).toThrow(
+		"config/site/x.toml: cards.colour: unknown key",
+	);
+	expect(() => withSite({ split: { tolerance: "2" } })).toThrow(
+		"config/site/x.toml: split.tolerance: Expected number, received string",
+	);
+	expect(() => withSite({ steps: { tones: ["green"] } })).toThrow(
+		'no tone is called "green"; there are blue, cyan, amber, violet, rose',
+	);
+	await expect(write(`Text.\n\n${cards("{colums=2}")}`)).rejects.toThrow(
+		"posts/example.md:3: cards.colums: unknown key",
+	);
+	await expect(write(cards("{columns=two}"))).rejects.toThrow(
+		"posts/example.md:1: cards.columns: Expected number",
+	);
+	await expect(
+		write(cards(), { frontmatter: { design: { cards: { tone: "red" } } } }),
+	).rejects.toThrow("posts/example.md, design in the front matter: cards.tone");
+	await expect(
+		write(cards(), { frontmatter: { design: { tones: {} } } }),
+	).rejects.toThrow("tones: only for the whole site");
+});
+
+test("wrong data stops the build with a reason", async () => {
+	for (const [markdown, problem] of [
+		[table("bars", "A | many"), "cannot read"],
+		[table("bars", "A | -5%"), "cannot read"],
+		[table("bars", "A | 5%", "B | 5 s"), "mixes units"],
+		[
+			":::bars\n| A | B | C | D |\n| - | - | - | - |\n| A | 5 | 6 | 7 |\n:::",
+			"outside its range",
+		],
+		[table("split", "A | 50%", "B | 20%"), "adds up to 70%"],
+		[table('split{tone="blue"}', "A | 50%", "B | 50%"), "up to 1 parts"],
+		[table("funnel", "A | 5", "B | 6"), "goes up"],
+		[table("trend", "A | 5", "B | 6"), "at least three points"],
+		[
+			":::trend\n| A | B | C |\n| - | - | - |\n| A | 5 | x |\n| B | 6 | y |\n| C | 7 | |\n:::",
+			"holds one note",
+		],
+		[table("compare", "A | 5"), "needs 3 columns"],
+		[
+			":::compare\n| | A | |\n| - | - | - |\n| x | 5 | 6 |\n:::",
+			"a name over each",
+		],
+		[":::bars\n- A\n:::", "must start with a <table>"],
+		[":::cards\n- No bold name\n:::", "bold name"],
+		[":::takeaways\n- A\n:::", "needs a title"],
+	])
+		await expect(write(markdown), markdown).rejects.toThrow(problem);
+});

@@ -1,0 +1,6 @@
+# What moves. The file of a block can set these keys again for that block, and a
+# post for one: {enter=false hover=false}. Nothing moves for a reader who asks the
+# device for less motion.
+enter = true        # bars grow and a line draws once, when they come into view
+hover = true        # what is under the pointer, the finger or the keyboard stands out
+duration = "700ms"  # for enter; a hover takes a quarter of it

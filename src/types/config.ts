@@ -109,17 +109,3 @@ export type UmamiConfig = {
 	websiteId: string;
 	scriptUrl: string;
 };
-
-export type VisualBlocksConfig = {
-	colors: {
-		hue: number;
-		light: number;
-		dark: number;
-	}[];
-	split: {
-		tolerance: number;
-	};
-	funnel: {
-		shareDigits: number;
-	};
-};

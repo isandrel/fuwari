@@ -1,0 +1,28 @@
+# Colors, called tones. The file of each block lists the ones it takes, in order.
+#   hue: degrees from the theme color in src/config.ts, so 0 is the theme color
+#   light, dark: how light a bar is in each mode, from 0 to 1. Neighbors differ,
+#   so that color-blind readers can tell them apart
+[blue]
+hue = 0
+light = 0.55
+dark = 0.66
+
+[cyan]
+hue = -35
+light = 0.6
+dark = 0.74
+
+[amber]
+hue = 175
+light = 0.66
+dark = 0.69
+
+[violet]
+hue = 50
+light = 0.5
+dark = 0.55
+
+[rose]
+hue = 110
+light = 0.62
+dark = 0.69
