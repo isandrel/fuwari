@@ -1,0 +1,8 @@
+# Links between posts, and the card that opens over them and over the number of a source
+tones = ["blue"]
+preview = true
+delay = 150                     # milliseconds the pointer rests on a link before the card opens
+width = "20rem"
+all = "All references"          # in the card of a source
+mentions = true                 # the posts that link to this one, at its end
+mentions-title = "Mentioned in"
