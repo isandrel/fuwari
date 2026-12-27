@@ -288,6 +288,13 @@
         margin-top: 1rem;
     }
 
+    /* Four parts stay in one row when there is room, instead of three and one */
+    @container (min-width: 36rem) {
+        ul:has(> li:nth-child(4)) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
     li {
         line-height: 1.4;
 
@@ -336,8 +343,8 @@
         gap: 0.75rem;
     }
 
-    /* Code needs wider cards */
-    > ul:has(pre) {
+    /* Code needs wider cards, and four items go two by two */
+    > ul:has(pre), > ul:has(> li:nth-child(4):last-child) {
         --vb-card: 18rem;
     }
 

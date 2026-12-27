@@ -73,7 +73,7 @@ test("charts are drawn to scale", async ({ page }) => {
 		.evaluateAll((parts) =>
 			parts.map((part) => part.getBoundingClientRect().width),
 		);
-	expect(widths[0] / widths[1]).toBeCloseTo(57 / 41, 1);
+	expect(widths[0] / widths[1]).toBeCloseTo(57 / 31, 1);
 	await expect(page.locator(".vb-share")).toHaveText([
 		"↓ 13%",
 		"↓ 6%",
@@ -94,6 +94,20 @@ test("cards stack on a phone and sit side by side on wider screens", async ({
 		expect(new Set(tops).size).toBe(
 			testInfo.project.name === "phone" ? tops.length : 1,
 		);
+	}
+});
+
+test("four items never leave one alone in a row", async ({ page }) => {
+	await page.goto(examples);
+	for (const selector of [".vb-stats > ul", ".vb-split ul"]) {
+		const tops = await page
+			.locator(`${selector} > li`)
+			.evaluateAll((items) =>
+				items.map((item) => Math.round(item.getBoundingClientRect().top)),
+			);
+		expect(tops).toHaveLength(4);
+		const perRow = tops.filter((top) => top === tops[0]).length;
+		expect([1, 2, 4]).toContain(perRow);
 	}
 });
 

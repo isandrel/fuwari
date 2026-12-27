@@ -39,6 +39,7 @@ Two to four separate findings. The bold start of every item becomes the large fi
 - **35 to 65%** of the waiting came from handovers ([Example Study](https://example.com/study))
 - **40% shorter** queues, averaged across 14 teams, after one short rule to finish before starting ([Example Survey](https://example.com/survey))
 - **No change** in the time an item was worked on, when only the machine was replaced (a small test)
+- **9 of 14** teams kept the rule after three months
 
 Without weekends, the 40% falls to 14%.
 :::
@@ -48,6 +49,7 @@ Without weekends, the 40% falls to 14%.
 - **35 to 65%** of the waiting came from handovers ([Example Study](https://example.com/study))
 - **40% shorter** queues, averaged across 14 teams, after one short rule to finish before starting ([Example Survey](https://example.com/survey))
 - **No change** in the time an item was worked on, when only the machine was replaced (a small test)
+- **9 of 14** teams kept the rule after three months
 
 Without weekends, the 40% falls to 14%.
 :::
@@ -117,7 +119,8 @@ The parts of one whole, up to four, with an optional note for each.
 | Cause | Share | Note |
 | --- | --- | --- |
 | Waiting in a queue | 57% | A limit on open items helps. |
-| Doing the work | 41% | A faster machine can help. |
+| Doing the work | 31% | A faster machine can help. |
+| Checking the result | 10% | |
 | Not recorded | 2% | |
 
 The shares are measured. The notes about what helps are mine.
@@ -128,7 +131,8 @@ The shares are measured. The notes about what helps are mine.
 | Cause | Share | Note |
 | --- | --- | --- |
 | Waiting in a queue | 57% | A limit on open items helps. |
-| Doing the work | 41% | A faster machine can help. |
+| Doing the work | 31% | A faster machine can help. |
+| Checking the result | 10% | |
 | Not recorded | 2% | |
 
 The shares are measured. The notes about what helps are mine.
