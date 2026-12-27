@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { draftPort } from "../playwright.config";
 import { publishedPaths } from "../scripts/drafts.mjs";
 import { umamiConfig } from "../src/config";
+import { SMALLEST_CONTRAST, weakestContrast } from "./contrast";
 
 const posts = [
 	...(await publishedPaths()),
@@ -17,8 +18,9 @@ const SMALLEST_LABEL = 11;
 /** Longest picture, in CSS pixels. */
 const PICTURE_HEIGHT = 5000;
 
-/** The WCAG minimum for normal text. */
-const SMALLEST_CONTRAST = 4.5;
+/** Links and the text of visual blocks. */
+const COLORED_TEXT =
+	".markdown-content a:not(.no-styling, .anchor), .vb-cite a, .post-kind, .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)";
 
 test.beforeEach(async ({ page }) => {
 	await page.route(`${umamiConfig.baseUrl}/**`, (route) => route.abort());
@@ -153,47 +155,6 @@ function findCoveredCode(page: Page) {
 /** Diagrams that fit this screen, as opposed to the picture from the build. */
 const drawn = '.mermaid[data-live="drawn"] > svg';
 
-/** The lowest contrast between a link or the text of a visual block and what is behind it. */
-function weakestContrast(page: Page) {
-	return page
-		.locator(
-			".markdown-content a:not(.no-styling, .anchor), .vb-cite a, .post-kind, .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
-		)
-		.evaluateAll((texts) => {
-			const context = Object.assign(document.createElement("canvas"), {
-				width: 1,
-				height: 1,
-			}).getContext("2d", { willReadFrequently: true });
-			if (!context) throw new Error("No canvas");
-			/** Paints the colors on top of each other and measures the result. */
-			const luminance = (colors: string[]) => {
-				for (const color of colors) {
-					context.fillStyle = color;
-					context.fillRect(0, 0, 1, 1);
-				}
-				const [red, green, blue] = [
-					...context.getImageData(0, 0, 1, 1).data,
-				].map((value) => {
-					const part = value / 255;
-					return part <= 0.04045
-						? part / 12.92
-						: ((part + 0.055) / 1.055) ** 2.4;
-				});
-				return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-			};
-			return Math.min(
-				...texts.map((node) => {
-					const behind: string[] = [];
-					for (let box = node.parentElement; box; box = box.parentElement)
-						behind.unshift(getComputedStyle(box).backgroundColor);
-					const back = luminance(behind);
-					const text = luminance([...behind, getComputedStyle(node).color]);
-					return (Math.max(back, text) + 0.05) / (Math.min(back, text) + 0.05);
-				}),
-			);
-		});
-}
-
 for (const address of posts) {
 	const name = new URL(address, "http://localhost").pathname
 		.replace("/posts/", "")
@@ -222,7 +183,7 @@ for (const address of posts) {
 			expect(await findBrokenText(page)).toEqual({ cut: [], overlapping: [] });
 			expect(await findCoveredCode(page), "code under the badge").toEqual([]);
 
-			expect(await weakestContrast(page)).toBeGreaterThanOrEqual(
+			expect(await weakestContrast(page, COLORED_TEXT)).toBeGreaterThanOrEqual(
 				SMALLEST_CONTRAST,
 			);
 

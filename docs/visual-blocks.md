@@ -63,7 +63,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `elements/admonition.toml` | Notes: a tone for each type |
 | `elements/github.toml` | The card of a repository |
 | `elements/link.toml` | The card over a link, and the posts that link to a post |
-| `elements/code.toml` | Code blocks: corners, size of text, colors of marked lines |
+| `elements/code.toml` | Code blocks: corners, size of text, colors of the panel, the words and marked lines |
 
 ### For the whole site
 
@@ -199,7 +199,10 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `link` | `mentions-title` | `"Mentioned in"` | Over them |
 | `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
 | `code` | `prompt.tone` | `"amber"` | A part of a prompt that the reader fills in |
-| `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
+| `code` | `light`, `dark` | `surface`, `bar`, `edge`, `text`, `quiet`, `word`, `mark`, `mark-edge` | How light each part is and how much color it has. The hue is the theme color |
+| `code` | `syntax.<kind>` | `tone`, `scopes`, `style` | A kind of word, such as `keyword`: its tone, the names it has in the grammars, and `italic` or `bold` |
+| `code` | `marks` | `del` 0, `ins` 210, `mark` 290 | Hue of marked lines |
+| `code` | `terminal` | `red` 25, `green` 150 and so on | Hue of colored output in an `ansi` fence |
 
 `posts/kinds.toml` has one table for each kind, by the name that the front matter uses:
 
@@ -239,15 +242,29 @@ They need no change in a post. A plain table is drawn as if `:::table` stood aro
 
 A column that holds only numbers is set on the right, unless the Markdown says where it stands (`:-`). A note takes the same options: `:::note[Title]{tone="violet"}`, and so does `::github{repo="owner/name" tone="violet"}`. Quotes keep the look of the theme.
 
+Code follows the theme color and the light or dark mode, the words in it too. The theme that `src/plugins/expressive-code/colors.ts` builds holds only names of variables, and `config/default/elements/code.toml` their values. To give functions another color and to color parameters as well, write this in `config/site/elements/code.toml`:
+
+```toml
+[syntax.function]
+tone = "violet"
+
+[syntax.parameter]
+tone = "amber"
+scopes = ["variable.parameter"]
+```
+
 These touch files of the theme, so look here after an update from upstream Fuwari:
 
 | File | Change | Why |
 | --- | --- | --- |
 | `src/plugins/rehype-component-admonition.mjs` | Passes `dataTone` and `style` on | Tone and overrides |
 | `src/plugins/rehype-component-github-card.mjs` | The same | Tone and overrides |
-| `astro.config.mjs` | Code blocks read `design.code`; `remarkBlockOptions`, `visualBlocks` and `rehypeLinks` are added | Values from the config folder |
+| `astro.config.mjs` | Code blocks take `codeTheme` and `codeStyle` in place of a theme and colors; `remarkBlockOptions`, `visualBlocks` and `rehypeLinks` are added | Values from the config folder |
 | `src/pages/posts/[...slug].astro` | `PostMentions` after the text of the post | The posts that link here |
 | `astro.config.mjs` | `remarkEmbeds` and `EmbedComponent` are added | Samples in HTML |
+| `src/config.ts`, `src/types/config.ts`, `src/utils/setting-utils.ts` | `expressiveCodeConfig` and `data-theme` are gone | Code has one theme for both modes, from the config folder |
+| `src/styles/variables.styl` | `--codeblock-bg` points to `--vb-code-surface`; the two other `--codeblock-` variables are gone | One place for the colors of code |
+| `src/styles/markdown.css`, `src/plugins/expressive-code/language-badge.ts` | Copy button and badge use `--vb-code-` variables | The same |
 
 All styles are in `src/styles/visual-blocks.css`.
 

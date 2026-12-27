@@ -4,6 +4,7 @@ import { z } from "astro/zod";
 import type { RenderOptions } from "pele";
 import { parse } from "smol-toml";
 import type { VFile } from "vfile";
+import { codeToCss } from "../expressive-code/colors";
 import { blocks } from "./blocks";
 import { motion, sizes } from "./define";
 
@@ -20,6 +21,19 @@ const colors = z
 		arrow: strength,
 		"mark-chroma": z.number().min(0),
 		"mark-soft": share,
+	})
+	.strict();
+
+const codeColors = z
+	.object({
+		surface: strength,
+		bar: strength,
+		edge: strength,
+		text: strength,
+		quiet: strength,
+		word: strength,
+		mark: strength,
+		"mark-edge": strength,
 	})
 	.strict();
 
@@ -104,6 +118,27 @@ const schema = z
 				"font-size": z.string(),
 				"line-height": z.string(),
 				prompt: z.object({ tone: z.string() }).strict(),
+				light: codeColors,
+				dark: codeColors,
+				syntax: z.record(
+					z
+						.object({
+							tone: z.string().optional(),
+							scopes: z.array(z.string()).min(1),
+							style: z.enum(["italic", "bold"]).optional(),
+						})
+						.strict(),
+				),
+				terminal: z
+					.object({
+						red: z.number(),
+						green: z.number(),
+						yellow: z.number(),
+						blue: z.number(),
+						magenta: z.number(),
+						cyan: z.number(),
+					})
+					.strict(),
 				marks: z
 					.object({ del: z.number(), ins: z.number(), mark: z.number() })
 					.strict(),
@@ -179,6 +214,8 @@ export function readDesign(layers: Layer[]): Design {
 	for (const [type, name] of Object.entries(data.admonition.types))
 		checkTones([name], "admonition", "types", type);
 	checkTones([data.code.prompt.tone], "code", "prompt", "tone");
+	for (const [name, { tone }] of Object.entries(data.code.syntax))
+		if (tone) checkTones([tone], "code", "syntax", name, "tone");
 	for (const [name, { tone }] of Object.entries(data.kinds))
 		checkTones([tone], "kinds", name, "tone");
 	for (const [shape, name] of Object.entries(data.diagram.shapes))
@@ -289,6 +326,7 @@ export function designToCss(design: Design): string {
 		`.admonition{${declareSizes(design.admonition)}}`,
 		`.vb-peek{${declareSizes(design.link)}}`,
 		`:root.dark{${declare(colors.dark)}}`,
+		codeToCss(design),
 		`.mermaid{${declare({ space: box.space, padding: box.padding, radius: box.radius, "box-radius": box["box-radius"] })}}`,
 	];
 	for (const [name, { hue, light, dark }] of Object.entries(tones)) {
