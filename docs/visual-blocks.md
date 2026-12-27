@@ -189,7 +189,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `link` | `delay` | `150` | Milliseconds the pointer rests on a link before the card opens |
 | `link` | `width` | `"20rem"` | Widest card |
 | `link` | `all` | `"All references"` | The way to the list, in the card of a source |
-| `link` | `mentions` | `true`, on this site `false` | The posts that link to a post are listed at its end |
+| `link` | `mentions` | `true` | The posts that link to a post are listed at its end |
 | `link` | `mentions-title` | `"Mentioned in"` | Over them |
 | `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
 | `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |

@@ -192,8 +192,9 @@ Lauren Tan, who works on Grok Bot, goes further and says in a talk that [the
 team banned 99% of
 comments](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine),
 because comments go stale and cannot enforce the instructions in them. I would
-keep the ones that explain a constraint, because a type or a lint rule can
-enforce a constraint but rarely says why it exists.
+keep the ones that explain a constraint, because [a type or a lint rule can
+enforce a constraint](/posts/make-it-a-check-the-second-time/) but rarely says
+why it exists.
 
 [An article from Superlinear
 Academy](https://yage.ai/share/coding-agent-todo-distraction-en-20261110.html),
@@ -219,23 +220,15 @@ I would reverse the order if an experiment showed that a scope rule does not
 reduce these detours, or that removing obsolete comments also cuts the detours
 to open bugs.
 
-## References
-
-### Main source
-
+:::references
 - [Agent Distraction](https://developers.googleblog.com/agent-distraction/)
-
-### Research
-
 - [Same Stale Fact, Different Carrier: Where Outdated Repository Context Misleads Coding Agents](https://arxiv.org/abs/2612.33355)
 - [Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It](https://arxiv.org/abs/2612.04613)
 - [Same Code, Different Behavior: A Controlled Mutation Study of Code-Documentation Inconsistency in Coding Agents](https://arxiv.org/abs/2612.33345)
 - [Coding Agents Don't Know When to Act](https://arxiv.org/abs/2605.07769)
 - [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988)
-
-### Talks, posts, and tools
-
 - [How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)
 - [Who finishes a TODO?](https://www.ultracite.ai/research/todo-comments)
 - [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)
 - [The Smarter the Model, the Easier It Spins Its Wheels Over a Single Stale Comment](https://yage.ai/share/coding-agent-todo-distraction-en-20261110.html)
+:::
