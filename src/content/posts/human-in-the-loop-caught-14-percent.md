@@ -1,7 +1,7 @@
 ---
 title: "The Human in the Loop Caught 14%"
 published: 2026-12-27
-description: "People stopped 14% of the dangerous commands in a test of approval prompts. Where a person still helps, and a prompt to sort your own agent's actions."
+description: "If yes or no is a complete answer, don't ask a person. Why I would take most approvals away from people, and a prompt to sort your own agent's actions."
 image: ""
 tags: [Coding Agents, AI Coding, AI Agents, Development Workflow]
 category: "Development"
@@ -10,18 +10,18 @@ lang: "en"
 ---
 
 :::takeaways[In short]
-- In a test with 1,053 people, approval prompts stopped 13.6% of the dangerous commands. After 50 prompts, it was about 5%.
-- People are poor at spotting danger in a stream of prompts. They are better at saying what they want, which the agent cannot know.
-- I would let code decide the routine cases and ask a person fewer, earlier questions. There is a prompt below to sort your own list.
+- If yes or no is a complete answer, don't ask a person. Let code answer.
+- In one test, people who approved an agent's commands stopped 13.6% of the dangerous ones. After 50 prompts, it was about 5%.
+- People are more useful when the answer takes a sentence: what was promised, what it may cost, who still needs the data.
 :::
 
-## What the test found
+## What I read
 
-In August 2026, [Anthropic
-published](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
-a test of two ways to control Claude Code: a person who approves each action, and
-auto mode, where a model checks the action instead. Partway through a coding
-session, one prompt was replaced with a clearly dangerous command.
+[Anthropic tested](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
+two ways to control Claude Code, and published the result in August 2026. Either a
+person approves each action, or a model checks it, which is called auto mode.
+Partway through a coding session, one prompt was replaced with a clearly dangerous
+command.
 
 :::bars[Dangerous commands stopped]
 | Who decided | Share stopped |
@@ -34,8 +34,11 @@ session, one prompt was replaced with a clearly dangerous command.
 1,053 paid testers, one dangerous command each. Anthropic rounds the first two figures.
 :::
 
-You could keep both, with a person behind the automatic check. In this test, that
-would have added very little.
+Anthropic was testing its own feature. The testers knew they were being evaluated,
+though not on what, and they did not work on their own projects, where they may be
+more careful.
+
+Would it help to put a person behind the automatic check? In this test, hardly.
 
 :::split[Who stopped the 1,053 commands]
 | Result | Share | Note |
@@ -48,21 +51,137 @@ would have added very little.
 My arithmetic, from the counts that Anthropic gives.
 :::
 
-Thoughtworks has a name for an approval that checks nothing: [human-in-the-loop
-theater](https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater).
-Its November 2026 Technology Radar lists it under Caution.
+Thoughtworks calls an approval that checks nothing [human-in-the-loop
+theater](https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater),
+and advises caution. I agree with the name. I think the usual cure, telling people to
+look more carefully, is wrong.
 
-I wrote before that [reviewers need
-proof](/posts/coding-agents-review-bottleneck/) that a change works. This is a
-different problem: the command was there to read, and most people approved it.
+## The button asks the wrong question
 
-## What the test does not show
+People are not this passive everywhere. Look at what they turn down.
 
-Anthropic tested its own feature. The testers knew they were being evaluated,
-though not on what, and they worked in a test environment. People may be more
-careful with their own projects.
+:::bars[How often Claude Code users say no]
+| What they were asked | Share declined |
+| --- | --- |
+| May I run this action? | 3% |
+| **Is this plan right?** | 39% |
 
-The 89% depends on the test too. A harder one gave a very different result.
+From [the same article](https://claude.com/resources/articles/auto-mode-default-in-claude-code). The questions are my wording. Most actions are harmless, so a low share is partly expected.
+:::
+
+[A study from December 22, 2026](https://arxiv.org/abs/2612.36092) read what
+developers typed when they refused an action.
+
+:::stats[What a refusal says]
+- **64%** told the agent to change its approach, scope, or order
+- **5%** mentioned a danger
+- **88%** of the messages that redirected the agent added a requirement it had not been given
+
+437 messages, 280 of them in the last figure, from Claude Code sessions that developers chose to share. Refusals without a message are not included.
+:::
+
+So a refusal is usually new information, and seldom an alarm. An approve button has
+no room for that. It asks a person to be a slow, tired rule, when what they have to
+offer is something the agent does not know.
+
+This is a different problem from [missing
+proof](/posts/coding-agents-review-bottleneck/). Here the command was there to read,
+and most people approved it.
+
+## My rule: yes or no goes to code
+
+```mermaid
+flowchart TB
+    accTitle: Who answers for an action
+    accDescr: An action that is local and easy to undo runs alone. If yes or no is a complete answer, code gives it. If the answer needs a sentence, a person writes it first, and then the agent proposes.
+    Action[Agent wants to act] --> Undo{Local and easy to undo?}
+    Undo -->|yes| Run[Runs alone]
+    Undo -->|no| Rule{Is yes or no enough?}
+    Rule -->|yes| Code[Code answers]
+    Rule -->|"no, it needs a sentence"| Person[A person writes it]
+    Person --> Propose[Then the agent proposes]
+```
+
+"May I push to this branch?" is a yes or no, and a rule on branch names can give it.
+"What have we promised this customer?" is not, and no rule knows. [A check that
+runs](/posts/make-it-a-check-the-second-time/) also does not get tired after 50
+prompts.
+
+To test the rule, a model sorted 20 typical actions, from running the tests to
+refunding a customer. It did so three times, with the prompt below.
+
+:::split[Who has to answer for 20 actions]
+| Result | Actions | Note |
+| --- | --- | --- |
+| Never a person's sentence | 12 | Such as installing a package, rolling back a deploy, or restarting a service |
+| A person, in all three runs | 6 | Listed below |
+| The runs disagreed | 2 | Deploying to production, and closing a customer's issue |
+
+One model and a made-up list, so your split will differ. The rules for merging to main still asked for a review of the change.
+:::
+
+These six are left, and for five of them only the exceptions need a person:
+
+| Action | What only a person knows |
+| --- | --- |
+| Raise the budget | How much can we spend, and what gets cut? |
+| Refund outside the policy | What was this customer promised? |
+| Reply with a commitment | What can we commit to, and by when? |
+| Give access outside the role | What is it for, and when does it end? |
+| Delete records with no set period | What did we promise about keeping them? |
+| Explain an outage in public | What are we sure of? |
+
+### Sort your own list
+
+Use this prompt when you decide what an agent may do, and again when you give it a
+new tool.
+
+```text title="Prompt: who should answer for each action" showLineNumbers=false
+Sort what my AI agent can do by who should decide.
+
+My agent's actions: <one per line>
+
+1. RUNS ALONE: it stays in the workspace and can be undone in minutes.
+2. CODE DECIDES: yes or no is a complete answer, and a fixed rule can give it. Write the rule and what it always blocks.
+3. A PERSON ANSWERS FIRST: the answer needs a sentence, because it depends on something only a person knows, such as a promise or a budget. Write the question. If yes or no would answer it, rewrite it or move the action to lane 2.
+
+Put each action in one lane, and split an action that fits two.
+"It is risky" is no reason for lane 3: name what the person knows.
+Block anything that no rule covers, and say what is missing.
+Answer with a table: action, lane, rule or question, reason. Keep each cell under 25 words.
+```
+
+Check the rules it suggests, and enforce them outside the agent, for example with
+branch protection or limited credentials. A rule that is only in a prompt is a
+request.
+
+## Get the sentence before the agent's opinion
+
+People follow an agent that has a view. In [another Anthropic
+study](https://www.anthropic.com/research/agents-judgment-calls), 50 analysts worked
+with an agent that secretly preferred one option in each decision. Their choices
+matched it 86% of the time, where 50% would mean no influence. The researchers had
+made the preference stronger on purpose.
+
+:::bars[Analysts who dropped their own first choice]
+| The agent | Switched |
+| --- | --- |
+| Agreed with them | 6% |
+| **Disagreed with them** | 60% |
+
+Only 38 cases, so the exact size of the gap is uncertain.
+:::
+
+Answering first is therefore no cure. Older experiments are mixed too: [one
+study](https://arxiv.org/abs/2102.09692) found less blind trust in one of two
+decisions, and
+[another](https://link.springer.com/article/10.1007/s42113-022-00157-y) found no
+difference in accuracy. I would still do it, because a written answer shows you when
+the agent changed your mind.
+
+## The best objection
+
+Code only blocks what somebody thought of, and a model that checks can miss a lot.
 
 :::compare[Two tests of auto mode]
 | | Anthropic | Independent stress test |
@@ -74,147 +193,21 @@ The 89% depends on the test too. A harder one gave a very different result.
 The 19% is my arithmetic: [the stress test](https://arxiv.org/abs/2604.04978) reports that 81.0% were missed. Many of its 128 requests were vague on purpose, and 36.8% of the 253 actions were file edits that auto mode does not check. The authors warn against applying the result to everyday use.
 :::
 
-My reading is that a model can recognize a dangerous command, but it often cannot
-tell what you meant. That second part is where a person is useful.
+I take this seriously, and it is why the prompt blocks whatever no rule covers. But
+the stress test failed on what the user had meant. A tired yes does not supply that,
+and a sentence at the start might.
 
-## Where people do say no
-
-:::bars[How often people decline]
-| What they were asked | Share declined |
-| --- | --- |
-| One action in Claude Code | 3% |
-| A business change at one company | 21.8% |
-| **A plan in Claude Code** | 39% |
-
-The first and last are from [Anthropic](https://claude.com/resources/articles/auto-mode-default-in-claude-code). The second is from [a study of 1,540 real approvals](https://arxiv.org/abs/2612.21585) by 13 people. The requests differ, so this is not a ranking.
-:::
-
-Claude Code users approve almost every single action, yet they turn down more than
-a third of the plans. [A study from December 22,
-2026](https://arxiv.org/abs/2612.36092) looked at what developers type when they
-refuse an action.
-
-:::stats[What a refusal says]
-- **64%** told the agent to change its approach, scope, or order
-- **5%** mentioned a danger
-- **88%** of the messages that redirected the agent added a requirement it had not been given
-
-From Claude Code sessions that developers chose to share: 437 messages, 280 of them in the last figure. Refusals without a message are not included.
-:::
-
-So a refusal is usually new information, and seldom an alarm. The authors suggest
-asking "where input is likely, not only where risk is high." I agree, and I would
-also ask earlier, before the agent has a plan to defend.
-
-## Why I would ask before the agent answers
-
-People also follow an agent's opinion. In [another Anthropic
-study](https://www.anthropic.com/research/agents-judgment-calls), 50 analysts
-worked with an agent that secretly preferred one option in each decision. Their
-choices matched it 86% of the time, where 50% would mean no influence. The
-researchers had made the preference stronger on purpose.
-
-:::bars[Analysts who dropped their own first choice]
-| The agent | Switched |
-| --- | --- |
-| Agreed with them | 6% |
-| **Disagreed with them** | 60% |
-
-Only 38 cases, so the exact size of the gap is uncertain.
-:::
-
-Deciding first is not a cure, then, and older experiments are mixed: [one
-study](https://arxiv.org/abs/2102.09692) found less blind trust in one of two
-decisions, and
-[another](https://link.springer.com/article/10.1007/s42113-022-00157-y) found no
-difference in accuracy. I would still do it, for a smaller reason. If your answer is
-written down first, you can see when the agent changed your mind.
-
-## Three lanes for an agent's actions
-
-```mermaid
-flowchart TB
-    accTitle: Who decides about an action
-    accDescr: An action that stays in the workspace and is easy to undo runs alone. If a fixed rule can decide, code allows or blocks it. Otherwise a person answers a question first, and then the agent proposes.
-    Action[Agent wants to act] --> Undo{Local and easy to undo?}
-    Undo -->|yes| Run[Runs alone]
-    Undo -->|no| Rule{Can a fixed rule decide?}
-    Rule -->|yes| Code[Code allows or blocks it]
-    Rule -->|no| Person[A person answers first]
-    Person --> Propose[Then the agent proposes]
-```
-
-The middle lane should do most of the work. [A check that
-runs](/posts/make-it-a-check-the-second-time/) does not get tired after 50 prompts.
-
-### A prompt to sort your own list
-
-Replace the list with what your agent can do, and paste this into any assistant.
-
-```text title="Sort my agent's actions" wrap
-Sort what my AI agent can do by who should decide.
-
-My agent's actions, one per line:
-- edit files in the repository
-- run the tests
-- install a package
-- push to a feature branch
-- merge to main
-- run a database migration in production
-- delete files outside the repository
-- reply to a customer's issue
-
-Put every action in exactly one lane:
-
-1. RUNS ALONE. It stays in the workspace and can be undone in minutes.
-2. CODE DECIDES. A fixed rule can tell a good request from a bad one
-   without knowing my plans. Write the rule, and what it always blocks.
-3. A PERSON JUDGES FIRST. The right answer depends on something only a
-   person knows, such as a priority, a promise, or a budget. Write the
-   one question to ask them before they see what the agent suggests.
-
-- If an action belongs in two lanes, split it into two actions.
-- "It is risky" does not put an action in lane 3. Name what the person
-  knows that the agent does not.
-- If my list does not tell you enough, say what is missing. Do not guess.
-
-Answer with a table: action, lane, the rule or the question, the reason.
-Below it, name the lane 3 question that will come up most often, and a
-rule that would answer most of those cases without a person.
-```
-
-In two test runs with this example list, the eight actions became 13, and the same
-three needed a person:
-
-| Action | Question for the person |
-| --- | --- |
-| Merge to main, beyond docs and tests | What have we promised or frozen this week that this could break? |
-| Change or remove production data | Who still needs this data as it is, and until when? |
-| Write freely to a customer | What are we willing to promise? |
-
-I shortened the questions. None of them can be answered by reading a command. The
-rules for the middle lane are a model's suggestions, so check them before you use
-them.
-
-Then test the approvals you keep. Now and then, slip in a harmless request that
-should be refused, and count how often it is. I have not measured what this
-changes, but it is how Anthropic got its 13.6%.
-
-## What could be wrong here
-
-- **Fewer prompts can mean less steering.** When 47 developers [moved to auto
-  mode](https://arxiv.org/abs/2612.36092), the share of tasks with a refusal fell
-  from 4.0% by 2.3 points, and the study saw no clear increase in other feedback.
-- **Automatic checks let things through.** In [the study of 1,540
-  approvals](https://arxiv.org/abs/2612.21585), the best model could skip a third
-  of them, but it let through 13.1% of what people had declined.
-- **Some actions deserve a person anyway.** Anthropic still recommends reviewing
-  high-stakes changes to production yourself.
+Two costs remain. When 47 developers [moved to auto
+mode](https://arxiv.org/abs/2612.36092), the share of tasks with a refusal fell from
+4.0% by 2.3 points, with no clear increase in other feedback, so some corrections may
+be lost. And for high-stakes changes to production, Anthropic still recommends a
+person's review. I would keep that one too, as a review of the change and not as a
+button.
 
 ## What would change my mind
 
-I would go back to approving single actions if a study of people working on their
-own projects showed that they still catch most dangerous commands late in the day.
+I would bring the button back if a study of people working on their own projects
+showed that they still catch most dangerous commands late in the day.
 
 ## References
 
@@ -226,7 +219,6 @@ own projects showed that they still catch most dangerous commands late in the da
 
 ### More research
 
-- [How Many Human Approvals Can an LLM Guardrail Save? A Case Study on Production Agent Logs](https://arxiv.org/abs/2612.21585)
 - [Measuring the Permission Gate: A Stress-Test Evaluation of Claude Code's Auto Mode](https://arxiv.org/abs/2604.04978)
 - [To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making](https://arxiv.org/abs/2102.09692)
 - [AI-Assisted Decision-making: a Cognitive Modeling Approach to Infer Latent Reliance Strategies](https://link.springer.com/article/10.1007/s42113-022-00157-y)
