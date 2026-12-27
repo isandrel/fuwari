@@ -51,17 +51,17 @@ Three people tried the two versions side by side and published the results.
 | Task | Speedup |
 | --- | --- |
 | Fuzzy name match | |
-| "faster" | 15x |
-| **"100x faster"** | 186x |
+| “faster” | 15x |
+| **“100x faster”** | 186x |
 | Script that checks Lean proofs | |
-| "faster" | 7x |
-| **"100x faster"** | 110x |
+| “faster” | 7x |
+| **“100x faster”** | 110x |
 | Sales report from a CSV file | |
-| "faster" | 2.2x |
-| **"100x faster"** | 3.3x |
+| “faster” | 2.2x |
+| **“100x faster”** | 3.3x |
 | Markdown parser | |
-| "faster" | 1.02x |
-| **"100x faster"** | 1.00x |
+| “faster” | 1.02x |
+| **“100x faster”** | 1.00x |
 
 Name match and report: [Tabish Hassan](https://tabishapps.com/blog/claude-code-prompts-100x-faster/), average of two runs. Script: [Takibi Lab](https://note.com/takibisan/n/n745c44bf1456), one run. Parser: [johnmicahmiguel](https://github.com/johnmicahmiguel/delusional-vs-modest-prompts), average of three runs. These are small tests, not benchmarks.
 :::
