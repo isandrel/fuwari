@@ -2,7 +2,7 @@ name: Build and Check
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/post-genai-tools]
   pull_request:
     branches: [main]
 
@@ -60,7 +60,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           cd test-results/pictures
-          for f in iphone/*-light-*.jpg ipad/software-factory*-light-*.jpg ipad/genai*-light-*.jpg desktop/laptop*-dark-*.jpg; do
+          for f in iphone/{genai,cloudflare-526,rclone,using-matt,setting-up,deploy-cloudflare,laptop}*-light-*.jpg ipad/{genai,cloudflare-526,rclone,using-matt,setting-up,laptop}*-dark-*.jpg desktop/{genai,cloudflare-526,rclone,using-matt,setting-up,deploy-cloudflare}*-light-*.jpg; do
             echo "PIC $f"; base64 -w 4000 "$f"; echo "END"
           done
 
