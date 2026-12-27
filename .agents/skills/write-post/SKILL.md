@@ -7,7 +7,7 @@ description: Write, revise, check and publish a post on Isandrel's Blog (this re
 
 ## 1. Agree on the topic
 
-Use the topic and angle the owner gives. If `references/editorial.md` exists in this skill, read it first: it holds the choice of topics, audience and tone, and wins over the general advice below. Do not invent an editorial line here.
+Use the topic and angle the owner gives. Read [references/editorial.md](references/editorial.md) first: it holds the reader, the two kinds of post and the checks before publishing, and wins over the general advice below.
 
 Search `src/content/posts/` for the subject. Update an existing post (set `updated:`) instead of writing a second one on the same thing.
 
@@ -61,7 +61,7 @@ Markdown extras, each with a full example in this repository:
 ## 4. Check
 
 1. Read it in `bun run dev` at phone and desktop width, light and dark: diagrams, tables, long code lines, links, cover.
-2. Search the diff for anything personal or secret.
+2. Go through both lists in [references/editorial.md](references/editorial.md): "Before publishing" and "Confidentiality check".
 3. Set `draft: false`, then run `bun run check`, `bun run build` and `bun run test:e2e`. A draft is left out of the build, so a build with `draft: true` proves nothing about the post.
 
 Without a local install, push the branch and let the pull request run them.
