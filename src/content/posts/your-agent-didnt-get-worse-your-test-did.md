@@ -1,5 +1,5 @@
 ---
-title: "Your Agent Didn't Get Worse. Your Test Did."
+title: "Why the Same AI Model Gets Different Benchmark Scores"
 published: 2026-12-27
 description: "The same model can lose 20 points when the test changes. Where AI coding scores go wrong in 2026, in charts, and how I would build a small eval."
 image: ""
@@ -152,10 +152,10 @@ of April 23 names three causes, and none of them was a new model.
   **Weeks of testing showed no regression. Later, one eval in a broader set showed a 3% drop**
 :::
 
-This is the best argument against my own title. Here the users noticed first, and
-Anthropic says that its evals did not reproduce the problems at the start. The
-bug needed a session left idle for an hour, and I doubt that many evals include
-one.
+This is the best argument against checking the test first. Here the users
+noticed first, and Anthropic says that its evals did not reproduce the problems
+at the start. The bug needed a session left idle for an hour, and I doubt that
+many evals include one.
 
 ## What I would do
 
