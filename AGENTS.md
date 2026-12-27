@@ -27,7 +27,7 @@ bun run test:e2e         # needs a finished build; first time: bunx playwright i
 bun run check:analytics  # reads the live site, adds no visit
 ```
 
-Pull requests run the same checks and keep pictures of the home page and of every published post, in light and dark, in the `page-pictures` artifact. The sizes are an iPhone and an iPad (both ways up) on WebKit, the engine of Safari, and an Android phone and a desktop on Chromium. `e2e/views.spec.ts` fails when a post scrolls sideways, cuts text off or overlaps it, hides code under the language badge, shrinks a diagram until it cannot be read, or keeps its old colors after a switch between light and dark. Look at the pictures too. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog. Cloudflare stops CI runners as bots on some addresses, so look at the live page as well.
+Pull requests run the same checks and keep pictures of the home page and of every published post, in light and dark, in the `page-pictures` artifact. The sizes are an iPhone and an iPad (both ways up) on WebKit, the engine of Safari, and an Android phone and a desktop on Chromium. `e2e/views.spec.ts` fails when a post scrolls sideways, cuts text off or overlaps it, hides code under the language badge, shrinks a diagram until it cannot be read, or keeps its old colors after a switch between light and dark. Look at the pictures too. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog. Cloudflare stops CI runners as bots on some addresses, so look at the live page as well. Keep `src/pages/404.astro`: without it Cloudflare Pages answers unknown addresses with the home page.
 
 ## Rules
 

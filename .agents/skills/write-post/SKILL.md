@@ -98,7 +98,7 @@ Merging publishes. One post, one pull request:
 2. In the chat, send the owner the link, what changed, anything outdated or wrong you found but left alone, and an exact Chinese translation of every new sentence. Report posts that are ready at about the same time together.
 3. Merge when the checks pass and the owner has said yes to that post. The owner may also merge it. A request to write a post is not approval to publish it.
 
-After the deploy, open the live address and check that the post is on the home page, in the archive and in `/rss.xml`.
+Do not open the new address before the "Deploy to Cloudflare Pages" run for the merge has finished. Cloudflare can keep an answer for up to a week in the data center that gave it. For the first look, add a query such as `?check=1`, which skips a kept copy; then open the plain address. Check too that the post is on the home page, in the archive and in `/rss.xml`.
 
 ## Hide or restore a post
 

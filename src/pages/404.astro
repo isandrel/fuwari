@@ -1,0 +1,20 @@
+---
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
+
+// Without this page, Cloudflare Pages answers every unknown address with the
+// home page and status 200, and may keep that copy after a post goes live there.
+---
+<MainGridLayout title="Page not found" description="There is no page at this address.">
+    <meta slot="head" name="robots" content="noindex" />
+    <div class="card-base w-full px-6 md:px-9 py-10 mb-4">
+        <h1 class="text-3xl font-bold text-90 mb-3">Page not found</h1>
+        <p class="text-75 mb-6">There is no page at this address. The link may have a typo, or the page may have been removed.</p>
+        <div class="flex flex-wrap gap-3">
+            <a href={url("/")} class="btn-regular rounded-lg h-11 px-5 font-bold active:scale-95">{i18n(I18nKey.home)}</a>
+            <a href={url("/archive/")} class="btn-regular rounded-lg h-11 px-5 font-bold active:scale-95">{i18n(I18nKey.archive)}</a>
+        </div>
+    </div>
+</MainGridLayout>

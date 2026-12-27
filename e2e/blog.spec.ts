@@ -72,3 +72,35 @@ test("the theme's example posts are hidden", async ({ page }) => {
 		404,
 	);
 });
+
+test("an unknown address shows the not-found page", async ({
+	page,
+}, testInfo) => {
+	const response = await page.goto("/posts/no-such-post/");
+	expect(response?.status()).toBe(404);
+	await expect(
+		page.getByRole("heading", { level: 1, name: "Page not found" }),
+	).toBeVisible();
+	await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+		"content",
+		"noindex",
+	);
+	const main = page.locator("main");
+	await expect(main.getByRole("link", { name: "Home" })).toHaveAttribute(
+		"href",
+		"/",
+	);
+	expect(
+		await page.evaluate(
+			() => document.documentElement.scrollWidth - window.innerWidth,
+		),
+	).toBeLessThanOrEqual(0);
+	await page.screenshot({
+		path: `test-results/pictures/not-found-${testInfo.project.name}.png`,
+		fullPage: true,
+	});
+
+	await main.getByRole("link", { name: "Archive" }).click();
+	await expect(page).toHaveURL(/\/archive\/$/);
+	await expect(page.locator('main a[href^="/posts/"]').first()).toBeVisible();
+});
