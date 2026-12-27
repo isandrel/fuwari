@@ -1,0 +1,84 @@
+<style>
+    .switch {
+        margin-bottom: 1rem;
+    }
+
+    .versions {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    @container (min-width: 32rem) {
+        .versions {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .plan {
+        padding: 1rem;
+        border-radius: 0.875rem;
+        background: var(--tint);
+    }
+
+    h4 {
+        margin-bottom: 0.625rem;
+        font-size: 0.9375rem;
+    }
+
+    dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem 0.75rem;
+    }
+
+    dd {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+    }
+
+    /* Each number stands in the text once for every choice, and one of them shows. */
+    .frame:has([value="4"]:checked) [data-for]:not([data-for="4"]),
+    .frame:has([value="5"]:checked) [data-for]:not([data-for="5"]),
+    .frame:has([value="6"]:checked) [data-for]:not([data-for="6"]) {
+        display: none;
+    }
+
+    .verdict {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--line);
+        color: var(--accent);
+        font-weight: 700;
+    }
+</style>
+<div class="frame">
+    <fieldset class="switch">
+        <legend>Guests:</legend>
+        <label><input type="radio" name="guests" value="4">4</label>
+        <label><input type="radio" name="guests" value="5" checked>5</label>
+        <label><input type="radio" name="guests" value="6">6</label>
+    </fieldset>
+    <div class="versions" aria-live="polite">
+        <section class="plan">
+            <h4>The number is written twice</h4>
+            <dl>
+                <dt>Shopping list: rice</dt>
+                <dd><span data-for="4">300 g</span><span data-for="5">375 g</span><span data-for="6">450 g</span></dd>
+                <dt>Step 1: rinse the rice</dt>
+                <dd>450 g</dd>
+            </dl>
+            <p class="verdict"><span data-for="4">150 g apart</span><span data-for="5">75 g apart</span><span data-for="6">They agree, by luck</span></p>
+        </section>
+        <section class="plan">
+            <h4>Both lines read one number</h4>
+            <dl>
+                <dt>Shopping list: rice</dt>
+                <dd><span data-for="4">300 g</span><span data-for="5">375 g</span><span data-for="6">450 g</span></dd>
+                <dt>Step 1: rinse the rice</dt>
+                <dd><span data-for="4">300 g</span><span data-for="5">375 g</span><span data-for="6">450 g</span></dd>
+            </dl>
+            <p class="verdict">They always agree</p>
+        </section>
+    </div>
+</div>

@@ -66,6 +66,7 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 | A short procedure at a glance | `:::steps[Title]` | `1. **Do this** why or how` |
 | A flow with branches or a loop | a `mermaid` fence with `accTitle` and `accDescr` | |
 | Many facts about many things | an ordinary table | |
+| Something only this post draws, such as a mock-up of a screen or a small thing to try | `:::embed[Title]{src="my-post/sample.html"}`, with the file in `src/embeds/` | |
 
 `src/content/posts/visual-blocks.md` shows each block with its full Markdown. Copy from there. It is a draft, so open it in `bun run dev`.
 
@@ -76,6 +77,7 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - Blocks move a little when they come into view and answer to the pointer, a tap and the keyboard. The text must not depend on it. To keep one still: `{enter=false hover=false}`.
 - Plain tables, notes and `::github` cards have the same look without a block. Put `:::table[Title]{sortable=true}` around a long table that readers will want to sort, and nothing around the others.
 - The blocks bring their own colors: a soft fill, with the figure or the point in the same color. Do not add a colored strip to the edge of a card, a gradient border or a glow.
+- A sample for `:::embed` is one HTML file with its own CSS and no script. It needs no component, and the caption says that it is a mock-up. Start from `src/embeds/example.html`; the rules are in `docs/visual-blocks.md`.
 - In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
 

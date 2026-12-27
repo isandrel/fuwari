@@ -535,6 +535,20 @@ Something with a cost, here in another color: `:::caution{tone="violet"}`.
 
 ::github{repo="isandrel/fuwari"}
 
+## A sample of its own
+
+A drawing that only one post needs is an HTML file in `src/embeds`, not a block. This one is `src/embeds/example.html`:
+
+:::embed[A lamp with two states]{src="example.html"}
+A made-up sample. It has no script and follows the light and dark mode.
+:::
+
+```markdown
+:::embed[A lamp with two states]{src="example.html"}
+A made-up sample. It has no script and follows the light and dark mode.
+:::
+```
+
 ## Flows and small edits
 
 Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. Draw it from top to bottom (`TB`), so it fits a phone. It is drawn again when the screen turns, and a wide one can be zoomed.

@@ -19,6 +19,11 @@ import remarkSectionize from "remark-sectionize";
 import { expressiveCodeConfig, siteConfig } from "./src/config.ts";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
+import {
+	EmbedComponent,
+	loadEmbeds,
+	remarkEmbeds,
+} from "./src/plugins/embeds.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
@@ -32,6 +37,7 @@ import {
 } from "./src/plugins/visual-blocks/index.ts";
 
 const design = loadDesign();
+const embeds = loadEmbeds();
 
 // https://astro.build/config
 export default defineConfig({
@@ -112,12 +118,14 @@ export default defineConfig({
 		svelte(),
 		sitemap(),
 		{
-			// The development server starts again when a value changes.
+			// The development server starts again when a value or a sample changes.
 			name: "design-files",
 			hooks: {
 				"astro:config:setup": ({ addWatchFile }) => {
 					for (const { from } of design.layers)
 						addWatchFile(new URL(from, import.meta.url));
+					for (const name of ["base.css", ...Object.keys(embeds)])
+						addWatchFile(new URL(`src/embeds/${name}`, import.meta.url));
 				},
 			},
 		},
@@ -131,6 +139,7 @@ export default defineConfig({
 			remarkGithubAdmonitionsToDirectives,
 			remarkDirective,
 			[remarkBlockOptions, { design }],
+			[remarkEmbeds, { embeds }],
 			remarkSectionize,
 			parseDirectiveNode,
 		],
@@ -149,6 +158,7 @@ export default defineConfig({
 				{
 					components: {
 						...visualBlocks(siteConfig.lang.replace("_", "-")),
+						"html-embed": EmbedComponent,
 						github: GithubCardComponent,
 						note: (x, y) => AdmonitionComponent(x, y, "note"),
 						tip: (x, y) => AdmonitionComponent(x, y, "tip"),

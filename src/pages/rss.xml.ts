@@ -5,6 +5,7 @@ import type { APIContext } from "astro";
 import MarkdownIt from "markdown-it";
 import sanitizeHtml from "sanitize-html";
 import { siteConfig } from "@/config";
+import { embedsToMarkdown } from "@/plugins/embeds";
 import { visualBlocksToMarkdown } from "@/plugins/visual-blocks";
 
 const parser = new MarkdownIt();
@@ -28,7 +29,7 @@ export async function GET(context: APIContext) {
 			const content =
 				typeof post.body === "string" ? post.body : String(post.body || "");
 			const cleanedContent = stripInvalidXmlChars(
-				visualBlocksToMarkdown(content),
+				visualBlocksToMarkdown(embedsToMarkdown(content)),
 			);
 			return {
 				title: post.data.title,
