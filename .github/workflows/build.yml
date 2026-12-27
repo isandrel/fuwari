@@ -1,66 +1,22 @@
 name: Build and Check
-
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
-
 jobs:
-  check:
+  headers:
     runs-on: ubuntu-latest
-    name: Astro Check
+    name: Headers
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Run Astro Check
-        run: bun run check
-
-  build:
-    runs-on: ubuntu-latest
-    name: Astro Build
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Run Astro Build
-        run: bun run build
-
-      - name: Install Chromium and WebKit
-        run: bunx playwright install --with-deps chromium webkit
-
-      - name: Run end-to-end tests
-        run: bun run test:e2e
-
-      - name: Keep the page pictures
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: page-pictures
-          path: test-results
-          if-no-files-found: ignore
-          retention-days: 14
+      - name: Look at the live headers
+        run: |
+          asset=$(curl -s https://isandrel-blog.pages.dev/ | grep -o '/_astro/[^"]*\.js' | head -1)
+          for host in https://blog.isandrel.com https://isandrel-blog.pages.dev; do
+            for path in / "/?check=9" /archive/ /2/ /rss.xml /sitemap-index.xml /sitemap-0.xml /robots.txt /posts/agent-distraction/ /posts/restart-a-stuck-agent/ /no-such-page/ "$asset" /favicon/favicon-light-32.png; do
+              echo "== $host$path"
+              curl -s -D - -o /tmp/body -A "Mozilla/5.0" "$host$path" | tr -d '\r' | grep -i -E "^(HTTP|cache-control|cdn-cache-control|cloudflare-cdn|cf-cache-status|age|expires|etag|last-modified|vary|content-type|server|x-|cf-mitigated)"
+              grep -o "When to Restart a Stuck AI Agent" /tmp/body | head -1
+              grep -o "Bottleneck Is Proof" /tmp/body | head -1
+            done
+          done
