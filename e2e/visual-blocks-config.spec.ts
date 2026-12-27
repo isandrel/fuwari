@@ -3,12 +3,18 @@ import { expect, test } from "@playwright/test";
 import rehypeComponents from "rehype-components";
 import remarkDirective from "remark-directive";
 import { parseDirectiveNode } from "../src/plugins/remark-directive-rehype.js";
-import { remarkBlockOptions, visualBlocks } from "../src/plugins/visual-blocks";
+import {
+	remarkBlockOptions,
+	visualBlocks,
+	visualBlocksToMarkdown,
+} from "../src/plugins/visual-blocks";
 import {
 	designToCss,
 	loadDesign,
 	readDesign,
 } from "../src/plugins/visual-blocks/design";
+import { rehypeLinks } from "../src/plugins/visual-blocks/links";
+import { mentionsOf, type Post } from "../src/plugins/visual-blocks/posts";
 
 /** Draws one block as a post would, from its Markdown. No page is opened. */
 async function write(
@@ -22,7 +28,10 @@ async function write(
 			[remarkBlockOptions, { design }],
 			parseDirectiveNode,
 		],
-		rehypePlugins: [[rehypeComponents, { components: visualBlocks(locale) }]],
+		rehypePlugins: [
+			[rehypeComponents, { components: visualBlocks(locale) }],
+			[rehypeLinks, { design }],
+		],
 	});
 	const fileURL = new URL("file:///posts/example.md");
 	const { code } = await processor.render(markdown, { fileURL, frontmatter });
@@ -163,6 +172,88 @@ test("wrong data stops the build with a reason", async () => {
 		[":::bars\n- A\n:::", "must start with a <table>"],
 		[":::cards\n- No bold name\n:::", "bold name"],
 		[":::takeaways\n- A\n:::", "needs a title"],
+		[":::references\n- No link\n:::", "an item without a link"],
+		[
+			":::references\n- [A](https://a.example)\n- [B](https://a.example/)\n:::",
+			"a source twice",
+		],
+		[
+			":::references\n- [A](https://a.example)\n:::\n\n:::references\n- [B](https://b.example)\n:::",
+			"more than one :::references",
+		],
+		["[A](/posts/no-such-post/)", "is not a post"],
+		["[A](/posts/visual-blocks/)", "is a draft"],
+		["[A](#no-such-section)", "is not in this post"],
 	])
 		await expect(write(markdown), markdown).rejects.toThrow(problem);
+});
+
+test("sources are numbered in the order of the text", async () => {
+	const post = `First [b](https://b.example/page#part), then [a](https://a.example).
+
+## [B](https://b.example/page) again
+
+And [b](https://b.example/page/), beside [another site](https://c.example).
+
+:::references
+- [Title A](https://a.example)
+- [Never linked](https://d.example)
+- [Title B](https://b.example/page)
+:::`;
+	const html = await write(post);
+	const all = (pattern: RegExp) =>
+		[...html.matchAll(pattern)].map(([, found]) => found);
+	expect(all(/id="(cite-[\d-]+)"/g)).toEqual([
+		"cite-1-1",
+		"cite-2-1",
+		"cite-1-2",
+	]);
+	expect(
+		all(/href="#ref-\d" role="doc-biblioref" aria-label="([^"]+)"/g),
+	).toEqual([
+		"Reference 1: Title B",
+		"Reference 2: Title A",
+		"Reference 1: Title B",
+	]);
+	expect(all(/<li id="(ref-\d)"/g)).toEqual(["ref-1", "ref-2"]);
+	expect(html).toMatch(/id="ref-1"><a href="https:\/\/b\.example\/page"/);
+	expect(html).toMatch(
+		/Further reading<\/p><ul><li><a href="https:\/\/d\.example"/,
+	);
+	expect(html).toContain('aria-label="References"');
+	expect(html).toContain('class="vb-peek"');
+
+	const still = await write(post, {
+		frontmatter: { design: { link: { preview: false } } },
+	});
+	expect(still).not.toContain('class="vb-peek"');
+	const open = await write(
+		post.replace(":::references", ":::references[Sources]{open=true}"),
+	);
+	expect(open).toMatch(/<details open.*<span>Sources<\/span>/);
+
+	const feed = visualBlocksToMarkdown(post, loadDesign());
+	expect(feed).toContain("**References**\n\n- [Title A]");
+});
+
+test("a post knows the posts that link to it", async () => {
+	const post = (address: string, content: string, draft = false): Post => ({
+		address,
+		title: address,
+		description: "",
+		published: "2026-01-01",
+		draft,
+		content,
+	});
+	const posts = new Map(
+		[
+			post("/posts/target/", "[self](/posts/target/)"),
+			post("/posts/one/", "[a](/posts/target/#part) and [b](/posts/target)"),
+			post("/posts/longer/", "[a](/posts/target-two/)"),
+			post("/posts/code/", "```md\n[a](/posts/target/)\n```"),
+			post("/posts/draft/", "[a](/posts/target/)", true),
+		].map((entry) => [entry.address, entry]),
+	);
+	const found = mentionsOf("/posts/target/", posts);
+	expect(found.map(({ address }) => address)).toEqual(["/posts/one/"]);
 });
