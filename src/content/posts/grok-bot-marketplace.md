@@ -1,7 +1,7 @@
 ---
 title: "Pick a Grok Bot by What It Refuses to Do"
 published: 2026-12-27
-description: "Grok Bot's Marketplace lists 711 plugins and 97 ready-made Bots. I would choose by the limits a listing states, and 8 of the 31 that were read state none."
+description: "Grok Bot's Marketplace lists 711 plugins and 97 ready-made Bots. I would choose by the limits a listing states, and in 8 of the 31 that were read, none was found."
 image: ""
 tags: [AI Agents, Automation, Development Workflow]
 category: "Development"
@@ -16,7 +16,7 @@ however good the rest sounds.
 :::takeaways[What I would install]
 - **Plugins:** Gmail and Notion first, with the risky tools blocked on day one.
 - **Ready-made Bots:** Email Inbox Manager, Startup QA Bot or Workflow Builder, because each one says where it stops.
-- **Not yet:** a Bot that reaches real accounts and names no limit, even if it is featured.
+- **Not yet:** a Bot that reaches real accounts when you can't find a limit, even if it is featured.
 :::
 
 Grok Bot is an agent that keeps working in the cloud while your laptop is closed.
@@ -44,7 +44,7 @@ So three questions were put to each Bot on the Marketplace's front page:
 | Does it have no scheduled jobs, or say that they start switched off? | 20 |
 | Does it rule out at least one action completely? | 13 |
 
-My count, December 27, 2026, made with an AI agent that read the pages. The front page showed 33 of the 97 Bots, and two pages did not load. It is not a random sample, and some answers were a judgment call.
+My count, December 27, 2026. An AI agent read the pages through a tool that often returns a summary, and the answers were not checked word for word against the originals. The front page showed 33 of the 97 Bots, and two pages did not load. It is not a random sample, and some answers were a judgment call.
 :::
 
 <details>
@@ -85,13 +85,17 @@ My count, December 27, 2026, made with an AI agent that read the pages. The fron
 | [Workflow Builder](https://grok.com/marketplace/bots/apprentice) | Yes | No | None |
 | [Your 2027 Jumpstart Bot](https://grok.com/marketplace/bots/2027-jumpstart-bot) | Yes | Yes | None |
 
-"No" means that no such line was found. It does not mean that the Bot is unsafe. Copy Humanizer, for example, rules out publishing, so it has nothing to ask about.
+"No" means that no such line was found. Copy Humanizer, for example, rules out publishing, so it has nothing to ask about.
 :::
 
 </details>
 
-Being featured is no shortcut. Of the four Bots in the featured row, two name no
-limit of their own: dr eggbot and Projects Manager.
+A page that states no limit does not show that the Bot has none. The limit may be
+in instructions that the page leaves out. It does mean that you have to ask before
+you hand over an account.
+
+Being featured is no shortcut. For two of the four Bots in the featured row, dr
+eggbot and Projects Manager, no limit was found in the text that could be read.
 
 ## The three Bots I would start with
 
@@ -114,12 +118,13 @@ limit of their own: dr eggbot and Projects Manager.
 
   **If you want your own Bot later**
 
-These are the listings' own promises. I found no hands-on report for any of the three.
+These are the listings' own promises, in my words. I found no hands-on report for any of the three.
 :::
 
 ## The ones I would leave for now
 
-These four reach something that matters, and their listings name no limit.
+These four reach something that matters, and no limit was found in their listings.
+Open the page before you decide, because a line may have been missed.
 
 | Bot | What it reaches | What the listing leaves open |
 | --- | --- | --- |
@@ -135,9 +140,11 @@ listing, and one good report on the others would move them up too.
 ## A plugin refuses nothing, so you have to
 
 Plugins turn the question around. A plugin does what your account can do, and its
-page may not mention the risky part. [Gmail's page](https://grok.com/marketplace/connector/gmail)
-says "search, read, draft, and manage email". That it can also send stands [in the
-documentation](https://docs.grok.com/grok-bot/computer-and-apps).
+page may not mention the risky part. As far as I could tell, [Gmail's
+page](https://grok.com/marketplace/connector/gmail) speaks of searching, reading,
+drafting and managing mail, but not of sending. Brooke Wright's [setup
+guide](https://www.wrightmode.com/blog/grok-bot-setup-guide) lists send, reply,
+forward and trash among its tools.
 
 :::table[What to refuse on the first day]
 | Plugin | Worth it if | Block or limit first |
@@ -147,7 +154,7 @@ documentation](https://docs.grok.com/grok-bot/computer-and-apps).
 | **Slack** | Your team works there | Posting, because it [posts as you](https://www.wrightmode.com/blog/grok-bot-setup-guide) |
 | **Granola** | It already records your meetings | Any meeting it should not read |
 
-The choice of what to block is mine. Each tool can be set to "Needs approval" or "Blocked" [since November 18](https://grok.com/product/bot/changelog).
+The choice of what to block is mine. Each tool can be set to "Needs approval" or "Blocked" since November 18, according to [the same guide](https://www.wrightmode.com/blog/grok-bot-setup-guide).
 :::
 
 I would start with the first two, one where work arrives and one where results
@@ -174,14 +181,17 @@ the next morning. According to NewCore, Grok Bot's support called them built-in
 check-ins, and team admins can now switch them off.
 
 So I would use the two for different things: the written limit to choose, and the
-"Blocked" setting to make it hold. A limit that is written down can also be tested.
-Silence can't.
+"Blocked" setting to make it hold. [Brooke
+Wright](https://www.wrightmode.com/blog/grok-bot-setup-guide) makes the same point
+about settings: an instruction is only a hope. But a limit that is written down can
+be tested. Silence can't.
 
 :::warning[Check that the limits arrived]
 From August to October, [users
 reported](https://forum.cursor.com/t/grok-bot-templates-preview-shows-skills-but-the-export-ships-skills-skills-are-never-delivered/169911)
-that a Bot's skills were missing after they added it. I found no confirmation of
-a fix. If a limit is written in a skill, it may be missing too.
+that a Bot's skills were missing after they added it. On October 12, staff wrote
+that they were still tracking it. The copy I could read ends in October, so it may
+be fixed by now. If a limit is written in a skill, it may be missing too.
 :::
 
 ## Two prompts to choose for yourself
@@ -244,7 +254,6 @@ and the Rule I'd Add](/posts/grok-bot-best-practices/).
 - [Bot Marketplace](https://grok.com/marketplace) and [Plugin Marketplace](https://grok.com/marketplace/plugins)
 - [Use the computer and apps](https://docs.grok.com/grok-bot/computer-and-apps)
 - [Permissions](https://docs.grok.com/build/features/permissions), Grok Build
-- [Grok Bot changelog](https://grok.com/product/bot/changelog)
 - [Grok Bot Made 31 Unattended Data Requests](https://newcore.com/blog/grok-bot-unattended-agent-access), NewCore
 - [How to Install Grok Bot Templates: 3 Shared Templates Tested Live](https://www.clearmud.ai/blog/i-installed-3-different-grok-bot-templates-from-strangers)
 - [Grok Bot setup: connectors list, bot teams and routines](https://www.wrightmode.com/blog/grok-bot-setup-guide)
