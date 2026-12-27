@@ -11,27 +11,6 @@ jobs:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: latest }
-      - run: |
-          for u in https://blog.isandrel.com/ https://umami.blog.isandrel.com/script.js https://umami.blog.isandrel.com/public-stats; do
-            echo "## $u"; curl -s -m 15 -D - -o /tmp/b -H 'Origin: https://blog.isandrel.com' "$u" | grep -iE '^HTTP|cf-mitigated|content-type|access-control-allow-origin|content-encoding'; wc -c /tmp/b; grep -oiE '<title>[^<]*|website-id="[^"]*"|data-domains="[^"]*"' /tmp/b | head; done
-      - run: bun install --frozen-lockfile && bunx playwright install --with-deps chromium
-      - run: |
-          cat > visit.mjs <<'X'
-          import { chromium, devices } from "@playwright/test";
-          const b = await chromium.launch();
-          const stat = async () => (await fetch("https://umami.blog.isandrel.com/public-stats?fresh=" + Date.now(), { headers: { Origin: "https://blog.isandrel.com" } })).text();
-          console.log("before", await stat());
-          for (const [name, opts] of [["headless default", {}], ["desktop chrome", devices["Desktop Chrome"]]]) {
-            const p = await (await b.newContext(opts)).newPage();
-            p.on("response", async (r) => { if (r.url().includes("/api/send")) console.log(name, r.request().method(), r.status(), await r.text().catch(() => "")); });
-            p.on("console", (m) => console.log(name, "console", m.text()));
-            const r = await p.goto("https://blog.isandrel.com/");
-            console.log(name, r.status(), await p.title(), await p.evaluate(() => navigator.userAgent));
-            await p.waitForTimeout(4000);
-            console.log(name, "PV", await p.locator("#total-pageviews").textContent({ timeout: 2000 }).catch(() => "none"));
-          }
-          await b.close();
-          await new Promise((r) => setTimeout(r, 15000));
-          console.log("after", await stat());
-          X
-          bun visit.mjs
+      - run: bun install --frozen-lockfile
+      - run: bun run check:analytics
+      - run: bun run build && tail -20 dist/_redirects

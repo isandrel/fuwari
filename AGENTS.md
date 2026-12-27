@@ -26,13 +26,13 @@ bun run test:e2e         # needs a finished build; first time: bunx playwright i
 bun run check:analytics  # reads the live site, adds no visit
 ```
 
-Pull requests run the same checks and keep pictures of the home page at phone, tablet and desktop size in the `page-pictures` artifact. A merge to `main` deploys to Cloudflare Pages, then checks the live counters.
+Pull requests run the same checks and keep pictures of the home page at phone, tablet and desktop size in the `page-pictures` artifact. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog. Cloudflare stops CI runners as bots on some addresses, so look at the live page as well.
 
 ## Rules
 
 - Everything here is public. Sign as "Isandrel". No real name, private e-mail, home path, account ID or token, in files, commits, pull requests or pictures.
 - Keep changes to theme files small, so upstream updates still merge.
-- `draft: true` hides a post from the live site: lists, tags, categories, search, RSS, sitemap and its own address. The build fails if a draft leaks.
+- `draft: true` hides a post from the live site: lists, tags, categories, search, RSS, sitemap and its own address, which redirects to the home page. The build fails if a draft leaks.
 - The theme's example posts (`category: Examples`) are hidden this way on purpose. They stay as the reference for Markdown features. Set `draft: false` to bring one back.
 - The site address is also set in the `umami-proxy` Worker. Change both together; see `check-analytics`.
 - Use Conventional Commits with an emoji prefix, for example `📝 docs: add rclone guide`.

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { draftPaths } from "./drafts.mjs";
 
 const origin = "https://blog.isandrel.com";
 const output = path.resolve("dist");
@@ -162,22 +163,20 @@ for (const match of rss.matchAll(/<link>([^<]+)<\/link>/g)) {
 	);
 }
 const feed = decode(rss);
-let hidden = 0;
-const posts = path.resolve("src/content/posts");
-for (const file of await readdir(posts, { recursive: true })) {
-	if (!file.endsWith(".md")) continue;
-	const source = await readFile(path.join(posts, file), "utf8");
-	const frontmatter = source.split(/^---$/m)[1];
-	if (!/^draft:\s*true\s*$/m.test(frontmatter)) continue;
-	hidden++;
-	const slug = file.replace(/(?:\/index)?\.md$/, "");
-	const address = `${origin}/posts/${slug}/`;
-	assert.ok(!urls.includes(address), `Draft is in the sitemap: ${slug}`);
-	assert.ok(!feed.includes(address), `Draft is in the RSS feed: ${slug}`);
+const redirects = await read("_redirects");
+const drafts = await draftPaths();
+for (const draft of drafts) {
+	const address = `${origin}${draft}`;
+	assert.ok(!urls.includes(address), `Draft is in the sitemap: ${draft}`);
+	assert.ok(!feed.includes(address), `Draft is in the RSS feed: ${draft}`);
+	assert.ok(
+		redirects.includes(`\n${draft} / 302\n`),
+		`Draft address must redirect to the home page: ${draft}`,
+	);
 	await assert.rejects(
-		read(path.join("posts", slug, "index.html")),
+		read(path.join(draft, "index.html")),
 		{ code: "ENOENT" },
-		`Draft has a public page: ${slug}`,
+		`Draft has a public page: ${draft}`,
 	);
 }
 for (const slug of [
@@ -192,5 +191,5 @@ for (const slug of [
 	);
 }
 console.log(
-	`SEO checks passed for ${urls.length} pages and ${articles} articles, with ${hidden} drafts hidden, including sitemap, canonical URLs, metadata, robots.txt, RSS, and local article images.`,
+	`SEO checks passed for ${urls.length} pages and ${articles} articles, with ${drafts.length} drafts hidden, including sitemap, canonical URLs, metadata, robots.txt, RSS, and local article images.`,
 );

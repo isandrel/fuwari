@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { draftPaths } from "./drafts.mjs";
 
 const output = path.resolve("dist");
 const index = path.join(output, "sitemap-index.xml");
@@ -27,6 +28,13 @@ if (children.length === 1) {
 	await rename(index, target);
 }
 
+// Cloudflare Pages can keep serving a removed page from its cache. A redirect
+// wins over that copy, so hiding a post also closes its old address.
+const hidden = (await draftPaths()).flatMap((draft) => [
+	`${draft.slice(0, -1)} / 302`,
+	`${draft} / 302`,
+]);
+
 const redirectsFile = path.join(output, "_redirects");
 const existing = await readFile(redirectsFile, "utf8").catch((error) => {
 	if (error.code !== "ENOENT") throw error;
@@ -34,7 +42,7 @@ const existing = await readFile(redirectsFile, "utf8").catch((error) => {
 });
 await writeFile(
 	redirectsFile,
-	`${existing.trimEnd()}\n# Generated sitemap compatibility redirects\n${redirects.join("\n")}\n`,
+	`${existing.trimEnd()}\n# Generated sitemap compatibility redirects\n${redirects.join("\n")}\n# Generated redirects for hidden posts\n${hidden.join("\n")}\n`,
 );
 console.log(
 	`Published automatically generated sitemap.xml (${children.length === 1 ? "URL list" : "sitemap index"}).`,
