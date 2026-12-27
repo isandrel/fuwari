@@ -1,0 +1,3 @@
+# The card of a repository: ::github{repo="owner/name"}
+tones = ["blue"]
+padding = "1.125rem 1.375rem"

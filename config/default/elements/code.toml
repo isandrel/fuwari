@@ -1,0 +1,11 @@
+# Code blocks. What a post writes after the language stays as it is:
+# https://expressive-code.com/key-features/text-markers/
+radius = "1rem"
+font-size = "0.875rem"
+line-height = "1.5rem"
+
+# Marked lines: degrees of the color wheel, not from the theme color
+[marks]
+del = 0
+ins = 180
+mark = 250

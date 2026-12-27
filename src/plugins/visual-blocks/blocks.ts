@@ -6,10 +6,11 @@ import { funnel } from "./funnel";
 import { split } from "./split";
 import { stats } from "./stats";
 import { steps } from "./steps";
+import { table } from "./table";
 import { takeaways } from "./takeaways";
 import { trend } from "./trend";
 
-/** Every block, by the name used in posts and as its file name in config/default/blocks. */
+/** Every block, by the name used in posts and as its file name in config/default. */
 export const blocks: Record<string, Block> = {
 	bars,
 	cards,
@@ -18,6 +19,7 @@ export const blocks: Record<string, Block> = {
 	split,
 	stats,
 	steps,
+	table,
 	takeaways,
 	trend,
 };

@@ -4,7 +4,7 @@
 
 const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
 const ITEMS =
-	".vb-bars li:not(.vb-group), .vb-funnel li, .vb-split li, .vb-grid > li, .vb-steps li, .vb-row";
+	".vb-bars li:not(.vb-group), .vb-funnel li, .vb-split li, .vb-grid > li, .vb-steps li, .vb-row, .vb-table tbody tr";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 /** The same easing as the drawing of the bars, near enough. */

@@ -9,9 +9,9 @@ import { existsSync, readFileSync } from "node:fs";
 import type { Element, ElementContent, Properties } from "hast";
 import { h } from "hastscript";
 import type { Root } from "mdast";
-import type { ContainerDirective } from "mdast-util-directive";
+import type { ContainerDirective, LeafDirective } from "mdast-util-directive";
 import { toString as textOf } from "mdast-util-to-string";
-import { visit } from "unist-util-visit";
+import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 import { blocks } from "./blocks";
 import { type Context, isBlank, isElement } from "./define";
@@ -24,6 +24,8 @@ import {
 
 /** Carries the options of a block, and its place for messages, from Markdown to HTML. */
 const SETTINGS = "data-settings";
+/** The name on the way to HTML, where `table` already means something. */
+const tagOf = (name: string) => `vb-${name}`;
 type Settings = { place: string; options: BlockOptions; style: string };
 
 /** "2" and "true" as a number and a boolean, anything else as text. */
@@ -58,15 +60,48 @@ export function remarkBlockOptions({ design }: { design: Design }) {
 		const name = file.path?.split("/").slice(-2).join("/") ?? "post";
 		const post = readFrontMatter(name, file);
 		const hidden = hiddenLines(file);
-		visit(tree, "containerDirective", (node: ContainerDirective) => {
-			if (!(node.name in blocks)) return;
+		const resolve = (
+			node: ContainerDirective | LeafDirective,
+			section: string,
+			attributes = node.attributes,
+		) => {
 			const place = `${name}:${(node.position?.start.line ?? 0) + hidden}`;
-			const resolved = resolveBlock(design, node.name, post, {
-				from: place,
-				values: { [node.name]: readAttributes(node.attributes) },
-			});
-			const settings: Settings = { place, ...resolved };
-			node.attributes = { [SETTINGS]: JSON.stringify(settings) };
+			const values = { [section]: readAttributes(attributes) };
+			return {
+				place,
+				...resolveBlock(design, section, post, { from: place, values }),
+			};
+		};
+
+		// A table that stands alone is drawn as if `:::table` were around it.
+		visit(tree, "table", (node, index, parent) => {
+			if (!parent || index === undefined) return;
+			if (parent.type === "containerDirective" && parent.name in blocks) return;
+			parent.children[index] = {
+				type: "containerDirective",
+				name: "table",
+				children: [node],
+				position: node.position,
+			};
+			return SKIP;
+		});
+		visit(tree, "containerDirective", (node: ContainerDirective) => {
+			if (node.name in blocks) {
+				const settings: Settings = resolve(node, node.name);
+				node.attributes = { [SETTINGS]: JSON.stringify(settings) };
+				node.name = tagOf(node.name);
+			} else if (node.name in design.admonition.types) {
+				const { options, style } = resolve(node, "admonition");
+				const types = options.types as Record<string, string>;
+				const tone = options.tones?.[0] ?? types[node.name];
+				node.attributes = { "data-tone": tone, style };
+			}
+		});
+		visit(tree, "leafDirective", (node: LeafDirective) => {
+			if (node.name !== "github") return;
+			const { repo, ...rest } = node.attributes ?? {};
+			const { options, style } = resolve(node, "github", rest);
+			node.attributes = { repo, "data-tone": options.tones[0], style };
 		});
 	};
 }
@@ -125,7 +160,7 @@ function draw(
 export const visualBlocks = (locale: string) =>
 	Object.fromEntries(
 		Object.keys(blocks).map((name) => [
-			name,
+			tagOf(name),
 			(properties: Properties | undefined, children: ElementContent[]) =>
 				draw(name, properties ?? {}, children, locale),
 		]),
