@@ -1,6 +1,7 @@
 ---
 title: Cloudflare 526 on GitHub Pages
 published: 2026-04-11
+updated: 2026-12-27
 description: 'Why Cloudflare 526 appeared on a GitHub Pages site, why it can return around Let’s Encrypt renewal time, and how to fix it.'
 image: ''
 tags: [Cloudflare, GitHub Pages, SSL, TLS, DNS]
@@ -36,13 +37,13 @@ flowchart TB
 
 ## The Hidden Conflict Between Cloudflare and GitHub Pages
 
-GitHub Pages manages certificates for custom domains automatically, but it still needs DNS to resolve in a way GitHub can verify while the certificate is being provisioned or renewed. GitHub's documentation says GitHub Pages requests those certificates from **Let's Encrypt** after its DNS checks pass. Those are **90-day certificates**, so the setup is tested again at every renewal instead of only on day one.
+GitHub Pages manages certificates for custom domains automatically, but it still needs DNS to resolve in a way GitHub can verify while the certificate is being provisioned or renewed. GitHub's documentation says GitHub Pages requests those certificates from **Let's Encrypt** after its DNS checks pass. Those are **90-day certificates**, so the setup is tested again at every renewal instead of only on day one. From February 10, 2027, Let's Encrypt [issues them for 64 days by default](https://letsencrypt.org/2026/10/07/64-day-certs), and for 45 days in 2028, so renewals will come more often.
 
 ```mermaid
 flowchart TB
     accTitle: Why the error can return at renewal
-    accDescr: A certificate lasts 90 days. At renewal GitHub checks DNS. If the check passes, a new certificate is issued. If GitHub cannot verify DNS, which can happen behind the Cloudflare proxy, provisioning retries or fails and Cloudflare may answer 526.
-    Cert[Let's Encrypt certificate, 90 days] --> Renewal[Renewal is due]
+    accDescr: A certificate comes up for renewal. Then GitHub checks DNS. If the check passes, a new certificate is issued. If GitHub cannot verify DNS, which can happen behind the Cloudflare proxy, provisioning retries or fails and Cloudflare may answer 526.
+    Cert[Let's Encrypt certificate] --> Renewal[Renewal is due]
     Renewal --> Check{Can GitHub verify DNS?}
     Check -- yes --> Cert
     Check -- no --> Stuck[Provisioning retries or fails]
@@ -95,3 +96,5 @@ The outage does not necessarily mean a brand-new mistake. It can mean an old com
 
   **On a custom domain that already relies on Cloudflare for DNS and TLS**
 :::
+
+*Updated on December 27, 2026: Let's Encrypt certificates get shorter from February 2027.*
