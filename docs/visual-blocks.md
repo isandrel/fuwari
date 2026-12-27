@@ -53,7 +53,7 @@ Cards, stats and steps take one color each, in the order of `colors`, and start 
 | `hue` | Degrees from the theme color. `0` is the theme color, so a new `siteConfig.themeColor.hue` moves the whole palette |
 | `light`, `dark` | How light the bars are in each mode, from 0 to 1 |
 
-Color only decorates or repeats a label; no block relies on it alone. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, and `light` at 0.66 or less, `dark` at 0.55 or more, so that bars stand out from the page.
+Every item keeps its own color, and the words say the same without it. Color goes in the fill, the figure or the name. Do not add a colored strip or bar to the edge of a card, a gradient border or a glow: they carry no meaning and make a page look generated. The four defaults are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, and `light` at 0.66 or less, `dark` at 0.55 or more, so that bars stand out from the page.
 
 ## Change the look
 
@@ -84,6 +84,27 @@ To change one block only, or dark mode only, set the variable again lower in the
     --vb-line: rgb(255 255 255 / 30%);
 }
 ```
+
+## Diagrams
+
+A `mermaid` fence becomes a diagram in the same palette:
+
+````markdown
+```mermaid
+flowchart TB
+    accTitle: How an item moves
+    accDescr: The checks run, and a person accepts or returns the item.
+    Work[Do the work] --> Checks{Do the checks pass?}
+    Checks -->|yes| Store[(Database)]
+    Checks -->|no| Work
+```
+````
+
+[Pele](https://pele.run) draws it twice: at build time, so the post has its diagrams without JavaScript and a mistake stops the build, and in the browser, so it fits the screen, follows a turn of the phone and can be zoomed when it is wide. The script loads only on pages with a diagram. `accTitle` and `accDescr` are read by screen readers.
+
+The shape sets the color, so the color never says something on its own: `[a box]` takes the first color of the palette, `{a decision}` or `(a rounded box)` the second, and `[(stored data)]` the third.
+
+`diagramOptions` in `src/config.ts` holds the text size and the room between boxes, with [any other option of Pele](https://pele.run/api). The colors are under "Diagrams" in `src/styles/visual-blocks.css`.
 
 ## Add or remove a block
 

@@ -283,7 +283,7 @@ My own reading of the sources. I have not measured these exact steps.
 
 ## Flows and small edits
 
-Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. Draw it from top to bottom (`TB`), so it fits a phone; a wide one keeps its text readable and scrolls sideways in its box.
+Two needs are covered without a new block. A `mermaid` fence draws a flow with branches or a loop. Draw it from top to bottom (`TB`), so it fits a phone. It is drawn again when the screen turns, and a wide one can be zoomed.
 
 ```mermaid
 flowchart TB

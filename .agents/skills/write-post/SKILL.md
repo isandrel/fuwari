@@ -70,6 +70,8 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - Close every block with `:::`. Tables need a header row.
 - Copy each value exactly as the source gives it. All values in one block share a unit.
 - A paragraph after the table or list becomes the caption. Name the source with a link there. Say when a figure is an estimate, a correlation, or the author's own arithmetic, and what a range line stands for.
+- The blocks bring their own colors: a soft fill, with the figure or name in the same color. Do not add a colored strip or bar to the edge of a card, a gradient border or a glow.
+- In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
 
 Other Markdown extras, each with a full example in this repository:
