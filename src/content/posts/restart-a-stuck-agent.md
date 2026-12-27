@@ -10,20 +10,6 @@ draft: false
 lang: "en"
 ---
 
-:::read
-- **[Context Inertia: When Agents Won't Let Go](https://www.dbreunig.com/2026/10/14/context-inertia.html)** Drew Breunig, October 14, 2026
-
-  An agent can hold on to an idea after the evidence speaks against it. Reset the session.
-
-- **[Scaling Discovery Requires Forgetting](https://arxiv.org/abs/2610.20563)** Tan et al., October 14, 2026
-
-  Stalled agents did better when they started over with only the best solution.
-
-- **[Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks](https://arxiv.org/abs/2606.02875)** Dipesh KC and Anjila Budathoki, version of August 30, 2026
-
-  The next agent needed fewer steps when it got the history.
-:::
-
 This post covers when to start a stuck coding agent over and what to tell the new
 session. It also has [three prompts to copy](#three-prompts-for-restarting-an-agent).
 
@@ -249,8 +235,8 @@ The test did improve the second prompt. The first version did not say what to do
 with uncommitted edits, and both new sessions had to guess.
 
 :::references
-- [Context Inertia: When Agents Won't Let Go](https://www.dbreunig.com/2026/10/14/context-inertia.html)
-- [Scaling Discovery Requires Forgetting](https://arxiv.org/abs/2610.20563)
-- [Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks](https://arxiv.org/abs/2606.02875)
+- [Context Inertia: When Agents Won't Let Go](https://www.dbreunig.com/2026/10/14/context-inertia.html), Drew Breunig, October 14, 2026
+- [Scaling Discovery Requires Forgetting](https://arxiv.org/abs/2610.20563), Tan et al., October 14, 2026
+- [Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks](https://arxiv.org/abs/2606.02875), Dipesh KC and Anjila Budathoki, version of August 30, 2026
 - [AI models may be capable of self-replicating without access to a datacenter](https://www.anthropic.com/research/self-replicating-ai)
 :::

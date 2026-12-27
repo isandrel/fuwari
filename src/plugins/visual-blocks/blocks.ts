@@ -4,7 +4,6 @@ import { claim } from "./claim";
 import { compare } from "./compare";
 import type { Block } from "./define";
 import { funnel } from "./funnel";
-import { read } from "./read";
 import { references } from "./references";
 import { split } from "./split";
 import { stats } from "./stats";
@@ -20,7 +19,6 @@ export const blocks: Record<string, Block> = {
 	claim,
 	compare,
 	funnel,
-	read,
 	references,
 	split,
 	stats,

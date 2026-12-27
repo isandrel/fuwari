@@ -187,8 +187,6 @@ test("wrong data stops the build with a reason", async () => {
 			":::references\n- [A](https://a.example)\n:::\n\n:::references\n- [B](https://b.example)\n:::",
 			"more than one :::references",
 		],
-		[":::read\n- **A** B\n:::", "a bold link"],
-		[":::read\n- **[A](https://a.example)**\n:::", "the author and the date"],
 		[":::claim\nOne.\n\nTwo.\n:::", "one paragraph"],
 		["[A](/posts/no-such-post/)", "is not a post"],
 		["[A](/posts/visual-blocks/)", "is a draft"],
@@ -267,9 +265,8 @@ test("a post knows the posts that link to it", async () => {
 	expect(found.map(({ address }) => address)).toEqual(["/posts/one/"]);
 });
 
-test("a kind of post opens with its block", async () => {
+test("a kind of post holds the blocks that belong to it", async () => {
 	const claim = ":::claim\nOne thing.\n:::";
-	const read = ":::read\n- **[A](https://a.example)** B, 2026\n:::";
 	const references = ":::references\n- [A](https://a.example)\n:::";
 	const as = (kind: string, ...parts: string[]) =>
 		write(parts.join("\n\n"), { frontmatter: { kind } });
@@ -277,20 +274,17 @@ test("a kind of post opens with its block", async () => {
 	expect(await as("idea", "<!-- note -->", claim, "Text")).toContain(
 		"vb-claim",
 	);
-	expect(await as("reading", read, "Text", references)).toContain("vb-read");
-	expect(await as("reading", "What this covers.", read)).toMatch(
-		/What this covers[\s\S]*vb-read/,
+	expect(await as("reading", "What this covers.", references)).toContain(
+		"What this covers",
 	);
-	for (const start of [["One.", "Two."], ["## Heading"]])
-		await expect(as("reading", ...start, read)).rejects.toThrow(
-			"opens with :::read, after 1 paragraph(s) at most",
-		);
+	await expect(as("reading", "Text", claim)).rejects.toThrow(
+		'"reading" goes without :::claim',
+	);
 	await expect(as("idea", "Text", claim)).rejects.toThrow(
 		'"idea" opens with :::claim',
 	);
 	await expect(as("idea", claim, references)).rejects.toThrow(
 		'"idea" goes without :::references',
 	);
-	await expect(as("reading", "Text")).rejects.toThrow("opens with :::read");
 	await expect(as("essay", "Text")).rejects.toThrow("there are reading, idea");
 });
