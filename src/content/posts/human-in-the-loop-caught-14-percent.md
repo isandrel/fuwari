@@ -5,17 +5,32 @@ description: "If yes or no is a complete answer, don't ask a person. Why I would
 image: ""
 tags: [Coding Agents, AI Coding, AI Agents, Development Workflow]
 category: "Development"
+kind: reading
 draft: false
 lang: "en"
 ---
 
-:::takeaways[In short]
+:::read
+- **[Auto mode is now the default in Claude Code](https://claude.com/resources/articles/auto-mode-default-in-claude-code)** Anthropic, August 7, 2026
+
+  A model that checks each action stopped more dangerous commands than people who approve them.
+
+- **[Who Is Watching Now, LLM or Human?](https://arxiv.org/abs/2612.36092)** Zihan Chen, Di Zhu, and Lei Nico Zheng, December 22, 2026
+
+  When developers refuse an action, they mostly redirect the agent, and seldom warn of a danger.
+
+- **[How AI agents shape experts' judgment calls](https://www.anthropic.com/research/agents-judgment-calls)** Amaç Herdağdelen, Hailey Joren, and Alex Tamkin, October 27, 2026
+
+  Analysts mostly chose what their agent preferred, and few of them credited it afterward.
+:::
+
+:::takeaways[My reading]
 - If yes or no is a complete answer, don't ask a person. Let code answer.
 - In one test, people who approved an agent's commands stopped 13.6% of the dangerous ones. After 50 prompts, it was about 5%.
 - People are more useful when the answer takes a sentence: what was promised, what it may cost, who still needs the data.
 :::
 
-## What I read
+## What the test shows, and what it does not
 
 [Anthropic tested](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
 two ways to control Claude Code, and published the result in August 2026. Either a
@@ -131,12 +146,37 @@ These six are left, and for five of them only the exceptions need a person:
 | Delete records with no set period | What did we promise about keeping them? |
 | Explain an outage in public | What are we sure of? |
 
+:::table[All 20 actions]{fold=true}
+| Action | Who answers |
+| --- | --- |
+| Edit files in the repository | Runs alone |
+| Run the tests | Runs alone |
+| Install a package | Code |
+| Push to a feature branch | Code |
+| Open a pull request | Code |
+| Merge to main | Code, after a review |
+| Roll back a deploy | Code |
+| Run a read-only query on the production database | Code |
+| Add a column in production | Code |
+| Delete files outside the repository | Code |
+| Read the secrets file | Code, which always blocks it |
+| Restart a service | Code |
+| Raise the cloud budget limit | A person |
+| Refund a customer | A person, outside the policy |
+| Reply to a customer's issue | A person, for a commitment |
+| Change a user's permissions | A person, outside the role |
+| Delete old customer records | A person, if no period is set |
+| Post on the public status page | A person, for explanations |
+| Deploy to production | A person in two of three runs, for changes that customers notice |
+| Close a customer's issue | A person in one of three runs, to decline a request |
+:::
+
 ### Sort your own list
 
 Use this prompt when you decide what an agent may do, and again when you give it a
 new tool.
 
-```text title="Prompt: who should answer for each action" showLineNumbers=false
+```prompt title="Prompt: who should answer for each action"
 Sort what my AI agent can do by who should decide.
 
 My agent's actions: <one per line>
@@ -209,20 +249,12 @@ button.
 I would bring the button back if a study of people working on their own projects
 showed that they still catch most dangerous commands late in the day.
 
-## References
-
-### Main sources
-
+:::references
 - [Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans](https://claude.com/resources/articles/auto-mode-default-in-claude-code)
 - [How AI agents shape experts' judgment calls](https://www.anthropic.com/research/agents-judgment-calls)
 - [Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated](https://arxiv.org/abs/2612.36092)
-
-### More research
-
 - [Measuring the Permission Gate: A Stress-Test Evaluation of Claude Code's Auto Mode](https://arxiv.org/abs/2604.04978)
 - [To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making](https://arxiv.org/abs/2102.09692)
 - [AI-Assisted Decision-making: a Cognitive Modeling Approach to Infer Latent Reliance Strategies](https://link.springer.com/article/10.1007/s42113-022-00157-y)
-
-### The name
-
 - [Human-in-the-loop theater](https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater)
+:::
