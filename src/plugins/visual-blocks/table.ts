@@ -2,7 +2,7 @@ import { z } from "astro/zod";
 import type { Element, ElementContent } from "hast";
 import { h } from "hastscript";
 import { toString as textOf } from "mdast-util-to-string";
-import { defineBlock, isElement } from "./define";
+import { defineBlock, foldable, isElement } from "./define";
 
 /** "14", "$1,000", "2.5 s", "~40%". A dash or nothing may stand for a missing one. */
 const AMOUNT =
@@ -12,8 +12,9 @@ const MISSING = /^[-–—]?$/;
 /** Every table of a post, with or without `:::table` around it. */
 export const table = defineBlock({
 	data: "table",
-	options: { pin: z.boolean(), sortable: z.boolean() },
-	draw({ data }, { pin, sortable }) {
+	options: { pin: z.boolean(), sortable: z.boolean(), fold: z.boolean() },
+	ownTitle: ({ fold }) => fold,
+	draw({ title, data, fail }, { pin, sortable, fold }) {
 		const rows: Element[] = [];
 		const collect = (nodes: ElementContent[]) => {
 			for (const node of nodes)
@@ -40,16 +41,17 @@ export const table = defineBlock({
 				return;
 			for (const row of cells) row[index].properties.className = ["vb-number"];
 		});
-		return [
-			h(
-				"div",
-				{
-					class: "vb-scroll",
-					"data-pin": pin ? "" : undefined,
-					"data-sortable": sortable ? "" : undefined,
-				},
-				data,
-			),
-		];
+		const content = h(
+			"div",
+			{
+				class: "vb-scroll",
+				"data-pin": pin ? "" : undefined,
+				"data-sortable": sortable ? "" : undefined,
+			},
+			data,
+		);
+		if (!fold) return [content];
+		if (!title) return fail("needs a [Title] to fold under");
+		return [foldable(title, body.length, false, content)];
 	},
 });

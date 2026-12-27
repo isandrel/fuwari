@@ -1,0 +1,21 @@
+---
+import { mentionsOf } from "@/plugins/visual-blocks/posts";
+
+interface Props {
+	slug: string;
+	/** From config/default/elements/link.toml. Nothing is shown without it. */
+	title?: string;
+	class?: string;
+}
+
+const { slug, title, class: className } = Astro.props;
+const posts = title ? mentionsOf(`/posts/${slug}/`) : [];
+---
+{posts.length > 0 && (
+    <nav class:list={["custom-md vb-mentions", className]} aria-label={title}>
+        <p>{title}</p>
+        <ul>
+            {posts.map((post) => <li><a href={post.address}>{post.title}</a></li>)}
+        </ul>
+    </nav>
+)}

@@ -5,8 +5,10 @@ import { umamiConfig } from "../src/config";
 
 const posts = [
 	...(await publishedPaths()),
-	// The examples are a draft, so they come from the development server.
-	`http://localhost:${draftPort}/posts/visual-blocks/`,
+	// The examples are drafts, so they come from the development server.
+	...["visual-blocks", "example-reading-notes", "example-my-take"].map(
+		(slug) => `http://localhost:${draftPort}/posts/${slug}/`,
+	),
 ];
 
 /** Smallest text in a diagram that can still be read, in CSS pixels. */
@@ -155,7 +157,7 @@ const drawn = '.mermaid[data-live="drawn"] > svg';
 function weakestContrast(page: Page) {
 	return page
 		.locator(
-			".markdown-content a:not(.no-styling, .anchor), .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
+			".markdown-content a:not(.no-styling, .anchor), .vb-cite a, .post-kind, .bdm-title, .admonition p, .vb :is(th, td, .vb-title, .vb-name, .vb-label, .vb-value, .vb-body, figcaption)",
 		)
 		.evaluateAll((texts) => {
 			const context = Object.assign(document.createElement("canvas"), {

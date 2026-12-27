@@ -1,0 +1,7 @@
+# The sources of a post, closed until a reader opens them: :::references
+tones = ["blue"]
+title = "References"      # when the block has no [Title] of its own
+more = "Further reading"  # over the sources that the text does not link
+back = "↑"                # leads from a source to its place in the text
+open = false
+body = "0.875rem"

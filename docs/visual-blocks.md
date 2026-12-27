@@ -20,15 +20,18 @@ A paragraph after the data is the caption. Name the source here.
 
 | Block | Shows | Holds |
 | --- | --- | --- |
+| `read` | What a post responds to, at its top. See [Kinds of post](#kinds-of-post) | `- **[Title](https://…)** author, date`, then their point |
+| `claim` | The one sentence that a post argues for, at its top | One paragraph |
 | `takeaways` | The few points to leave with. Needs a title | `- One point` |
 | `stats` | Two to four separate findings | `- **40% lower** what it means` |
-| `bars` | Amounts to compare, with a range if known | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
+| `bars` | Amounts to compare, with a range if known. A row without a value starts a group, so pairs stand together | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
 | `split` | The parts of one whole | `\| Part \| Share \|`, and optionally `\| Note \|` |
 | `funnel` | How many are left after each step | `\| Step \| Count \|` |
 | `cards` | Two to four things side by side, or code before and after | `- **Name** what it is` |
 | `compare` | Two things, row by row. The first row becomes the large figures | `\| \| One \| Other \|` |
 | `trend` | One value over time, in equal steps, with one event | `\| Time \| Value \|`, and optionally `\| Note \|` |
 | `steps` | A short procedure | `1. **Do this** why or how` |
+| `references` | The sources of the post, at its end. See [Sources and links between posts](#sources-and-links-between-posts) | `- [Title of the source](https://…)` |
 
 Tables need a header row. Wrong data, such as mixed units or shares that miss 100%, stops the build and says why. The RSS feed gets the same data as ordinary tables and lists.
 
@@ -54,10 +57,12 @@ The name of a file is the name of its section, and a new file is found by itself
 | `theme/sizes.toml` | Spacing, corners, height of bars, size of text |
 | `theme/motion.toml` | What moves, and how fast |
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
+| `posts/kinds.toml` | The kinds of post: name, icon and color, and the block each opens with |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
 | `elements/table.toml` | Every table of a post |
 | `elements/admonition.toml` | Notes: a tone for each type |
 | `elements/github.toml` | The card of a repository |
+| `elements/link.toml` | The card over a link, and the posts that link to a post |
 | `elements/code.toml` | Code blocks: corners, size of text, colors of marked lines |
 
 ### For the whole site
@@ -91,7 +96,7 @@ design:
     tones: [violet, rose]
 ```
 
-This takes every section except `tones` and `colors`, which are for the whole site.
+This takes every section except `tones`, `colors`, `code` and `kinds`, which are for the whole site.
 
 ### For one block
 
@@ -139,6 +144,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `cards` | `min-width` | `"13rem"` | Narrowest card before the row breaks |
 | `cards` | `code-min-width` | `"18rem"` | The same when a card holds code |
 | `cards` | `columns` | `0` | Cards in a row when there is room. `0` fits as many as the width allows, and four go two by two |
+| `claim` | `tones` | `["blue"]` | Not visible: the sentence has the color of a heading |
+| `claim` | `name` | `"1.375rem"` | Overrides the size above |
 | `compare` | `tones` | `["blue", "amber"]` | One for each column |
 | `compare` | `name` | `"1.0625rem"` | Overrides the size above |
 | `compare` | `figure` | `"1.875rem"` | Text: the values of the first row |
@@ -147,6 +154,14 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `funnel` | `bar` | `"1.25rem"` | Overrides the size above |
 | `funnel` | `share-digits` | `2` | Significant digits of the share between two steps. The number format follows `siteConfig.lang` |
 | `funnel` | `share-prefix` | `"↓ "` | Before that share |
+| `read` | `tones` | `["blue"]` | Not visible: the card has an outline and no color |
+| `read` | `title` | `"What I read"` | When the block has no title of its own |
+| `references` | `tones` | `["blue"]` | Under the pointer |
+| `references` | `title` | `"References"` | When the block has no title of its own |
+| `references` | `more` | `"Further reading"` | Over the sources that the text does not link |
+| `references` | `back` | `"↑"` | Leads from a source to its place in the text |
+| `references` | `open` | `false` | Whether the list starts open |
+| `references` | `body` | `"0.875rem"` | Overrides the size above |
 | `split` | `tones` | `["blue", "amber", "violet", "rose"]` | One for each part, so their number is also the most parts |
 | `split` | `bar` | `"1.5rem"` | Overrides the size above |
 | `split` | `tolerance` | `2` | How many points the shares may miss 100% by, because published shares are rounded |
@@ -164,7 +179,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `trend` | `lines` | `3` | Faint lines across, about this many |
 | `trend` | `zero` | `true` | Start at zero. `false` starts near the smallest value |
 
-`elements/*.toml`, for what the theme draws from plain Markdown. `theme/sizes.toml` applies to the first three too, and a post can set their keys again:
+`elements/*.toml`, for what the theme draws from plain Markdown. `theme/sizes.toml` applies to all but `code`, and a post can set their keys again:
 
 | Element | Key | Default | What it does |
 | --- | --- | --- | --- |
@@ -172,12 +187,31 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `table` | `padding` | `"0.625rem 0.875rem"` | Inside a cell |
 | `table` | `pin` | `true` | The first column stays while a wide table scrolls |
 | `table` | `sortable` | `false` | A press on a column name sorts the rows |
+| `table` | `fold` | `false` | Closed under its title, with the count of its rows. Needs a title |
 | `admonition` | `types` | `note` blue, `tip` cyan, `important` violet, `warning` amber, `caution` rose | The tone of each type |
 | `admonition` | `padding` | `"0.875rem 1.125rem 0.875rem 1.5rem"` | Inside a note |
 | `github` | `tones` | `["blue"]` | Color of the card |
 | `github` | `padding` | `"1.125rem 1.375rem"` | Inside the card |
+| `link` | `tones` | `["blue"]` | Edge of the card |
+| `link` | `preview` | `true` | A card opens over the number of a source and over a link to another post |
+| `link` | `delay` | `150` | Milliseconds the pointer rests on a link before the card opens |
+| `link` | `width` | `"20rem"` | Widest card |
+| `link` | `all` | `"All references"` | The way to the list, in the card of a source |
+| `link` | `mentions` | `true`, on this site `false` | The posts that link to a post are listed at its end |
+| `link` | `mentions-title` | `"Mentioned in"` | Over them |
 | `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
+| `code` | `prompt.tone` | `"amber"` | A part of a prompt that the reader fills in |
 | `code` | `marks` | `del` 0, `ins` 180, `mark` 250 | Hue of marked lines |
+
+`posts/kinds.toml` has one table for each kind, by the name that the front matter uses:
+
+| Key | `reading` | `idea` | What it does |
+| --- | --- | --- | --- |
+| `label` | `"Reading notes"` | `"My take"` | The words beside the length of the post |
+| `icon` | `"menu-book-outline-rounded"` | `"lightbulb-outline-rounded"` | A name from [Material Symbols](https://icon-sets.iconify.design/material-symbols/) |
+| `tone` | `"blue"` | `"amber"` | Color of both |
+| `opens` | `"read"` | `"claim"` | The block that must stand first |
+| `without` | `["claim"]` | `["read", "references"]` | Blocks that stop the build |
 
 Colors in `theme/tones.toml` have a `hue` in degrees from the theme color, so a new `siteConfig.themeColor.hue` moves them all, and the lightness of a bar in `light` and `dark` mode. The four that blocks use are far enough apart for color-blind readers on a white and on a dark card. Keep a clear step in lightness between neighbors when you change them, `light` at 0.66 or less, and `dark` at 0.55 or more.
 
@@ -213,9 +247,66 @@ These touch files of the theme, so look here after an update from upstream Fuwar
 | --- | --- | --- |
 | `src/plugins/rehype-component-admonition.mjs` | Passes `dataTone` and `style` on | Tone and overrides |
 | `src/plugins/rehype-component-github-card.mjs` | The same | Tone and overrides |
-| `astro.config.mjs` | Code blocks read `design.code`; `remarkBlockOptions` and `visualBlocks` are added | Values from the config folder |
+| `astro.config.mjs` | Code blocks read `design.code`; `remarkBlockOptions`, `visualBlocks` and `rehypeLinks` are added | Values from the config folder |
+| `src/pages/posts/[...slug].astro` | `PostMentions` after the text of the post | The posts that link here |
 
 All styles are in `src/styles/visual-blocks.css`.
+
+## Kinds of post
+
+`kind` in the front matter says what a post is. Its name shows beside the length of the post, on the post and in the lists, and as an icon in the archive.
+
+| | `kind: reading` | `kind: idea` |
+| --- | --- | --- |
+| For | I read something, understood it, and have my own view of it | A thought of my own |
+| Opens with | `:::read`: what I read, and their point | `:::claim`: the sentence I argue for |
+| Then | `:::takeaways[My reading]`, then the post | Argument, example, drawing, objection |
+| Sources | `:::references` at the end | Few, linked in the sentence. No list |
+| Example | `src/content/posts/example-reading-notes.md` | `src/content/posts/example-my-take.md` |
+
+A post without `kind`, such as a guide, looks as before. The build stops when a post does not open with the block of its kind. A new kind needs only a table in `config/site/posts/kinds.toml`.
+
+`src/components/PostKind.astro` draws the label. These files of the theme show it: `src/components/PostCard.astro`, `src/components/ArchivePanel.svelte`, `src/pages/archive.astro` and `src/pages/posts/[...slug].astro`.
+
+## Sources and links between posts
+
+Link the words of the text to the source, and put one list at the end:
+
+```markdown
+Most of the waiting came from [handovers](https://example.com/study).
+
+:::references
+- [Example Study: Where the Waiting Comes From](https://example.com/study)
+- [Example Handbook](https://example.com/handbook)
+:::
+```
+
+The rest happens at build time. Every link to a listed source gets a small number, in the order of the text, and the list follows that order. A source that the text does not link stands under "Further reading". A link to a section (`…/study#method`) counts for its page when the section is not listed itself. A link to a site that is not listed stays an ordinary link.
+
+| Reader | Number in the text | Link to another post |
+| --- | --- | --- |
+| Pointer | Rest on it for the card, press to keep it open | Rest on it for the card, press to go there |
+| Finger | Tap for the card, tap beside it to close | Tap to go there |
+| Keyboard | Enter for the card, Tab into it, Escape to close | The card shows while the link has the focus |
+| No JavaScript | Leads to the source in the list | An ordinary link |
+
+A link to another post is `/posts/my-post/`, and to a section of the same post `#its-heading`. The build stops at an item without a link, a source listed twice, a second list, and at a link to a post, a draft or a section that is not there.
+
+With `mentions`, a post lists the posts that link to it. Nothing is written for this in the post.
+
+The files are `references.ts` (the list), `links.ts` (numbers, checks and the card) and `posts.ts` (titles, and who links to whom) in `src/plugins/visual-blocks`, `src/scripts/link-cards.ts` and `src/components/PostMentions.astro`.
+
+## Prompts to copy
+
+A `prompt` fence holds a prompt or a checklist that the reader copies. Lines wrap to the width of the screen, the copy button returns them as they were written, and `<angle brackets>` mark what the reader fills in.
+
+````markdown
+```prompt title="Prompt: find the stale rules"
+Read AGENTS.md in <your repository>. For each rule, name the file that proves it is still true.
+```
+````
+
+The color of the blanks is `prompt.tone` in `config/default/elements/code.toml`. `collapse={8-20}` folds lines of a very long one. The code is in `src/plugins/expressive-code/prompt.ts`.
 
 ## Diagrams
 
@@ -253,4 +344,4 @@ A new color needs only its table in a `tones.toml`.
 
 ## Use them in another Astro site
 
-Copy the `config` folder, `src/plugins/visual-blocks`, the stylesheet, and from `astro.config.mjs` the lines with `loadDesign`, `remarkBlockOptions` and `visualBlocks`, with the three plugins they rely on: `remark-directive`, `src/plugins/remark-directive-rehype.js` and `rehype-components`. Put `designToCss(loadDesign())` in a `<style>` in the head, as in `src/layouts/Layout.astro`. The packages are `smol-toml` and, for diagrams, `pele`. The stylesheet expects the theme's color variables (`--hue`, `--card-bg`, `--line-divider`) and headings color (`--tw-prose-headings`, from Tailwind Typography), and a `custom-md` class around the post.
+Copy the `config` folder, `src/plugins/visual-blocks`, the stylesheet, and from `astro.config.mjs` the lines with `loadDesign`, `remarkBlockOptions`, `visualBlocks` and `rehypeLinks`, with the three plugins they rely on: `remark-directive`, `src/plugins/remark-directive-rehype.js` and `rehype-components`. Put `designToCss(loadDesign())` in a `<style>` in the head, as in `src/layouts/Layout.astro`. The packages are `smol-toml` and, for diagrams, `pele`. The stylesheet expects the theme's color variables (`--hue`, `--card-bg`, `--line-divider`) and headings color (`--tw-prose-headings`, from Tailwind Typography), and a `custom-md` class around the post.

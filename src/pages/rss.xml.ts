@@ -6,8 +6,10 @@ import MarkdownIt from "markdown-it";
 import sanitizeHtml from "sanitize-html";
 import { siteConfig } from "@/config";
 import { visualBlocksToMarkdown } from "@/plugins/visual-blocks";
+import { loadDesign } from "@/plugins/visual-blocks/design";
 
 const parser = new MarkdownIt();
+const design = loadDesign();
 
 function stripInvalidXmlChars(str: string): string {
 	return str.replace(
@@ -28,7 +30,7 @@ export async function GET(context: APIContext) {
 			const content =
 				typeof post.body === "string" ? post.body : String(post.body || "");
 			const cleanedContent = stripInvalidXmlChars(
-				visualBlocksToMarkdown(content),
+				visualBlocksToMarkdown(content, design),
 			);
 			return {
 				title: post.data.title,
