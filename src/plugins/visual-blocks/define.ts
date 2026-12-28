@@ -119,6 +119,40 @@ export function readRows(
 	return rows;
 }
 
+/**
+ * Takes the columns with these names out of the table, and gives their cells for each
+ * row. Case does not matter, and the other columns keep their places.
+ */
+export function takeColumns<Key extends string>(
+	{ data }: Context,
+	names: Record<Key, string>,
+): Partial<Record<Key, Element>>[] {
+	const rows = data.children
+		.filter((node): node is Element => isElement(node, "thead", "tbody"))
+		.flatMap(({ children }) => children)
+		.filter((node): node is Element => isElement(node, "tr"));
+	const cellsOf = (row: Element) =>
+		row.children.filter((node): node is Element => isElement(node, "th", "td"));
+	const plain = (text: string) => text.trim().toLowerCase();
+	const heads = cellsOf(rows[0]).map((head) => plain(textOf(head)));
+	const found = (Object.keys(names) as Key[])
+		.map((key) => ({ key, at: heads.indexOf(plain(names[key])) }))
+		.filter(({ at }) => at >= 0);
+	return rows
+		.map((row) => {
+			const cells = cellsOf(row);
+			const taken = found.map(({ key, at }) => [key, cells[at]]);
+			row.children = cells.filter(
+				(_, index) => !found.some(({ at }) => at === index),
+			);
+			return Object.fromEntries(taken) as Partial<Record<Key, Element>>;
+		})
+		.slice(1);
+}
+
+export const isFilled = (cell?: Element): cell is Element =>
+	cell !== undefined && textOf(cell).trim() !== "";
+
 export type Amount = { text: string; value: number; unit: string };
 
 /** Reads "77%", "+77%", "$1,000" or "2.5 s" and keeps the text as written. */
