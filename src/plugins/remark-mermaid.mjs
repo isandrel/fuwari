@@ -17,7 +17,12 @@ const escapeAttribute = (value) =>
 export function remarkMermaid({ design }) {
 	return (tree, file) => {
 		const post = readFrontMatter(file.path ?? "post", file);
-		const options = diagramOptions(readDesign([...design.layers, post]));
+		const settings = readDesign([...design.layers, post]);
+		const options = diagramOptions(settings);
+		const { enabled, ...view } = settings.diagram.view;
+		const viewAttribute = enabled
+			? ` data-view="${escapeAttribute(JSON.stringify(view))}"`
+			: "";
 		let count = 0;
 		const draw = (source) => {
 			count += 1;
@@ -25,7 +30,7 @@ export function remarkMermaid({ design }) {
 				...options,
 				idPrefix: `diagram-${count}-`,
 			});
-			return `<div class="mermaid" data-source="${escapeAttribute(source)}" data-options="${escapeAttribute(JSON.stringify(options))}">${svg}</div>`;
+			return `<div class="mermaid" data-source="${escapeAttribute(source)}" data-options="${escapeAttribute(JSON.stringify(options))}"${viewAttribute}>${svg}</div>`;
 		};
 		const transform = (node) => {
 			node.children?.forEach((child, index) => {

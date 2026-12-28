@@ -133,6 +133,18 @@ const schema = z
 				"wrapping-width": z.number().positive(),
 				"node-spacing": z.number().positive(),
 				shapes: z.record(z.string()),
+				view: z
+					.object({
+						enabled: z.boolean(),
+						scale: z.number().min(1),
+						zoom: z.number().min(1),
+						open: z.string(),
+						close: z.string(),
+						"zoom-in": z.string(),
+						"zoom-out": z.string(),
+						reset: z.string(),
+					})
+					.strict(),
 			})
 			.strict(),
 		admonition,

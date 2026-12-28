@@ -59,7 +59,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `posts/kinds.toml` | The kinds of post: name, icon and color, and the blocks it needs or goes without |
 | `posts/markdown.toml` | Posts as Markdown. See [Markdown for AI tools](markdown-for-ai.md) |
 | `posts/share.toml` | The picture beside a link to a post. See [Share pictures](share-pictures.md) |
-| `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
+| `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape, the full screen |
 | `elements/table.toml` | Every table of a post |
 | `elements/admonition.toml` | Notes: a tone for each type |
 | `elements/github.toml` | The card of a repository |
@@ -340,11 +340,20 @@ flowchart TB
 ```
 ````
 
-[Pele](https://pele.run) draws it twice: at build time, so the post has its diagrams without JavaScript and a mistake stops the build, and in the browser, so it fits the screen, follows a turn of the phone and can be zoomed when it is wide. The script loads only on pages with a diagram. `accTitle` and `accDescr` are read by screen readers.
+[Pele](https://pele.run) draws it twice: at build time, so the post has its diagrams without JavaScript and a mistake stops the build, and in the browser, so it fits the screen and follows a turn of the phone. The script loads only on pages with a diagram. `accTitle` and `accDescr` are read by screen readers.
 
 The shape sets the color, so the color never says something on its own: `[a box]` takes the first color of the palette, `{a decision}` or `(a rounded box)` the second, and `[(stored data)]` the third.
 
-`config/default/elements/diagram.toml` holds these tones, the text size and the room between boxes.
+A press on a diagram, or on the small button in its corner, opens it on the full screen. There it can be zoomed with two fingers, the wheel, a double press, the buttons or `+` and `-`, and moved by dragging or with the arrow keys. `Esc` and `0` show all of it again, and `Esc` closes. Without JavaScript there is no button. The code is in `src/scripts/diagram-view.ts`, and the zoom itself comes with Pele. The idea came from [Firefly](https://github.com/CuteLeaf/Firefly), another fork of Fuwari.
+
+`config/default/elements/diagram.toml` holds these tones, the text size, the room between boxes and, under `[view]`, the full screen. To leave it out of one post:
+
+```yaml
+design:
+  diagram:
+    view:
+      enabled: false
+```
 
 ## Embed a sample in HTML
 
