@@ -8,6 +8,8 @@ category: "Development"
 kind: reading
 draft: false
 lang: "en"
+series: coding-agents
+part: 4
 ---
 
 This post covers what three studies from 2026 found about approving an agent's
