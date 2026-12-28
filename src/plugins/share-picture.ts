@@ -22,7 +22,7 @@ function fontFile(path: string): string {
 	if (path.endsWith(".woff")) {
 		const folder = mkdtempSync(join(tmpdir(), "share-font-"));
 		file = join(folder, `${basename(path, ".woff")}.ttf`);
-		writeFileSync(file, woffToTtf(readFileSync(path)));
+		writeFileSync(file, woffToTtf(new Uint8Array(readFileSync(path))));
 	}
 	fonts.set(path, file);
 	return file;
