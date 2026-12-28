@@ -34,7 +34,7 @@ The slug becomes the permanent address, so make it short, lowercase and hyphenat
 title: "Setting Up Example on Cloudflare Workers"
 published: 2026-01-31
 description: "One sentence on what the reader gets. Search results and link previews show it."
-image: ""            # or ./cover.jpg, with the post in its own folder as index.md
+image: ""            # or ./cover.jpg, with the post in its own folder as index.md. Links show it, or else a card with the title
 tags: [Cloudflare Workers, Self-Hosting]
 category: "Development"
 kind: reading        # or idea; leave the line out for an explainer or a guide

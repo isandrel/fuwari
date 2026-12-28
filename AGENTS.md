@@ -13,6 +13,7 @@ Isandrel's Blog, live at <https://blog.isandrel.com>. A static [Astro](https://a
 | `astro.config.mjs` | The site address (`site`) and Markdown plugins |
 | `src/plugins/` | Markdown extensions, such as the visual blocks, sources and links between posts (`visual-blocks/`, styled in `src/styles/visual-blocks.css`, guide in `docs/visual-blocks.md`) |
 | `functions/` | Runs on Cloudflare Pages, only for `/posts/*` (`public/_routes.json`): gives a post as Markdown to tools that ask for it. Guide: `docs/markdown-for-ai.md` |
+| `src/pages/share/` | The picture that apps show beside a link, drawn from the title of a post. Guide: `docs/share-pictures.md` |
 | `src/embeds/` | Samples that a post shows with `:::embed`: plain HTML and CSS, one file each. Drawn by `src/plugins/embeds.ts` |
 | `scripts/` | `new-post.js`, build checks (`check-seo.mjs`), live check (`check-analytics.mjs`) |
 | `e2e/` | Playwright tests for the built site, and for drafts on the development server |
@@ -36,7 +37,7 @@ Pull requests run the same checks and keep pictures of the home page and of ever
 
 - Everything here is public. Sign as "Isandrel". No real name, private e-mail, home path, account ID or token, in files, commits, pull requests or pictures.
 - Keep changes to theme files small, so upstream updates still merge.
-- `draft: true` hides a post from the live site: lists, tags, categories, search, RSS, sitemap, `/llms.txt`, its Markdown and its own address, which redirects to the home page. The build fails if a draft leaks.
+- `draft: true` hides a post from the live site: lists, tags, categories, search, RSS, sitemap, `/llms.txt`, its Markdown, its share picture and its own address, which redirects to the home page. The build fails if a draft leaks.
 - The theme's example posts (`category: Examples`) are hidden this way on purpose. They stay as the reference for Markdown features. Set `draft: false` to bring one back.
 - The site address is also set in the `umami-proxy` Worker. Change both together; see `check-analytics`.
 - Use Conventional Commits with an emoji prefix, for example `📝 docs: add rclone guide`.

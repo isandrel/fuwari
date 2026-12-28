@@ -98,6 +98,21 @@ for (const address of urls) {
 		),
 		`Indexable page has noindex: ${address}`,
 	);
+	const picture = meta.find((tag) => tag.property === "og:image")?.content;
+	assert.ok(picture, `Missing share picture: ${address}`);
+	if (new URL(picture).origin === origin) {
+		const file = await readFile(
+			path.join(output, decodeURIComponent(new URL(picture).pathname)),
+		);
+		const width = meta.find((tag) => tag.property === "og:image:width");
+		// A PNG holds its width at byte 16.
+		if (width)
+			assert.equal(
+				file.readUInt32BE(16),
+				Number(width.content),
+				`Share picture has another size than the page says: ${address}`,
+			);
+	}
 	const title = html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1];
 	assert.ok(title, `Missing title: ${address}`);
 	assert.ok(!titles.has(title), `Duplicate title: ${address}`);
@@ -199,6 +214,11 @@ for (const draft of drafts) {
 		read(path.join(draft, "index.md")),
 		{ code: "ENOENT" },
 		`Draft has public Markdown: ${draft}`,
+	);
+	await assert.rejects(
+		read(`${draft.slice(0, -1).replace("/posts/", "share/")}.png`),
+		{ code: "ENOENT" },
+		`Draft has a public share picture: ${draft}`,
 	);
 }
 for (const slug of [
