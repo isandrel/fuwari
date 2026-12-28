@@ -3,6 +3,7 @@ import { draftPort } from "../playwright.config";
 import { publishedPaths } from "../scripts/drafts.mjs";
 import { umamiConfig } from "../src/config";
 import { SMALLEST_CONTRAST, weakestContrast } from "./contrast";
+import { findStrips } from "./strips";
 
 const posts = [
 	...(await publishedPaths()),
@@ -182,6 +183,7 @@ for (const address of posts) {
 			expect(content, "the page scrolls sideways").toBeLessThanOrEqual(screen);
 			expect(await findBrokenText(page)).toEqual({ cut: [], overlapping: [] });
 			expect(await findCoveredCode(page), "code under the badge").toEqual([]);
+			expect(await findStrips(page), "colored strips").toEqual([]);
 
 			expect(await weakestContrast(page, COLORED_TEXT)).toBeGreaterThanOrEqual(
 				SMALLEST_CONTRAST,
@@ -203,6 +205,29 @@ for (const address of posts) {
 		});
 	}
 }
+
+test("strips are found on cards and behind column names, not in samples", async ({
+	page,
+}) => {
+	await page.setContent(`<div id="post-container">
+		<p style="border: 3px solid">A frame</p>
+		<p style="border-bottom: 1px solid">A line</p>
+		<p style="border-top: 3px solid">A card</p>
+		<div id="sample"></div>
+		<table>
+			<thead><tr style="background: #def"><th>Name</th></tr></thead>
+			<tbody><tr><td></td></tr></tbody>
+		</table>
+	</div>`);
+	await page.locator("#sample").evaluate((host) => {
+		host.attachShadow({ mode: "open" }).innerHTML =
+			'<p style="border-left: 3px solid">A mock-up</p>';
+	});
+	expect(await findStrips(page)).toEqual([
+		"strip on p: A card",
+		"band on table: Name",
+	]);
+});
 
 test("a diagram follows the switch between light and dark", async ({
 	page,

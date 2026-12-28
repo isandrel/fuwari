@@ -133,8 +133,9 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 - Blocks move a little when they come into view and answer to the pointer, a tap and the keyboard. The text must not depend on it. To keep one still: `{enter=false hover=false}`.
 - Plain tables, notes and `::github` cards have the same look without a block. Put `:::table[Title]{sortable=true}` around a long table that readers will want to sort, and nothing around the others. `{fold=true}` closes a long table under its title.
 - A count in a post comes with its full table: "31 of 132" needs the 132, folded, so that a reader can check it.
-- The blocks bring their own colors: a soft fill, with the figure or the point in the same color. Do not add a colored strip to the edge of a card, a gradient border or a glow.
+- The blocks bring their own colors: a soft fill, with the figure or the point in the same color. Never add a strip of color, gray included, to the edge of a card, a box or a table, a colored band behind column names, a gradient border or a glow. The tests fail on strips and bands.
 - A sample for `:::embed` is one HTML file with its own CSS and no script. It needs no component, and the caption says that it is a mock-up. Start from `src/embeds/example.html`; the rules are in `docs/visual-blocks.md`.
+- Keep two looks apart. A mock-up of another product shows the original as it is, with its colors and strips, and nothing that you added; compare it with the real thing before you publish. The blog's own blocks and tables follow the owner's look, as above. Never restyle a mock-up to the owner's taste, and never take the look of a mock-up into a block.
 - In a diagram, `{a decision}` and `[(stored data)]` get a color of their own, so use the shape that fits. Keep the words in a box short, and draw from top to bottom (`TB`).
 - Labels and numbers are drawn as text, so they need no separate description. Wrong data stops the build with the reason.
 

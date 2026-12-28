@@ -981,10 +981,6 @@
         background: var(--vb-row);
     }
 
-    thead tr {
-        --vb-row: var(--vb-color-tint);
-    }
-
     th, td {
         padding: var(--vb-padding);
         border: 0;
