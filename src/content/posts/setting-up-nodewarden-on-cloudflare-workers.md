@@ -9,6 +9,9 @@ tags: [NodeWarden, Cloudflare Workers, D1, R2, Self-Hosting]
 category: "Development"
 draft: false
 lang: "en"
+design:
+  outdated:
+    enabled: true
 ---
 
 [NodeWarden](https://github.com/shuaiplus/NodeWarden) runs a

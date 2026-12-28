@@ -39,6 +39,9 @@ tags: [Cloudflare Workers, Self-Hosting]
 category: "Development"
 kind: reading        # or idea; leave the line out for an explainer or a guide
 series: my-series    # with part: 2, only when the post belongs to one (docs/post-series.md)
+design:              # only in a setup guide: a line warns the reader when it gets old (docs/outdated-note.md)
+  outdated:
+    enabled: true
 draft: true          # until the owner approves it
 lang: "en"
 ---
