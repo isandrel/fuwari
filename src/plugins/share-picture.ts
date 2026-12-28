@@ -28,7 +28,7 @@ function fontFile(path: string): string {
 	return file;
 }
 
-const escape = (text: string) =>
+const toMarkup = (text: string) =>
 	text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
 /** Text as a picture of its own, as large as its letters. */
@@ -39,7 +39,7 @@ async function write(
 ) {
 	const { data, info } = await sharp({
 		text: {
-			text: `<span foreground="${style.color}">${escape(text)}</span>`,
+			text: `<span foreground="${style.color}">${toMarkup(text)}</span>`,
 			font: style.font,
 			fontfile: fontFile(style.file),
 			rgba: true,
