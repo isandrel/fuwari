@@ -1,0 +1,21 @@
+name: Temporary pictures
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bunx playwright install --with-deps chromium webkit
+      - run: bunx playwright test bars-legend --workers=4
+      - if: always()
+        run: |
+          for file in test-results/pictures/{iphone,ipad,desktop}/{bars,split}-*.jpg; do
+            echo "PIC $file $(base64 -w0 "$file")"
+          done
