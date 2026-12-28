@@ -88,6 +88,22 @@ test("a reader can zoom, move and see all of it again", async ({ page }) => {
 	await expect(view(page)).toHaveCount(0);
 });
 
+test("the keys zoom, and Esc shows all of it before it closes", async ({
+	page,
+	isMobile,
+}) => {
+	test.skip(isMobile, "No keys");
+	await page.goto(post);
+	await button(page).click();
+	const whole = await part(page);
+	await page.keyboard.press("+");
+	expect((await part(page))[3]).toBeLessThan(whole[3]);
+	await page.keyboard.press("Escape");
+	expect(await part(page)).toEqual(whole);
+	await page.keyboard.press("Escape");
+	await expect(view(page)).toHaveCount(0);
+});
+
 test("a press on the diagram opens it, and one beside it closes it", async ({
 	page,
 }) => {
