@@ -20,7 +20,7 @@ export function findStrips(page: Page) {
 			const name = `${box.tagName.toLowerCase()}: ${text}`;
 			const style = getComputedStyle(box);
 			const edges = (["Top", "Right", "Bottom", "Left"] as const).map((side) =>
-				/[,/] 0\)$/.test(style[`border${side}Color`])
+				/^rgba.*, 0\)$|\/ 0\)$/.test(style[`border${side}Color`])
 					? 0
 					: Number.parseFloat(style[`border${side}Width`]),
 			);
