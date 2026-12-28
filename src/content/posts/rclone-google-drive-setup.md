@@ -7,6 +7,9 @@ image: ''
 tags: [Rclone, Google Drive, Cloud Storage, API, CLI]
 category: 'Development'
 draft: false
+design:
+  outdated:
+    enabled: true
 ---
 
 ## Overview

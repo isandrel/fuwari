@@ -7,6 +7,9 @@ image: ''
 tags: [GenAI, AI, IDE, MCP, CLI, Development Tools]
 category: 'Development'
 draft: false
+design:
+  outdated:
+    enabled: true
 ---
 
 ## Overview
