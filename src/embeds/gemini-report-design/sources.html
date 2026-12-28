@@ -1,0 +1,125 @@
+<style>
+    .paragraph + .paragraph {
+        margin-top: 1rem;
+    }
+
+    /* Its room is always there, so the lines do not move when the numbers come. */
+    sup {
+        display: inline-block;
+        min-width: 1.125rem;
+        border-radius: 0.5rem;
+        background: var(--tint);
+        font-size: 0.6875rem;
+        line-height: 1rem;
+        text-align: center;
+        vertical-align: 0.375em;
+        visibility: hidden;
+    }
+
+    .pill {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 1.5rem;
+        border-radius: 0.75rem;
+        background: var(--tint);
+        line-height: 1;
+        vertical-align: middle;
+        cursor: pointer;
+    }
+
+    .pill:hover {
+        background: var(--line);
+    }
+
+    .pill input {
+        position: absolute;
+        inset: -0.5rem 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .pill.close, .strip {
+        display: none;
+    }
+
+    .frame:has([value="1"]:checked) .first sup,
+    .frame:has([value="2"]:checked) .second sup {
+        visibility: visible;
+    }
+
+    .frame:has([value="1"]:checked) .first .pill.close,
+    .frame:has([value="2"]:checked) .second .pill.close {
+        display: inline-grid;
+    }
+
+    .frame:has([value="1"]:checked) .first .pill.open,
+    .frame:has([value="2"]:checked) .second .pill.open {
+        display: none;
+    }
+
+    .frame:has([value="1"]:checked) .first .strip,
+    .frame:has([value="2"]:checked) .second .strip {
+        display: flex;
+    }
+
+    .strip {
+        gap: 0.5rem;
+        overflow-x: auto;
+        margin-top: 0.75rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .strip:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    .card {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.75rem;
+        width: 12.5rem;
+        padding: 0.75rem;
+        border-radius: 1rem;
+        background: var(--tint);
+        font-size: 0.8125rem;
+    }
+
+    .card:hover {
+        background: var(--line);
+    }
+
+    .site::before {
+        content: "";
+        display: inline-block;
+        width: 0.875rem;
+        height: 0.875rem;
+        margin-right: 0.375rem;
+        border-radius: 50%;
+        background: var(--accent);
+        vertical-align: -0.125em;
+    }
+</style>
+<div class="frame">
+    <div class="paragraph first">
+        <p>The town has 1,200 street trees.<sup>1</sup> Most of them are lindens and maples, planted along the first tram line.<sup>2</sup> A third have been checked this year.<sup>3</sup>
+            <label class="pill open"><input type="radio" name="sources" value="1" aria-label="Show the sources of the first paragraph"><span aria-hidden="true">⌄</span></label><label class="pill close"><input type="radio" name="sources" value="0" checked aria-label="Hide the sources of the first paragraph"><span aria-hidden="true">⌃</span></label></p>
+        <div class="strip" data-scrolls tabindex="0" role="group" aria-label="Sources of the first paragraph">
+            <span class="card"><span>Tree register of the town</span><span class="site">trees.example</span></span>
+            <span class="card"><span>A walk along the first tram line</span><span class="site">history.example</span></span>
+            <span class="card"><span>Spring report of the park office</span><span class="site">parks.example</span></span>
+        </div>
+    </div>
+    <div class="paragraph second">
+        <p>Drones find dry crowns that nobody sees from the street.<sup>1</sup> They do not show loose roots.<sup>2</sup>
+            <label class="pill open"><input type="radio" name="sources" value="2" aria-label="Show the sources of the second paragraph"><span aria-hidden="true">⌄</span></label><label class="pill close"><input type="radio" name="sources" value="0" aria-label="Hide the sources of the second paragraph"><span aria-hidden="true">⌃</span></label></p>
+        <div class="strip" data-scrolls tabindex="0" role="group" aria-label="Sources of the second paragraph">
+            <span class="card"><span>What a drone sees, and what it misses</span><span class="site">survey.example</span></span>
+            <span class="card"><span>Checking roots by hand</span><span class="site">garden.example</span></span>
+        </div>
+    </div>
+</div>

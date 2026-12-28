@@ -392,6 +392,7 @@ The title is required, and screen readers read it as the name of the figure. The
 - Start from [`src/embeds/example.html`](../src/embeds/example.html): a `<style>` and one `<div class="frame">`. `src/embeds/base.css` comes before every sample and holds the colors (`--ink`, `--muted`, `--line`, `--surface`, `--tint`, `--accent`), the frame, a row of choices (`.switch`), two things side by side (`.columns`) and small drawings with names (`.gallery`).
 - A sample has no script. Radio buttons and checkboxes with `:has(:checked)` show and hide its parts, so touch and keyboard work by themselves. Write each selector in full: Safari does not notice a change under a rule that is nested in `:has()`. When the parts differ in height, use `visibility: hidden` and not `display: none`, so the text below does not jump.
 - Follow the width of the sample, not of the window: `@container (min-width: 32rem)`.
+- Put `data-scrolls` and `tabindex="0"` on a strip that scrolls sideways. Everything else has to fit, and the tests check it.
 - Scripts, pictures, frames and addresses of other sites stop the build.
 - The feed gets the title and the caption.
 

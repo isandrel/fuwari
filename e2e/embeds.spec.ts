@@ -3,6 +3,7 @@ import { draftPort } from "../playwright.config";
 import { umamiConfig } from "../src/config";
 
 const post = "/posts/chatgpt-interface-design/";
+const report = "/posts/gemini-report-design/";
 /** The examples are a draft, so they come from the development server. */
 const example = `http://localhost:${draftPort}/posts/visual-blocks/`;
 
@@ -50,6 +51,8 @@ function inspect(page: Page) {
 			if (!root) throw new Error("A sample is not open");
 			const edge = host.getBoundingClientRect();
 			for (const node of root.querySelectorAll(":not(style)")) {
+				// A strip that scrolls sideways may hold more than fits.
+				if (node.closest("[data-scrolls]")) continue;
 				const box = node.getBoundingClientRect();
 				if (box.width === 0) continue;
 				if (box.left < edge.left - 1 || box.right > edge.right + 1)
@@ -88,7 +91,7 @@ function inspect(page: Page) {
 }
 
 for (const theme of ["light", "dark"])
-	for (const address of [post, example])
+	for (const address of [post, report, example])
 		test(`samples on ${address} can be read in ${theme} mode`, async ({
 			page,
 		}) => {
@@ -168,6 +171,60 @@ test("a choice changes by keyboard", async ({ page }) => {
 	await phone.getByRole("radio", { name: "1" }).focus();
 	await page.keyboard.press("ArrowRight");
 	await expect(list).toBeVisible();
+});
+
+test("sources open under one paragraph at a time", async ({ page }) => {
+	await page.goto(report);
+	const text = sample(page, "Sources open under the paragraph");
+	const first = text.getByRole("group", { name: "first paragraph" });
+	const second = text.getByRole("group", { name: "second paragraph" });
+	const press = (name: string) =>
+		text.getByRole("radio", { name, exact: true }).click();
+	const lines = () =>
+		text
+			.locator(".first p")
+			.evaluate((node) => node.getBoundingClientRect().height);
+	const height = await lines();
+
+	await press("Show the sources of the first paragraph");
+	await expect(first).toBeVisible();
+	expect(await lines(), "the numbers have their room already").toBe(height);
+	await press("Show the sources of the second paragraph");
+	await expect(second).toBeVisible();
+	await expect(first).toBeHidden();
+	await press("Hide the sources of the second paragraph");
+	await expect(second).toBeHidden();
+});
+
+test("a legend in a sample filters both of its charts", async ({ page }) => {
+	await page.goto(report);
+	const chart = sample(page, "Press a name to see one generation");
+	const opacity = (name: string) =>
+		chart
+			.getByRole("listitem")
+			.filter({ hasText: name })
+			.evaluate((node) => Number(getComputedStyle(node).opacity));
+	await chart.locator(".hand .set").click();
+	await expect.poll(() => opacity("Hillside")).toBeLessThan(0.5);
+	await expect.poll(() => opacity("Airport")).toBeLessThan(0.5);
+	expect(await opacity("School Yard")).toBe(1);
+	await chart.locator(".hand .unset").click();
+	await expect.poll(() => opacity("Hillside")).toBe(1);
+});
+
+test("the contents of the mock-up open in both windows", async ({ page }) => {
+	await page.goto(report);
+	const mock = sample(page, "The report in a wide and in a narrow window");
+	for (const [name, view] of [
+		["Wide", ".wide"],
+		["Narrow", ".narrow"],
+	]) {
+		await mock.locator(".switch label", { hasText: name }).click();
+		const menu = mock.locator(`${view} .menu`);
+		await expect(menu).toBeHidden();
+		await mock.locator(`${view} .button`).click();
+		await expect(menu).toBeVisible();
+	}
 });
 
 test.describe("without JavaScript", () => {
