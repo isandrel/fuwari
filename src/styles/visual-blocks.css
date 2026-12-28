@@ -1532,3 +1532,104 @@
         stroke: oklch(var(--vb-outline) var(--vb-hue));
     }
 }
+
+/* Its full screen, by src/scripts/diagram-view.ts. The button has a row of its own
+   under the diagram, so it never covers a box. */
+.custom-md .mermaid[data-view]:has(> .vb-view-open) {
+    position: relative;
+    padding-bottom: 2.25rem;
+
+    svg {
+        cursor: zoom-in;
+    }
+}
+
+.custom-md .vb-view-open, .custom-md .vb-view-close {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border-radius: 0.5rem;
+    color: var(--tw-prose-captions);
+
+    &:before {
+        content: "";
+        width: 1rem;
+        height: 1rem;
+        background: currentColor;
+        mask: var(--vb-view-icon) center / contain no-repeat;
+    }
+}
+
+.custom-md .vb-view-open {
+    --vb-view-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7'/%3E%3C/svg%3E");
+    right: 0.375rem;
+    bottom: 0.375rem;
+    width: 28px;
+    height: 28px;
+
+    /* Easier to hit with a finger than it looks */
+    &:after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+    }
+}
+
+.custom-md .vb-view-close {
+    --vb-view-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
+    z-index: 1;
+    top: calc(0.75rem + env(safe-area-inset-top));
+    right: calc(0.75rem + env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+}
+
+.custom-md :is(.vb-view-open, .vb-view-close):is(:hover, :focus-visible) {
+    background: var(--btn-plain-bg-hover);
+    color: var(--btn-content);
+}
+
+.custom-md .vb-view {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--card-bg);
+    /* A finger moves the diagram, not the page behind it. */
+    touch-action: none;
+}
+
+.custom-md .vb-view .mermaid {
+    --pele-zoom-top: auto;
+    --pele-zoom-right: calc(0.75rem + env(safe-area-inset-right));
+    --pele-zoom-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    overflow: hidden;
+
+    > svg {
+        touch-action: none !important;
+        outline: none;
+    }
+
+    /* Pele writes these on the elements themselves. */
+    .pele-zoom {
+        flex-direction: row !important;
+    }
+
+    .pele-zoom button {
+        width: 44px !important;
+        height: 44px !important;
+    }
+}

@@ -13,3 +13,14 @@ rect = "blue"
 diam = "amber"     # {decision}
 rounded = "amber"  # (question)
 cyl = "violet"     # [(stored data)]
+
+# The button that opens a diagram on the full screen, and what it opens
+[view]
+enabled = true
+scale = 2       # how large it opens at most, if the screen has room: 1 is its size in the post
+zoom = 4        # how far a reader can zoom in
+open = "Open the diagram on the full screen"
+close = "Close"
+zoom-in = "Zoom in"
+zoom-out = "Zoom out"
+reset = "Show all of it"
