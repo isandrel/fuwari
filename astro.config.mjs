@@ -81,7 +81,7 @@ export default defineConfig({
 			plugins: [
 				pluginCollapsibleSections(),
 				pluginLineNumbers(),
-				pluginLanguageBadge(),
+				pluginLanguageBadge(design.code),
 				pluginPrompt(design.code.prompt),
 				pluginCustomCopyButton(),
 			],

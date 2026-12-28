@@ -569,15 +569,6 @@
 
         .expressive-code {
             margin: 0.25rem 0 0;
-
-            /* A card has no room to spare for line numbers and the language badge */
-            .gutter, [data-language]:before {
-                display: none;
-            }
-
-            .ec-line:first-child .code {
-                padding-inline-end: var(--ec-codePadInl) !important;
-            }
         }
     }
 }
@@ -1390,39 +1381,6 @@
     &:is(:hover, :focus-visible) {
         background: color-mix(in oklab, var(--vb-color-mark) 9%, var(--vb-color-tint));
         translate: 0 -2px;
-    }
-}
-
-/* Inside a card the corners follow those of the card. */
-.custom-md .vb .expressive-code {
-    --ec-brdRad: calc(var(--vb-radius) / 2);
-
-    /* Code stands out from the color of the card */
-    .frame {
-        --code-background: var(--card-bg);
-    }
-}
-
-.custom-md .copy-btn:focus-visible {
-    opacity: 1;
-}
-
-/* In a title bar the button is as tall as the bar allows */
-.custom-md .frame:is(.has-title, .is-terminal) .copy-btn {
-    top: 0.25rem;
-    height: 1.75rem;
-    width: 1.75rem;
-}
-
-/* A touch screen has no hover that could bring the button, so it stays, and the
-   first line ends before it. */
-@media (hover: none) {
-    .custom-md .copy-btn {
-        opacity: 0.8;
-    }
-
-    .custom-md .frame:not(.has-title, .is-terminal) .ec-line:first-child .code {
-        padding-inline-end: 3rem;
     }
 }
 

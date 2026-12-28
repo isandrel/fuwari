@@ -190,6 +190,8 @@ const schema = z
 				radius: z.string(),
 				"font-size": z.string(),
 				"line-height": z.string(),
+				narrow: z.string(),
+				"inside-block": z.object({ "line-numbers": z.boolean() }).strict(),
 				prompt: z.object({ tone: z.string() }).strict(),
 				light: codeColors,
 				dark: codeColors,

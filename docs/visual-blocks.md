@@ -234,6 +234,8 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 | `link` | `mentions` | `true` | The posts that link to a post are listed at its end |
 | `link` | `mentions-title` | `"Mentioned in"` | Over them |
 | `code` | `radius`, `font-size`, `line-height` | `"1rem"`, `"0.875rem"`, `"1.5rem"` | Code blocks, for the whole site only |
+| `code` | `narrow` | `"30rem"` | A code block narrower than this goes without the language badge |
+| `code` | `inside-block.line-numbers` | `false` | Line numbers in code inside a visual block, such as a card |
 | `code` | `prompt.tone` | `"amber"` | A part of a prompt that the reader fills in |
 | `code` | `light`, `dark` | `surface`, `bar`, `edge`, `text`, `quiet`, `word`, `mark`, `mark-edge` | How light each part is and how much color it has. The hue is the theme color |
 | `code` | `syntax.<kind>` | `tone`, `scopes`, `style` | A kind of word, such as `keyword`: its tone, the names it has in the grammars, and `italic` or `bold` |
@@ -278,6 +280,8 @@ They need no change in a post. A plain table is drawn as if `:::table` stood aro
 
 A column that holds only numbers is set on the right, unless the Markdown says where it stands (`:-`). A note takes the same options: `:::note[Title]{tone="violet"}`, and so does `::github{repo="owner/name" tone="violet"}`. Quotes keep the look of the theme.
 
+A code block looks the same in a card as anywhere else: the same panel, corners, colors and copy button. It has no second style for cards. What a small place needs is part of the code block itself and set in `config/default/elements/code.toml`: below the width `narrow` it goes without the language badge, and inside a visual block without line numbers. A fence can ask for them with `showLineNumbers`. To change the look of code, change it for all code, in that file or in `src/plugins/expressive-code/`, and not in the styles of a block.
+
 Code follows the theme color and the light or dark mode, the words in it too. The theme that `src/plugins/expressive-code/colors.ts` builds holds only names of variables, and `config/default/elements/code.toml` their values. To give functions another color and to color parameters as well, write this in `config/site/elements/code.toml`:
 
 ```toml
@@ -300,9 +304,9 @@ These touch files of the theme, so look here after an update from upstream Fuwar
 | `astro.config.mjs` | `remarkEmbeds` and `EmbedComponent` are added | Samples in HTML |
 | `src/config.ts`, `src/types/config.ts`, `src/utils/setting-utils.ts` | `expressiveCodeConfig` and `data-theme` are gone | Code has one theme for both modes, from the config folder |
 | `src/styles/variables.styl` | `--codeblock-bg` points to `--vb-code-surface`; the two other `--codeblock-` variables are gone | One place for the colors of code |
-| `src/styles/markdown.css`, `src/plugins/expressive-code/language-badge.ts` | Copy button and badge use `--vb-code-` variables | The same |
+| `src/styles/markdown.css`, `src/plugins/expressive-code/language-badge.ts` | Copy button and badge use `--vb-code-` variables. The button stays on touch screens and fits a title bar, and the badge goes by the width of the code block | One code block for every place |
 
-All styles are in `src/styles/visual-blocks.css`.
+All other styles are in `src/styles/visual-blocks.css`.
 
 ## Kinds of post
 
