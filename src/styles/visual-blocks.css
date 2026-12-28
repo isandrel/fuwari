@@ -233,7 +233,8 @@
         transition: opacity calc(var(--vb-duration) / 4) ease-out;
     }
 
-    li[data-faded] {
+    /* A faded bar comes back while its card is open, or the card would be faded too */
+    li[data-faded]:not(:hover, :focus) {
         opacity: var(--vb-faded);
     }
 

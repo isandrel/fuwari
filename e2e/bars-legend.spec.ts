@@ -44,6 +44,15 @@ test("a press on a name in the legend shows its bars alone", async ({
 	await expect.poll(faded).toEqual([true, true, false, false, true, true]);
 	await takePicture(bars, project.name, "bars-legend-pressed");
 
+	// The card of a faded bar can be read, because its bar comes back with it.
+	const first = items.first().locator(".vb-track");
+	await (hasTouch ? first.tap() : first.hover());
+	await expect(bars.locator(".vb-detail").first()).toBeVisible();
+	await expect.poll(() => isFaded(items.first())).toBe(false);
+	const title = page.getByRole("heading", { level: 1 });
+	await (hasTouch ? title.tap() : title.hover());
+	await expect.poll(faded).toEqual([true, true, false, false, true, true]);
+
 	// Another name takes its place, and a second press brings all of them back.
 	await names.first().focus();
 	await page.keyboard.press("Enter");
