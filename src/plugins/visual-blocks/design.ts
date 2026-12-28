@@ -67,6 +67,14 @@ const link = element
 	})
 	.strict();
 
+const search = z
+	.object({
+		dates: z.boolean(),
+		"list-pages": z.boolean(),
+		"image-preview": z.enum(["none", "standard", "large"]),
+	})
+	.strict();
+
 const kind = z
 	.object({
 		label: z.string(),
@@ -89,11 +97,42 @@ const markdown = z
 	})
 	.strict();
 
-const search = z
+const series = z
 	.object({
-		dates: z.boolean(),
-		"list-pages": z.boolean(),
-		"image-preview": z.enum(["none", "standard", "large"]),
+		enabled: z.boolean(),
+		badge: z.boolean(),
+		"badge-text": z.string(),
+		label: z.string(),
+		icon: z.string(),
+		names: z.record(z.string()),
+	})
+	.strict();
+
+const pixels = z.number().positive();
+const sharePicture = z
+	.object({
+		enabled: z.boolean(),
+		width: pixels,
+		height: pixels,
+		tone: z.string(),
+		border: z.number().min(0),
+		padding: z.number().min(0),
+		radius: z.number().min(0),
+		title: z.array(pixels).min(1),
+		site: pixels,
+		label: pixels,
+		family: z.string(),
+		bold: z.string(),
+		regular: z.string(),
+		colors: z
+			.object({
+				back: strength,
+				card: strength,
+				title: strength,
+				site: strength,
+				label: strength,
+			})
+			.strict(),
 	})
 	.strict();
 
@@ -113,14 +152,28 @@ const schema = z
 				"wrapping-width": z.number().positive(),
 				"node-spacing": z.number().positive(),
 				shapes: z.record(z.string()),
+				view: z
+					.object({
+						enabled: z.boolean(),
+						scale: z.number().min(1),
+						zoom: z.number().min(1),
+						open: z.string(),
+						close: z.string(),
+						"zoom-in": z.string(),
+						"zoom-out": z.string(),
+						reset: z.string(),
+					})
+					.strict(),
 			})
 			.strict(),
 		admonition,
 		github: element.strict(),
 		link,
+		search,
 		kinds: z.record(kind),
 		markdown,
-		search,
+		share: sharePicture,
+		series,
 		code: z
 			.object({
 				radius: z.string(),
@@ -222,6 +275,7 @@ export function readDesign(layers: Layer[]): Design {
 		checkTones(sectionOf(design, name).tones ?? [], name, "tones");
 	for (const [type, name] of Object.entries(data.admonition.types))
 		checkTones([name], "admonition", "types", type);
+	checkTones([data.share.tone], "share", "tone");
 	checkTones([data.code.prompt.tone], "code", "prompt", "tone");
 	for (const [name, { tone }] of Object.entries(data.code.syntax))
 		if (tone) checkTones([tone], "code", "syntax", name, "tone");

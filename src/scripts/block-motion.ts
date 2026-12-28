@@ -108,8 +108,9 @@ export function setUpBlocks(blocks: Iterable<HTMLElement>): void {
 	for (const block of blocks) {
 		block.dataset.ready = "";
 		if (block.matches("[data-hover]"))
+			// A bar with a detail takes the Tab key already.
 			for (const item of block.querySelectorAll<HTMLElement>(ITEMS))
-				item.tabIndex = -1;
+				if (!item.hasAttribute("tabindex")) item.tabIndex = -1;
 		// Only what the reader has not seen yet, so nothing on the screen flickers.
 		if (
 			block.matches("[data-enter]") &&

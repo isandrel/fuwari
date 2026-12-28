@@ -1,3 +1,11 @@
 # Amounts to compare: :::bars[Title]
-tones = ["blue", "amber", "violet", "rose"]  # one for each group, or the first for all
+tones = ["blue", "amber", "violet", "rose"]  # one for each kind or group, or the first for all
 range-separator = "–"
+# Columns that are known by their name in the first line of the table, in any place
+kind-column = "Kind"      # gives a bar its color, with a legend over the chart
+note-column = "Note"      # small, under the label
+detail-column = "Detail"  # opens in a card at the bar
+filter = true             # a press on a name in the legend shows its bars alone
+faded = 0.3               # how much is left of the other bars then, from 0 to 1
+filter-hint = "Press a name to see it alone."
+detail-hint = "Point at a bar or tap it for details."

@@ -12,7 +12,7 @@ const { slug, title, class: className } = Astro.props;
 const posts = title ? mentionsOf(`/posts/${slug}/`) : [];
 ---
 {posts.length > 0 && (
-    <nav class:list={["custom-md vb-mentions", className]} aria-label={title}>
+    <nav class:list={["custom-md vb-mentions text-black/75 dark:text-white/75", className]} aria-label={title}>
         <p>{title}</p>
         <ul>
             {posts.map((post) => <li><a href={post.address}>{post.title}</a></li>)}

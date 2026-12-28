@@ -1,4 +1,5 @@
 import type { Mounted } from "pele/lazy";
+import { offerView } from "./diagram-view";
 
 /** The diagrams on this page. Each follows the width of its box until it is let go. */
 const diagrams = new Map<HTMLElement, Mounted>();
@@ -19,11 +20,11 @@ async function drawDiagrams(): Promise<void> {
 	for (const box of boxes) box.dataset.live = "waiting";
 	const { mountAsync } = await import("pele/lazy");
 	for (const box of boxes) {
-		const diagram = await mountAsync(
-			box,
-			box.dataset.source ?? "",
-			JSON.parse(box.dataset.options ?? "{}"),
-		);
+		const diagram = await mountAsync(box, box.dataset.source ?? "", {
+			...JSON.parse(box.dataset.options ?? "{}"),
+			// The full screen has the zoom, so that a drag here always moves the page.
+			...(box.dataset.view && { zoom: false, onRender: offerView(box) }),
+		});
 		box.dataset.live = "drawn";
 		if (box.isConnected) diagrams.set(box, diagram);
 		else diagram.destroy();

@@ -34,10 +34,11 @@ The slug becomes the permanent address, so make it short, lowercase and hyphenat
 title: "Setting Up Example on Cloudflare Workers"
 published: 2026-01-31
 description: "One sentence on what the reader gets. Search results and link previews show it."
-image: ""            # or ./cover.jpg, with the post in its own folder as index.md
+image: ""            # or ./cover.jpg, with the post in its own folder as index.md. Links show it, or else a card with the title
 tags: [Cloudflare Workers, Self-Hosting]
 category: "Development"
 kind: reading        # or idea; leave the line out for an explainer or a guide
+series: my-series    # with part: 2, only when the post belongs to one (docs/post-series.md)
 draft: true          # until the owner approves it
 lang: "en"
 ---
@@ -105,7 +106,9 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 | The few points to leave with, at the top | `:::takeaways[Title]` | `- One point` |
 | Two to four separate findings | `:::stats[Title]` | `- **40% lower** what it means` |
 | Amounts to compare, with a range if known | `:::bars[Title]` | `\| Tokens \| +77% \| 60% \| 96% \|` |
+| Many amounts of two to four kinds, with a legend that filters and a card for each bar | `:::bars[Title]` with columns named `Kind`, `Note`, `Detail` | `\| Builds \| 48 \| Machines \| 8 at a time \| A sentence more \|` |
 | The parts of one whole, up to four | `:::split[Title]` | `\| Still open \| 57% \| A note \|` |
+| One part of the whole that matters most | the same, with that part in bold | `\| **Unclear request** \| 10% \| The note points at it \|` |
 | How many are left after each step | `:::funnel[Title]` | `\| Read the comment \| 1,300 \|` |
 | Two to four things side by side in words, or code before and after | `:::cards[Title]` | `- **Name** what it is` |
 | Two things, row by row | `:::compare[Title]` | `\| Time to merge \| 2.5 h \| 21 h \|` |
@@ -121,6 +124,7 @@ Text alone is hard to read. Let a visual carry every comparison, flow and set of
 
 - Close every block with `:::`. Tables need a header row.
 - Copy each value exactly as the source gives it. All values in one block share a unit.
+- The title of a chart says what it shows, as a sentence. Bold colors its one figure: `[Two queues hold **71%** of the open items]`.
 - A paragraph after the table or list becomes the caption. Name the source with a link there. Say when a figure is an estimate, a correlation, or the author's own arithmetic, and what a range line stands for.
 - A block keeps its defaults unless the content asks for something else. Then change that block, not the CSS: `:::cards[Title]{tone="violet" columns=1}`, or `design:` in the front matter for the whole post. All keys: `docs/visual-blocks.md`. A value for the whole site goes in `config/site/`, never in `config/default/`.
 - Blocks move a little when they come into view and answer to the pointer, a tap and the keyboard. The text must not depend on it. To keep one still: `{enter=false hover=false}`.

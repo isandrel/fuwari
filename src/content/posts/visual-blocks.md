@@ -125,6 +125,36 @@ Share of runs with a detected influence, over 24 tasks.
 :::
 ````
 
+A column named Kind gives each bar a color and the chart a legend. Press a name to see its bars alone. A column named Note stands under the label, and one named Detail opens in a card at the bar. All three can stand in any place, and you can use one without the others. Bold in the title colors the figure that it is about.
+
+:::bars[Two of six queues hold **71%** of the open items]
+| Queue | Open items | Kind | Note | Detail |
+| --- | --- | --- | --- | --- |
+| Reviews | 214 | People | 2.4 for each reviewer | Half of them have waited for more than a day. |
+| Design questions | 141 | People | one person answers | Most ask for a decision, and not for a drawing. |
+| Test runs | 62 | Machines | 8 at a time | A run takes 12 minutes and waits for 31. |
+| Builds | 48 | Machines | | A build starts within a minute, except on Mondays. |
+| Access requests | 21 | Outside | another team | Nobody here can speed them up. |
+| Vendor tickets | 14 | Outside | | |
+
+Counted on one Monday morning.
+:::
+
+````markdown
+:::bars[Two of six queues hold **71%** of the open items]
+| Queue | Open items | Kind | Note | Detail |
+| --- | --- | --- | --- | --- |
+| Reviews | 214 | People | 2.4 for each reviewer | Half of them have waited for more than a day. |
+| Design questions | 141 | People | one person answers | Most ask for a decision, and not for a drawing. |
+| Test runs | 62 | Machines | 8 at a time | A run takes 12 minutes and waits for 31. |
+| Builds | 48 | Machines | | A build starts within a minute, except on Mondays. |
+| Access requests | 21 | Outside | another team | Nobody here can speed them up. |
+| Vendor tickets | 14 | Outside | | |
+
+Counted on one Monday morning.
+:::
+````
+
 ## Split
 
 The parts of one whole, up to four, with an optional note for each.
@@ -150,6 +180,30 @@ The shares are measured. The notes about what helps are mine.
 | Not recorded | 2% | |
 
 The shares are measured. The notes about what helps are mine.
+:::
+````
+
+A part in bold comes forward, and its note stands over the bar and points at it.
+
+:::split[Only **10%** of the delay is worth a meeting]
+| Cause | Share | Note |
+| --- | --- | --- |
+| Waiting in a queue | 57% | |
+| **Unclear request** | 10% | One question at the start removes most of it. |
+| Doing the work | 33% | |
+
+The shares are measured. The note is mine.
+:::
+
+````markdown
+:::split[Only **10%** of the delay is worth a meeting]
+| Cause | Share | Note |
+| --- | --- | --- |
+| Waiting in a queue | 57% | |
+| **Unclear request** | 10% | One question at the start removes most of it. |
+| Doing the work | 33% | |
+
+The shares are measured. The note is mine.
 :::
 ````
 
