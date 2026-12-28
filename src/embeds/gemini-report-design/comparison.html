@@ -157,17 +157,9 @@
         color: var(--own-text);
     }
 
-    .views {
-        display: grid;
-    }
-
-    .views > div {
-        grid-area: 1 / 1;
-    }
-
     .frame:has([value="wide"]:checked) .narrow,
     .frame:has([value="narrow"]:checked) .wide {
-        visibility: hidden;
+        display: none;
     }
 
     .narrow {
@@ -260,31 +252,31 @@
     </fieldset>
     <div class="views">
         <div class="wide">
-            <p class="headline">The sensor finds dry soil in <b>95%</b> of cases</p>
+            <p class="headline">The sensor finds dry soil in <b>88%</b> of cases</p>
             <div class="keys small"><span class="key own">Sensor</span><span class="key teal">Sensor, new use</span><span class="key grey">By eye</span></div>
             <ul class="pairs">
-                <li><span class="name"><strong>Dry soil</strong><span class="muted">30 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 95%"></span></span><span class="value">95%</span><span class="track grey" aria-hidden="true"><span style="width: 65%"></span></span><span class="value muted">65%</span></li>
-                <li><span class="name"><strong>Loose roots</strong><span class="muted">34 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 56%"></span></span><span class="value">56%</span><span class="track grey" aria-hidden="true"><span style="width: 22%"></span></span><span class="value muted">22%</span></li>
-                <li><span class="name"><strong>Disease</strong><span class="muted">nothing to compare</span></span><span class="track teal" aria-hidden="true"><span style="width: 23%"></span></span><span class="value">23% <span class="tag">first test</span></span></li>
+                <li><span class="name"><strong>Dry soil</strong><span class="muted">17 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 88%"></span></span><span class="value">88%</span><span class="track grey" aria-hidden="true"><span style="width: 71%"></span></span><span class="value muted">71%</span></li>
+                <li><span class="name"><strong>Loose roots</strong><span class="muted">25 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 62%"></span></span><span class="value">62%</span><span class="track grey" aria-hidden="true"><span style="width: 37%"></span></span><span class="value muted">37%</span></li>
+                <li><span class="name"><strong>Disease</strong><span class="muted">nothing to compare</span></span><span class="track teal" aria-hidden="true"><span style="width: 31%"></span></span><span class="value">31% <span class="tag">first test</span></span></li>
             </ul>
             <ul class="three">
-                <li>Helpful<strong>79%</strong><span class="muted">of 86 gardeners</span></li>
-                <li>Time saved<strong>64%</strong><span class="muted">for each street</span></li>
-                <li>Found / correct<strong>90% / <b>75%</b></strong><span class="muted">of 42 trees</span></li>
+                <li>Helpful<strong>80%</strong><span class="muted">of 60 gardeners</span></li>
+                <li>Time saved<strong>45%</strong><span class="muted">for each street</span></li>
+                <li>Found / correct<strong>86% / <b>72%</b></strong><span class="muted">of 50 trees</span></li>
             </ul>
         </div>
         <div class="narrow">
-            <p class="headline">The sensor finds dry soil in <b>95%</b> of cases</p>
+            <p class="headline">The sensor finds dry soil in <b>88%</b> of cases</p>
             <div class="keys small"><span class="key own">Sensor</span><span class="key teal">Sensor, new use</span><span class="key grey">By eye</span></div>
             <ul class="pairs">
-                <li><span class="name"><strong>Dry soil</strong><span class="muted">30 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 95%"></span></span><span class="value">95%</span><span class="track grey" aria-hidden="true"><span style="width: 65%"></span></span><span class="value muted">65%</span></li>
-                <li><span class="name"><strong>Loose roots</strong><span class="muted">34 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 56%"></span></span><span class="value">56%</span><span class="track grey" aria-hidden="true"><span style="width: 22%"></span></span><span class="value muted">22%</span></li>
-                <li><span class="name"><strong>Disease</strong><span class="muted">nothing to compare</span></span><span class="track teal" aria-hidden="true"><span style="width: 23%"></span></span><span class="value">23% <span class="tag">first test</span></span></li>
+                <li><span class="name"><strong>Dry soil</strong><span class="muted">17 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 88%"></span></span><span class="value">88%</span><span class="track grey" aria-hidden="true"><span style="width: 71%"></span></span><span class="value muted">71%</span></li>
+                <li><span class="name"><strong>Loose roots</strong><span class="muted">25 points more</span></span><span class="track own" aria-hidden="true"><span style="width: 62%"></span></span><span class="value">62%</span><span class="track grey" aria-hidden="true"><span style="width: 37%"></span></span><span class="value muted">37%</span></li>
+                <li><span class="name"><strong>Disease</strong><span class="muted">nothing to compare</span></span><span class="track teal" aria-hidden="true"><span style="width: 31%"></span></span><span class="value">31% <span class="tag">first test</span></span></li>
             </ul>
             <ul class="three">
-                <li>Helpful<strong>79%</strong><span class="muted">of 86 gardeners</span></li>
-                <li>Time saved<strong>64%</strong><span class="muted">for each street</span></li>
-                <li>Found / correct<strong>90% / <b>75%</b></strong><span class="muted">of 42 trees</span></li>
+                <li>Helpful<strong>80%</strong><span class="muted">of 60 gardeners</span></li>
+                <li>Time saved<strong>45%</strong><span class="muted">for each street</span></li>
+                <li>Found / correct<strong>86% / <b>72%</b></strong><span class="muted">of 50 trees</span></li>
             </ul>
         </div>
     </div>

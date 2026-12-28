@@ -198,7 +198,7 @@ test("sources open under one paragraph at a time", async ({ page }) => {
 
 test("a legend in a sample filters both of its charts", async ({ page }) => {
 	await page.goto(report);
-	const chart = sample(page, "Press a name to see one generation");
+	const chart = sample(page, "Press a name to see it alone");
 	const opacity = (name: string) =>
 		chart
 			.getByRole("listitem")

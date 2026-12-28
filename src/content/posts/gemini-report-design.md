@@ -79,7 +79,7 @@ A mock-up. In the narrow window, each name moves above its bars.
 
 ### A legend that filters
 
-:::embed[Press a name to see one generation]{src="gemini-report-design/filter.html"}
+:::embed[Press a name to see it alone]{src="gemini-report-design/filter.html"}
 A mock-up. Press a name in the legend, then press it again. Point at a bar for its card.
 :::
 
@@ -102,26 +102,26 @@ A mock-up. **Show thinking** and the second list of sources are closed at first.
 
 The bar charts here had no legend and no details. Now they can have both:
 
-:::bars[The oldest survey still holds the most trees: **31.0** thousand]
+:::bars[The oldest survey still holds the most trees: **26.4** thousand]
 | Survey | Thousand trees | Kind | Note | Detail |
 | --- | --- | --- | --- | --- |
-| River Park | 31.0 | By hand | 2019 | Fourteen people wrote the trees down in one summer. |
-| Old Town | 22.9 | By car | 2024 | Counted from pictures that were taken on the street. |
-| Harbor | 14.0 | By car | 2024 | Some trees were counted twice and taken out again. |
-| Hillside | 13.0 | By drone | 2026 | The only survey with the height of each tree. |
-| North Side | 8.3 | By hand | 2020 | It covers the parks and leaves out the streets. |
+| River Park | 26.4 | By hand | 2021 | Twelve people wrote the trees down in one summer. |
+| Old Town | 19.8 | By car | 2023 | Counted from pictures that were taken on the street. |
+| Harbor | 12.5 | By car | 2023 | Some trees were counted twice and taken out again. |
+| Hillside | 10.1 | By drone | 2025 | The only survey with the height of each tree. |
+| North Side | 6.6 | By hand | 2022 | It covers the parks and leaves out the streets. |
 
 Made-up numbers. Press a name in the legend, or point at a bar.
 :::
 
 A bar that shows the parts of a whole can now point at one of them:
 
-:::split[A date is set for **10%** of the street trees]
+:::split[A date is set for **15%** of the street trees]
 | Part | Share | Note |
 | --- | --- | --- |
-| Checked | 34% | |
-| **Booked** | 10% | The crew comes in May. |
-| Not yet | 56% | |
+| Checked | 42% | |
+| **Booked** | 15% | The crew comes in May. |
+| Not yet | 43% | |
 
 Made-up numbers again.
 :::
