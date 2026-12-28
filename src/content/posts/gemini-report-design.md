@@ -16,8 +16,8 @@ lang: "en"
 :::
 
 This post describes one Deep Research report that I opened on December 27, 2026, in
-Chrome on a computer, in a wide and in a narrow window. The mock-ups are my own, with
-made-up content about street trees.
+Chrome on a computer, in a wide and in a narrow window. The mock-ups are my own
+examples, with made-up content about street trees.
 
 ## The page around the report
 
@@ -111,7 +111,7 @@ The bar charts here had no legend and no details. Now they can have both:
 | Hillside | 10.1 | By drone | 2025 | The only survey with the height of each tree. |
 | North Side | 6.6 | By hand | 2022 | It covers the parks and leaves out the streets. |
 
-Made-up numbers. Press a name in the legend, or point at a bar.
+An example with made-up numbers. Press a name in the legend, or point at a bar.
 :::
 
 A bar that shows the parts of a whole can now point at one of them:
@@ -123,7 +123,7 @@ A bar that shows the parts of a whole can now point at one of them:
 | **Booked** | 15% | The crew comes in May. |
 | Not yet | 43% | |
 
-Made-up numbers again.
+An example, with made-up numbers again.
 :::
 
 Two things I left as they were. The cards here keep a soft fill and get no colored edge.

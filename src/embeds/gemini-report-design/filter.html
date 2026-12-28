@@ -208,9 +208,9 @@
         transition: opacity 175ms;
     }
 
-    .frame:has([value="hand"]:checked) .bars li:not(.hand),
-    .frame:has([value="car"]:checked) .bars li:not(.car),
-    .frame:has([value="drone"]:checked) .bars li:not(.drone) {
+    .frame:has([value="hand"]:checked) .bars li:not(.hand, :hover, :focus),
+    .frame:has([value="car"]:checked) .bars li:not(.car, :hover, :focus),
+    .frame:has([value="drone"]:checked) .bars li:not(.drone, :hover, :focus) {
         opacity: 0.2;
     }
 

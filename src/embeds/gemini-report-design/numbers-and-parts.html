@@ -193,13 +193,13 @@
     }
 
     .parts {
+        position: relative;
         display: flex;
         gap: 2px;
         height: 2rem;
     }
 
     .parts li {
-        position: relative;
         display: grid;
         place-items: center;
         background: var(--color);
@@ -212,7 +212,7 @@
     }
 
     .parts li:is(:hover, :focus) {
-        filter: brightness(0.92);
+        background: color-mix(in oklab, var(--color) 88%, black);
     }
 
     .parts li:focus-visible {
@@ -234,7 +234,11 @@
         max-width: none;
     }
 
-    .parts li:last-child .tip {
+    .parts .orange .tip {
+        left: min(42%, 100% - 13rem);
+    }
+
+    .parts .grey .tip {
         right: 0;
         left: auto;
     }
