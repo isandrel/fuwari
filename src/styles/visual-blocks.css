@@ -1009,6 +1009,17 @@
     li {
         padding: 0.25rem 0;
     }
+
+    /* The posts of a series */
+    ol {
+        list-style: decimal;
+        padding-left: 1.5rem;
+    }
+
+    li::marker {
+        color: var(--tw-prose-captions, inherit);
+        font-variant-numeric: tabular-nums;
+    }
 }
 
 /* The number of a source, after its link. It does not move the lines apart, and a

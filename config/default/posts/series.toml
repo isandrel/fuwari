@@ -1,0 +1,11 @@
+# Posts that belong together, in an order. `series` and `part` in the front matter put a
+# post into one. Guide: docs/post-series.md
+enabled = true
+badge = true  # the place of the post after its length, a link to the list at its end
+badge-text = "Part {part} of {all}"
+label = "Series"  # over the list, before the name
+icon = "format-list-numbered-rounded"  # https://icon-sets.iconify.design/material-symbols/
+
+# The name of each series. Real ones belong in config/site/posts/series.toml
+[names]
+example = "Example of a Series"

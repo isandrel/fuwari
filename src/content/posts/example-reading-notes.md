@@ -6,6 +6,8 @@ image: ""
 tags: [Example, Fuwari]
 category: "Examples"
 kind: reading
+series: example
+part: 1
 draft: true
 lang: "en"
 ---
