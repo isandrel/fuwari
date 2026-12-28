@@ -30,6 +30,8 @@ bun run test:e2e         # needs a finished build; first time: bunx playwright i
 bun run check:analytics  # reads the live site, adds no visit
 ```
 
+**Keep the runs few.** GitHub paused this fork's workflows on December 28, 2026, after about 550 runs in total, and then nothing could be tested or deployed. Run the first three commands before you push, and push once for a round of changes. Open a pull request as a draft while you work on it: a draft gets every check except the browser tests, which take about 15 minutes. Mark it ready when it is finished.
+
 Pull requests run the same checks and keep pictures of the home page and of every published post, in light and dark, in the `page-pictures` artifact. The sizes are an iPhone and an iPad (both ways up) on WebKit, the engine of Safari, and an Android phone and a desktop on Chromium. `e2e/views.spec.ts` fails when a post scrolls sideways, cuts text off or overlaps it, hides code under the language badge, shrinks a diagram until it cannot be read, or keeps its old colors after a switch between light and dark. Look at the pictures too. A merge to `main` deploys to Cloudflare Pages, then checks that the counters accept the blog and that browsers ask for each page again (`public/_headers`). Cloudflare stops CI runners as bots on some addresses, so look at the live page as well.
 
 ## Rules
