@@ -29,7 +29,7 @@ A mock-up. Press **Contents**, or the three lines in the narrow window.
 
 - **Wide window:** the chat stays on the left, and Contents opens as a menu.
 - **Narrow window:** the report fills the window, and Contents comes up from the bottom.
-- **After a press on a chapter:** the page scrolls there, so you see the way. The menu does not mark the chapter that you are reading.
+- **After a press on a chapter:** the page scrolls there instead of jumping. The menu does not mark the chapter that you are reading.
 
 ## Sources that open under a paragraph
 
@@ -43,7 +43,7 @@ A mock-up. Press the arrow after a paragraph, then the other one.
 - **Numbers:** they appear in the open paragraph only, and start from 1 in each paragraph.
 - **Lines:** the room for the numbers is always there, so the lines above do not move.
 - **One at a time:** when you open another paragraph, the first one closes.
-- **Many cards:** the row scrolls sideways, and fades out at the edge where it goes on.
+- **Many cards:** the row scrolls sideways, and fades at the edge when there are more.
 
 At the end of the report, one list holds the sources used, and a closed one holds those
 browsed but not used. In my report they had 197 and 378 entries. The second list shows
@@ -74,7 +74,7 @@ A mock-up. In the narrow window, each name moves above its bars.
 :::
 
 - **Color:** the subject of the chart is blue, and everything it is compared with is gray.
-- **Difference:** it stands in small type at the name, so nobody has to subtract.
+- **Difference:** it stands in small type with the name, so nobody has to subtract.
 - **Values:** every bar has its number beside it, in both windows.
 
 ### A legend that filters
@@ -84,14 +84,14 @@ A mock-up. Press a name in the legend, then press it again. Point at a bar for i
 :::
 
 - **Fading:** the other bars turn pale and keep their places, so the order and the scale stay the same.
-- **Two charts at once:** both have a unit of their own, and one press filters both.
+- **Two charts at once:** each has its own unit, and one press filters both.
 - **Notes:** a few words follow each value. In a narrow window most of them are left out.
 - **Hint:** a line beside the legend says what you can press and where to point.
 
 ## Tables, lists, and other forms
 
 :::embed[Four more parts of the report]{src="gemini-report-design/other-parts.html"}
-My sketches. **Show thinking** and the second list of sources are closed at first.
+A mock-up. **Show thinking** and the second list of sources are closed at first.
 :::
 
 - **Table:** it has no frame, and the first column is bold. A wide one scrolls sideways.
