@@ -1,10 +1,13 @@
 name: Build and Check
 
+# GitHub stops the workflows of a fork that uses a lot of compute, and the browser tests
+# take a quarter of an hour. So they run on a pull request that is ready, and not again on
+# main. The deploy builds and checks the site by itself.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["docs/**", ".agents/**", "*.md"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -51,9 +54,11 @@ jobs:
         run: bun run build
 
       - name: Install Chromium and WebKit
+        if: ${{ !github.event.pull_request.draft }}
         run: bunx playwright install --with-deps chromium webkit
 
       - name: Run end-to-end tests
+        if: ${{ !github.event.pull_request.draft }}
         run: bun run test:e2e
 
       - name: Print the pictures (temporary)
