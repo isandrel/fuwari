@@ -1,0 +1,223 @@
+<style>
+    .views {
+        display: grid;
+    }
+
+    .views > div {
+        grid-area: 1 / 1;
+    }
+
+    .frame:has([value="wide"]:checked) .narrow,
+    .frame:has([value="narrow"]:checked) .wide {
+        visibility: hidden;
+    }
+
+    .wide {
+        display: grid;
+        grid-template-columns: 3fr 8fr;
+        gap: 0.75rem;
+        align-items: stretch;
+    }
+
+    .chat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+    }
+
+    .report {
+        position: relative;
+        overflow: hidden;
+        min-height: 21rem;
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        background: var(--surface);
+    }
+
+    .narrow .report {
+        width: min(100%, 17rem);
+        height: 100%;
+        margin: 0 auto;
+    }
+
+    .bar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.8125rem;
+    }
+
+    .bar > :first-child {
+        flex: 1;
+    }
+
+    .button {
+        position: relative;
+        padding: 0.25rem 0.5rem;
+        border-radius: 1rem;
+        cursor: pointer;
+    }
+
+    .button:hover, .quiet {
+        background: var(--tint);
+    }
+
+    .button input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .quiet {
+        padding: 0.25rem 0.5rem;
+        border-radius: 1rem;
+    }
+
+    .page {
+        display: grid;
+        gap: 0.625rem;
+        padding: 0.875rem 1rem;
+    }
+
+    .page p {
+        font-weight: 600;
+    }
+
+    i {
+        display: block;
+        height: 0.4375rem;
+        border-radius: 0.25rem;
+        background: color-mix(in oklab, var(--ink) 14%, var(--surface));
+    }
+
+    i.short {
+        width: 60%;
+    }
+
+    .menu {
+        position: absolute;
+        visibility: hidden;
+        background: var(--surface);
+        box-shadow: 0 0.25rem 1.25rem rgb(0 0 0 / 0.2);
+        font-size: 0.8125rem;
+    }
+
+    .menu li {
+        padding: 0.3125rem 0.875rem;
+    }
+
+    .menu li:hover {
+        background: var(--tint);
+    }
+
+    .menu .second {
+        padding-left: 1.75rem;
+    }
+
+    .wide .menu {
+        top: 2.75rem;
+        right: 0.75rem;
+        width: min(14rem, 100% - 1.5rem);
+        padding: 0.5rem 0;
+        border-radius: 1rem;
+    }
+
+    .narrow .menu {
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid var(--line);
+        border-radius: 1.25rem 1.25rem 0 0;
+    }
+
+    .narrow .menu::before {
+        content: "";
+        display: block;
+        width: 2rem;
+        height: 0.25rem;
+        margin: 0 auto 0.5rem;
+        border-radius: 0.25rem;
+        background: color-mix(in oklab, var(--ink) 45%, var(--surface));
+    }
+
+    .frame:has([value="wide"]:checked) .wide:has([name="contents"]:checked) .menu,
+    .frame:has([value="narrow"]:checked) .narrow:has([name="contents"]:checked) .menu {
+        visibility: visible;
+    }
+
+    @container (max-width: 31.99rem) {
+        .wide .extra {
+            display: none;
+        }
+    }
+</style>
+<div class="frame">
+    <fieldset class="switch">
+        <legend>Window:</legend>
+        <label><input type="radio" name="window" value="wide" checked>Wide</label>
+        <label><input type="radio" name="window" value="narrow">Narrow</label>
+    </fieldset>
+    <div class="views">
+        <div class="wide">
+            <div class="chat">
+                <p class="small muted">The chat</p>
+                <i></i><i class="short"></i><i></i><i></i><i class="short"></i>
+            </div>
+            <div class="report">
+                <div class="bar">
+                    <span>Street trees</span>
+                    <label class="button"><input type="checkbox" name="contents">Contents ⌄</label>
+                    <span class="quiet extra">Share &amp; Export ⌄</span>
+                    <span class="quiet extra">Create ⌄</span>
+                    <span aria-hidden="true">✕</span>
+                </div>
+                <div class="page">
+                    <p>1. What stands where</p>
+                    <i></i><i></i><i class="short"></i>
+                    <p>2. How the trees are checked</p>
+                    <i></i><i></i><i></i><i class="short"></i>
+                    <p>3. What to plant next</p>
+                    <i></i><i class="short"></i>
+                </div>
+                <ul class="menu">
+                    <li>1. What stands where</li>
+                    <li class="second">Old streets</li>
+                    <li class="second">New streets</li>
+                    <li>2. How the trees are checked</li>
+                    <li class="second">By hand</li>
+                    <li class="second">By drone</li>
+                    <li>3. What to plant next</li>
+                </ul>
+            </div>
+        </div>
+        <div class="narrow">
+            <div class="report">
+                <div class="bar">
+                    <span aria-hidden="true">‹</span>
+                    <label class="button"><input type="checkbox" name="contents" aria-label="Contents"><span aria-hidden="true">☰</span></label>
+                    <span class="quiet" aria-hidden="true">⇪</span>
+                    <span class="quiet">Create ⌄</span>
+                </div>
+                <div class="page">
+                    <p>1. What stands where</p>
+                    <i></i><i></i><i class="short"></i>
+                    <p>2. How the trees are checked</p>
+                    <i></i><i></i><i></i><i class="short"></i>
+                </div>
+                <ul class="menu">
+                    <li>1. What stands where</li>
+                    <li class="second">Old streets</li>
+                    <li class="second">New streets</li>
+                    <li>2. How the trees are checked</li>
+                    <li class="second">By hand</li>
+                    <li class="second">By drone</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

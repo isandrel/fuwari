@@ -86,6 +86,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `posts/kinds.toml` | The kinds of post: name, icon and color, and the blocks it needs or goes without |
 | `posts/markdown.toml` | Posts as Markdown. See [Markdown for AI tools](markdown-for-ai.md) |
 | `posts/series.toml` | Posts that belong together. See [Post series](post-series.md) |
+| `posts/outdated.toml` | The line over a guide that may be out of date. See [Outdated note](outdated-note.md) |
 | `posts/share.toml` | The picture beside a link to a post. See [Share pictures](share-pictures.md) |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape, the full screen |
 | `elements/table.toml` | Every table of a post |
@@ -404,6 +405,7 @@ The title is required, and screen readers read it as the name of the figure. The
 - Start from [`src/embeds/example.html`](../src/embeds/example.html): a `<style>` and one `<div class="frame">`. `src/embeds/base.css` comes before every sample and holds the colors (`--ink`, `--muted`, `--line`, `--surface`, `--tint`, `--accent`), the frame, a row of choices (`.switch`), two things side by side (`.columns`) and small drawings with names (`.gallery`).
 - A sample has no script. Radio buttons and checkboxes with `:has(:checked)` show and hide its parts, so touch and keyboard work by themselves. Write each selector in full: Safari does not notice a change under a rule that is nested in `:has()`. When the parts differ in height, use `visibility: hidden` and not `display: none`, so the text below does not jump. When one part is much taller, as a narrow view beside a wide one, `display: none` is better than a large empty space.
 - Follow the width of the sample, not of the window: `@container (min-width: 32rem)`.
+- Put `data-scrolls` and `tabindex="0"` on a strip that scrolls sideways. Everything else has to fit, and the tests check it.
 - Scripts, pictures, frames and addresses of other sites stop the build.
 - The feed gets the title and the caption.
 

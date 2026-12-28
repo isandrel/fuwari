@@ -8,6 +8,9 @@ tags: [Agent Skills, Bun, AI Coding, Development Workflow]
 category: "Development"
 draft: false
 lang: "en"
+design:
+  outdated:
+    enabled: true
 ---
 
 ## Introduction

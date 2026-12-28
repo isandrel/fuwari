@@ -233,7 +233,8 @@
         transition: opacity calc(var(--vb-duration) / 4) ease-out;
     }
 
-    li[data-faded] {
+    /* A faded bar comes back while its card is open, or the card would be faded too */
+    li[data-faded]:not(:hover, :focus) {
         opacity: var(--vb-faded);
     }
 
@@ -1076,6 +1077,26 @@
     background: oklch(var(--vb-tint) var(--vb-hue));
     color: oklch(var(--vb-accent) var(--vb-hue));
     font-weight: 500;
+}
+
+/* The line over a guide that may be out of date */
+.post-age:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--vb-radius);
+    background: oklch(var(--vb-tint) var(--vb-hue));
+    color: oklch(var(--vb-accent) var(--vb-hue));
+    font-size: 0.875rem;
+    line-height: 1.45;
+
+    svg {
+        flex: none;
+        width: 1.125rem;
+        height: 1.125rem;
+    }
 }
 
 .post-kind-icon {

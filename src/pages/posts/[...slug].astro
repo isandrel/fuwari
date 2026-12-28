@@ -16,6 +16,7 @@ import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
 import { licenseConfig } from "src/config";
 import ImageWrapper from "../../components/misc/ImageWrapper.astro";
+import PostAge from "../../components/PostAge.astro";
 import PostKind from "../../components/PostKind.astro";
 import PostMarkdown from "../../components/PostMarkdown.astro";
 import PostMentions from "../../components/PostMentions.astro";
@@ -161,6 +162,8 @@ const jsonLd = {
                 <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
             }
 
+
+            <PostAge post={entry} />
 
             <Markdown class="mb-6 markdown-content onload-animation">
                 <Content />

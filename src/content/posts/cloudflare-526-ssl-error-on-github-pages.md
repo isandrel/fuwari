@@ -7,6 +7,9 @@ image: ''
 tags: [Cloudflare, GitHub Pages, SSL, TLS, DNS]
 category: 'Development'
 draft: false
+design:
+  outdated:
+    enabled: true
 ---
 
 :::takeaways[In short]
