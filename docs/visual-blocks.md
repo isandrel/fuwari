@@ -217,7 +217,7 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 
 | Element | Key | Default | What it does |
 | --- | --- | --- | --- |
-| `table` | `tones` | `["blue"]` | Behind the column names, and behind the row under the pointer |
+| `table` | `tones` | `["blue"]` | Behind the row under the pointer |
 | `table` | `padding` | `"0.625rem 0.875rem"` | Inside a cell |
 | `table` | `pin` | `true` | The first column stays while a wide table scrolls |
 | `table` | `sortable` | `false` | A press on a column name sorts the rows |
@@ -258,7 +258,7 @@ Every value can be read without it, so a block is complete without JavaScript, o
 
 ## How color is used
 
-Every item keeps its own color, and the words say the same without it. Color goes in the fill, the figure or the point of a card. Do not add a colored strip to the edge of a card, a gradient border or a glow: they carry no meaning and make a page look generated.
+Every item keeps its own color, and the words say the same without it. Color goes in the fill, the figure or the point of a card. Do not add a colored strip to the edge of a card, a box or a table, a colored band behind the column names, a gradient border or a glow: they carry no meaning and make a page look generated. `e2e/strips.ts` finds strips and bands in every published post, and the tests fail. A mock-up in `:::embed` is exempt: see [Embed a sample in HTML](#embed-a-sample-in-html).
 
 The tests measure the contrast of all this text in both modes and fail below 4.5:1.
 
@@ -402,6 +402,7 @@ The caption. Say here that it is a mock-up, and what to try.
 
 The title is required, and screen readers read it as the name of the figure. The file goes into the page when the site is built, in a [declarative shadow root](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode). Compared with an `iframe`, it is as tall as its content from the start, follows the light and dark mode without a script, loads nothing extra and works without JavaScript. Its styles stay inside, and those of the blog stay outside, so class names and ids can be short.
 
+- A mock-up of another product looks like the original, with its colors and its strips, also where this blog would do it differently. Add nothing that the original does not have. Its look stays in its file: never take it into a block or `src/styles/`.
 - Start from [`src/embeds/example.html`](../src/embeds/example.html): a `<style>` and one `<div class="frame">`. `src/embeds/base.css` comes before every sample and holds the colors (`--ink`, `--muted`, `--line`, `--surface`, `--tint`, `--accent`), the frame, a row of choices (`.switch`), two things side by side (`.columns`) and small drawings with names (`.gallery`).
 - A sample has no script. Radio buttons and checkboxes with `:has(:checked)` show and hide its parts, so touch and keyboard work by themselves. Write each selector in full: Safari does not notice a change under a rule that is nested in `:has()`. When the parts differ in height, use `visibility: hidden` and not `display: none`, so the text below does not jump. When one part is much taller, as a narrow view beside a wide one, `display: none` is better than a large empty space.
 - Follow the width of the sample, not of the window: `@container (min-width: 32rem)`.
