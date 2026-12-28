@@ -222,7 +222,7 @@ What to do depends on what the reader came for:
 | A dated opinion or a report | Leave it as it was written. Correct only what was wrong, and say so in a line. A new view is a new post, and each links the other |
 | A post that another one replaces | Keep it, with a `:::note` at the top that links the new one |
 
-- `updated:` is for new content. Leave it alone for a typo, a new look or another layout.
+- `updated:` is for new content. The sitemap gives it to search engines as the day of the last change. Leave it alone for a typo, a new look or another layout.
 - Check each new fact at its official source on that day, and link it where it stands.
 - One post, one pull request, as above. Show the owner every new sentence with an exact Chinese translation before it is published.
 

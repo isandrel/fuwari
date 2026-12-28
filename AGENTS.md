@@ -13,6 +13,7 @@ Isandrel's Blog, live at <https://blog.isandrel.com>. A static [Astro](https://a
 | `astro.config.mjs` | The site address (`site`) and Markdown plugins |
 | `src/plugins/` | Markdown extensions, such as the visual blocks, sources and links between posts (`visual-blocks/`, styled in `src/styles/visual-blocks.css`, guide in `docs/visual-blocks.md`) |
 | `functions/` | Runs on Cloudflare Pages, only for `/posts/*` (`public/_routes.json`): gives a post as Markdown to tools that ask for it. Guide: `docs/markdown-for-ai.md` |
+| `src/plugins/sitemap.ts` | The dates in `sitemap.xml`, from the front matter of the posts. Guide: `docs/search-engines.md` |
 | `src/embeds/` | Samples that a post shows with `:::embed`: plain HTML and CSS, one file each. Drawn by `src/plugins/embeds.ts` |
 | `scripts/` | `new-post.js`, build checks (`check-seo.mjs`), live check (`check-analytics.mjs`) |
 | `e2e/` | Playwright tests for the built site, and for drafts on the development server |

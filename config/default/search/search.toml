@@ -1,0 +1,4 @@
+# What search engines read about the site. Guide: docs/search-engines.md
+dates = true             # in sitemap.xml, the day each page last got new content
+list-pages = false       # /2/, /3/ and so on in sitemap.xml. Search engines still follow them
+image-preview = "large"  # the largest picture beside a search result: "none", "standard" or "large"

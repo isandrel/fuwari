@@ -58,6 +58,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
 | `posts/kinds.toml` | The kinds of post: name, icon and color, and the blocks it needs or goes without |
 | `posts/markdown.toml` | Posts as Markdown. See [Markdown for AI tools](markdown-for-ai.md) |
+| `search/search.toml` | What search engines read. See [Search engines](search-engines.md) |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape |
 | `elements/table.toml` | Every table of a post |
 | `elements/admonition.toml` | Notes: a tone for each type |

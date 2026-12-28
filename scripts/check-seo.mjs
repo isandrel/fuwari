@@ -48,6 +48,25 @@ if (sitemap.includes("<sitemapindex")) {
 assert.ok(urls.length, "Sitemap must contain pages");
 assert.equal(new Set(urls).size, urls.length, "Sitemap must not repeat URLs");
 
+const day = (date) => date?.slice(0, 10);
+/** The day of the last change that the sitemap gives for each page. */
+const changed = new Map(
+	[...sitemap.matchAll(/<url>.*?<\/url>/gs)].map(([entry]) => [
+		locations(entry)[0],
+		day(entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]),
+	]),
+);
+const archive = await read("archive/index.html");
+const structuredData = (html) =>
+	[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+		.filter((match) => attributes(match[1]).type === "application/ld+json")
+		.map((match) => JSON.parse(match[2]));
+const site = structuredData(await read("index.html")).find(
+	(block) => block["@type"] === "WebSite",
+);
+assert.equal(site?.url, `${origin}/`, "The home page must name the site");
+assert.ok(site.name, "The home page must name the site");
+
 const index = await read("llms.txt");
 const titles = new Set();
 let articles = 0;
@@ -117,10 +136,9 @@ for (const address of urls) {
 			1,
 			`Article must have one main title heading: ${address}`,
 		);
-		const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-			.filter((match) => attributes(match[1]).type === "application/ld+json")
-			.map((match) => JSON.parse(match[2]));
-		const article = blocks.find((block) => block["@type"] === "BlogPosting");
+		const article = structuredData(html).find(
+			(block) => block["@type"] === "BlogPosting",
+		);
 		assert.ok(article, `Missing BlogPosting metadata: ${address}`);
 		assert.equal(article.url, address, `Incorrect article URL: ${address}`);
 		assert.equal(
@@ -134,6 +152,15 @@ for (const address of urls) {
 			`Incorrect author URL: ${address}`,
 		);
 		assert.ok(article.datePublished, `Missing publication date: ${address}`);
+		assert.equal(
+			changed.get(address),
+			day(article.dateModified ?? article.datePublished),
+			`The sitemap and the page give different dates: ${address}`,
+		);
+		assert.ok(
+			archive.includes(`href="${url.pathname}"`),
+			`The archive has no link without JavaScript: ${address}`,
+		);
 		// A post can go without Markdown, but then nothing may lead to it.
 		const markdown = links.find((tag) => tag.type === "text/markdown")?.href;
 		assert.equal(
@@ -155,6 +182,18 @@ for (const address of urls) {
 		}
 	}
 }
+
+const newest = [...changed]
+	.filter(([address]) => address.startsWith(`${origin}/posts/`))
+	.map(([, date]) => date)
+	.sort()
+	.at(-1);
+for (const list of ["/", "/archive/"])
+	assert.equal(
+		changed.get(`${origin}${list}`),
+		newest,
+		`The sitemap must give ${list} the date of the newest post`,
+	);
 
 const robots = await read("robots.txt");
 assert.ok(

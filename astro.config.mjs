@@ -32,6 +32,7 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
+import { sitemapOptions } from "./src/plugins/sitemap.ts";
 import { loadDesign } from "./src/plugins/visual-blocks/design.ts";
 import {
 	remarkBlockOptions,
@@ -104,7 +105,7 @@ export default defineConfig({
 			},
 		}),
 		svelte(),
-		sitemap(),
+		sitemap(sitemapOptions(design.search)),
 		{
 			// The development server starts again when a value or a sample changes.
 			name: "design-files",

@@ -68,6 +68,8 @@ const siteLang = lang.replace("_", "-");
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const pageDescription = description || siteConfig.description || pageTitle;
 
+const design = loadDesign();
+
 const bannerOffsetByPosition = {
 	top: `${BANNER_HEIGHT_EXTEND}vh`,
 	center: `${BANNER_HEIGHT_EXTEND / 2}vh`,
@@ -91,6 +93,7 @@ const bannerOffset =
 		<meta charset="UTF-8" />
 		<meta name="description" content={pageDescription}>
 		<meta name="author" content={profileConfig.name}>
+		<meta name="robots" content={`max-image-preview:${design.search["image-preview"]}`}>
 
 		<meta property="og:site_name" content={siteConfig.title}>
 		<meta property="og:url" content={canonicalUrl}>
@@ -167,7 +170,7 @@ const bannerOffset =
 		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
 
 		<!-- Values from the config folder, for src/styles/visual-blocks.css -->
-		<style is:inline set:html={designToCss(loadDesign())}></style>
+		<style is:inline set:html={designToCss(design)}></style>
 	</head>
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
