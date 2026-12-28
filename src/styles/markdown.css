@@ -62,8 +62,20 @@
         all: initial;
         @apply flex items-center justify-center bg-[var(--vb-code-bar)] hover:bg-[var(--vb-code-edge)] active:bg-[var(--vb-code-edge)] opacity-0 absolute active:scale-90 h-8 w-8 top-3 right-3 text-sm rounded-lg transition-all ease-in-out z-20 cursor-pointer;
     }
-    .frame:hover .copy-btn {
+    /* A touch screen has no hover that could bring the button, so it stays */
+    @media (hover: none) {
+        .copy-btn {
+            opacity: 0.8;
+        }
+    }
+    .frame:hover .copy-btn, .copy-btn:focus-visible {
         opacity: 1;
+    }
+    /* In a title bar the button is as tall as the bar allows */
+    .frame:is(.has-title, .is-terminal) .copy-btn {
+        top: 0.25rem;
+        height: 1.75rem;
+        width: 1.75rem;
     }
 
     .copy-btn-icon {

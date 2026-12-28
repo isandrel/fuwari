@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import type { Element, ElementContent, Properties } from "hast";
 import { h } from "hastscript";
-import type { Root } from "mdast";
+import type { Code, Root } from "mdast";
 import type { ContainerDirective, LeafDirective } from "mdast-util-directive";
 import { toString as textOf } from "mdast-util-to-string";
 import { SKIP, visit } from "unist-util-visit";
@@ -117,6 +117,11 @@ export function remarkBlockOptions({ design }: { design: Design }) {
 				const settings: Settings = resolve(node, node.name);
 				node.attributes = { [SETTINGS]: JSON.stringify(settings) };
 				node.name = tagOf(node.name);
+				// Before what the fence says itself, because the last one counts.
+				const numbers = `showLineNumbers=${design.code["inside-block"]["line-numbers"]}`;
+				visit(node, "code", (fence: Code) => {
+					fence.meta = [numbers, fence.meta].filter(Boolean).join(" ");
+				});
 			} else if (node.name in design.admonition.types) {
 				const { options, style } = resolve(node, "admonition");
 				const types = options.types as Record<string, string>;

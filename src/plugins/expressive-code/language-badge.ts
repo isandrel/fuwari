@@ -3,7 +3,8 @@
  */
 import { definePlugin } from "@expressive-code/core";
 
-export function pluginLanguageBadge() {
+/** Names the language of a code block, unless the block is narrower than `narrow`. */
+export function pluginLanguageBadge({ narrow }: { narrow: string }) {
 	return definePlugin({
 		name: "Language Badge",
 		// @ts-expect-error
@@ -26,6 +27,9 @@ export function pluginLanguageBadge() {
         transition: opacity 0.3s;
         opacity: 0;
       }
+      .frame {
+        container: code / inline-size;
+      }
       .frame:not(.has-title):not(.is-terminal) {
         @media (hover: none) {
           & [data-language]::before {
@@ -34,6 +38,10 @@ export function pluginLanguageBadge() {
           }
           & [data-language]:active::before {
             opacity: 0;
+          }
+          /* The copy button is always there, so the first line ends before it */
+          & .ec-line:first-child .code {
+            padding-inline-end: 3rem;
           }
         }
         @media (hover: hover) {
@@ -44,13 +52,13 @@ export function pluginLanguageBadge() {
             opacity: 0;
           }
         }
-        /* The badge must not cover code: a phone goes without it, and elsewhere the first line ends before it */
-        @media (max-width: 767px) {
+        /* The badge must not cover code: a narrow block goes without it, and elsewhere the first line ends before it */
+        @container code (width < ${narrow}) {
           & [data-language]::before {
             display: none;
           }
         }
-        @media (min-width: 768px) {
+        @container code (width >= ${narrow}) {
           & .ec-line:first-child .code {
             padding-inline-end: 10rem;
           }

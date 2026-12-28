@@ -3,6 +3,12 @@
 radius = "1rem"
 font-size = "0.875rem"
 line-height = "1.5rem"
+narrow = "30rem"  # a code block narrower than this has no room for the language badge
+
+# Code inside a visual block, such as a card. A fence can still ask for the other
+# with showLineNumbers or showLineNumbers=false.
+[inside-block]
+line-numbers = false
 
 # Prompts for the reader, from ```prompt
 [prompt]
