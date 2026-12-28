@@ -23,8 +23,8 @@ A paragraph after the data is the caption. Name the source here.
 | `claim` | The one sentence that a post argues for, at its top | One paragraph |
 | `takeaways` | The few points to leave with. Needs a title | `- One point` |
 | `stats` | Two to four separate findings | `- **40% lower** what it means` |
-| `bars` | Amounts to compare, with a range if known. A row without a value starts a group, so pairs stand together | `\| Label \| Value \|`, and optionally `\| Low \| High \|` |
-| `split` | The parts of one whole | `\| Part \| Share \|`, and optionally `\| Note \|` |
+| `bars` | Amounts to compare, with a range if known. A row without a value starts a group, so pairs stand together | `\| Label \| Value \|`, and optionally `\| Low \| High \|`. Also `Kind`, `Note` and `Detail`: see [Bars with a legend and details](#bars-with-a-legend-and-details) |
+| `split` | The parts of one whole. A part in bold comes forward, and its note points at it from above the bar | `\| Part \| Share \|`, and optionally `\| Note \|` |
 | `funnel` | How many are left after each step | `\| Step \| Count \|` |
 | `cards` | Two to four things side by side, or code before and after | `- **Name** what it is` |
 | `compare` | Two things, row by row. The first row becomes the large figures | `\| \| One \| Other \|` |
@@ -32,9 +32,36 @@ A paragraph after the data is the caption. Name the source here.
 | `steps` | A short procedure | `1. **Do this** why or how` |
 | `references` | The sources of the post, at its end. See [Sources and links between posts](#sources-and-links-between-posts) | `- [Title of the source](https://…)` |
 
+Bold in the title of a block colors the figure that the title is about: `:::bars[Two of six queues hold **71%** of the open items]`.
+
 Tables need a header row. Wrong data, such as mixed units or shares that miss 100%, stops the build and says why. The RSS feed and the [Markdown of the post](markdown-for-ai.md) get the same data as ordinary tables and lists.
 
 Every block with its full Markdown is in [`src/content/posts/visual-blocks.md`](../src/content/posts/visual-blocks.md). That post is a draft: run the development server and open `/posts/visual-blocks/` to see it.
+
+## Bars with a legend and details
+
+`bars` knows three more columns by their names. They can stand in any place, and each works without the others:
+
+```markdown
+:::bars[Two of six queues hold **71%** of the open items]
+| Queue | Open items | Kind | Note | Detail |
+| --- | --- | --- | --- | --- |
+| Reviews | 214 | People | 2.4 for each reviewer | Half of them have waited for more than a day. |
+| Test runs | 62 | Machines | 8 at a time | A run takes 12 minutes and waits for 31. |
+:::
+```
+
+| Column | What it does |
+| --- | --- |
+| `Kind` | Gives each bar the color of its kind, and the chart a legend. A press on a name shows its bars alone, and a second press all of them. Every bar needs one, and there are as many kinds as tones at most |
+| `Note` | A few words under the label, such as a difference that the reader would work out otherwise |
+| `Detail` | One or two sentences in a card at the bar. It opens under the pointer, with a tap and with the Tab key. It cannot hold a link |
+
+A detail is an extra. The chart must be complete without it, because most readers will not open one. Without JavaScript the legend names the colors and the cards still open. On paper, and with `{hover=false}`, the details stand under their bars.
+
+A post in another language, or a table that uses one of these names for something else, can rename the columns: `{note-column="Remarque"}`.
+
+The legend is made in `src/plugins/visual-blocks/bars.ts`, and `src/scripts/bar-filter.ts` turns its names into buttons.
 
 ## Change a value
 
@@ -136,8 +163,13 @@ An unknown key, a wrong type or an unknown color stops the build and names the f
 
 | Block | Key | Default | What it does |
 | --- | --- | --- | --- |
-| `bars` | `tones` | `["blue", "amber", "violet", "rose"]` | One for each group, or the first for all |
+| `bars` | `tones` | `["blue", "amber", "violet", "rose"]` | One for each kind or group, or the first for all |
 | `bars` | `range-separator` | `"–"` | Between low and high |
+| `bars` | `kind-column`, `note-column`, `detail-column` | `"Kind"`, `"Note"`, `"Detail"` | The names of the columns above. Upper and lower case are the same |
+| `bars` | `filter` | `true` | A press on a name in the legend shows its bars alone |
+| `bars` | `faded` | `0.3` | How much is left of the other bars then |
+| `bars` | `filter-hint` | `"Press a name to see it alone."` | Beside the legend. `""` leaves it out |
+| `bars` | `detail-hint` | `"Point at a bar or tap it for details."` | The same, when a bar has a detail |
 | `cards` | `tones` | `["blue", "amber", "violet", "rose"]` | Colors in order |
 | `cards` | `name` | `"1.0625rem"` | Overrides the size above |
 | `cards` | `padding` | `"1rem 1.125rem"` | Overrides the size above |
