@@ -67,6 +67,14 @@ const link = element
 	})
 	.strict();
 
+const search = z
+	.object({
+		dates: z.boolean(),
+		"list-pages": z.boolean(),
+		"image-preview": z.enum(["none", "standard", "large"]),
+	})
+	.strict();
+
 const kind = z
 	.object({
 		label: z.string(),
@@ -171,6 +179,7 @@ const schema = z
 		admonition,
 		github: element.strict(),
 		link,
+		search,
 		kinds: z.record(kind),
 		markdown,
 		share: sharePicture,
@@ -334,7 +343,7 @@ export function readFrontMatter(place: string, file: VFile): Layer {
 	const from = `${place}, design in the front matter`;
 	const values: unknown = file.data.astro?.frontmatter?.design ?? {};
 	if (!isTable(values)) throw new Error(`${from}: must hold sections`);
-	const shared = ["tones", "colors", "code", "kinds"].find(
+	const shared = ["tones", "colors", "code", "kinds", "search"].find(
 		(name) => name in values,
 	);
 	if (shared)

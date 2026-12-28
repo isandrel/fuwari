@@ -94,6 +94,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `elements/github.toml` | The card of a repository |
 | `elements/link.toml` | The card over a link, and the posts that link to a post |
 | `elements/code.toml` | Code blocks: corners, size of text, colors of the panel, the words and marked lines |
+| `search/search.toml` | What search engines read. See [Search engines](search-engines.md) |
 
 ### For the whole site
 

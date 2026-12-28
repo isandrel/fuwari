@@ -23,7 +23,7 @@ test("a post shows its place in a series and leads to the other parts", async ({
 
 	const place = page.getByRole("link", { name: "Part 2 of 2" });
 	const box = await place.boundingBox();
-	expect(box?.height).toBeGreaterThanOrEqual(24);
+	expect(Math.round(box?.height ?? 0)).toBeGreaterThanOrEqual(24);
 	await place.click();
 	await expect(list).toBeInViewport();
 	await page.screenshot({

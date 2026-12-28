@@ -17,6 +17,6 @@ const kinds = Object.fromEntries(
 ---
 
 <MainGridLayout title={i18n(I18nKey.archive)} description="Browse articles about Cloudflare, developer tools, automation, and software troubleshooting.">
-    <ArchivePanel sortedPosts={sortedPostsList} kinds={kinds} client:only="svelte"></ArchivePanel>
+    <ArchivePanel sortedPosts={sortedPostsList} kinds={kinds} client:load></ArchivePanel>
 </MainGridLayout>
 
