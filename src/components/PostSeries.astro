@@ -11,7 +11,7 @@ interface Props {
 const { series, class: className } = Astro.props;
 ---
 {series && (
-    <nav id="series" class:list={["custom-md vb-mentions", className]} aria-label={series.name}>
+    <nav id="series" class:list={["custom-md vb-mentions scroll-mt-4 text-black/75 dark:text-white/75", className]} aria-label={series.name}>
         <p>{design.series.label}: {series.name}</p>
         <ol>
             {series.posts.map(({ slug, data }, index) => (
