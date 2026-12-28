@@ -8,6 +8,8 @@ category: "Development"
 kind: reading
 draft: false
 lang: "en"
+series: coding-agents
+part: 5
 ---
 
 This post covers when to start a stuck coding agent over and what to tell the new

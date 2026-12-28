@@ -7,6 +7,8 @@ tags: [Coding Agents, AI Coding, Context Engineering, Development Workflow]
 category: "Development"
 draft: false
 lang: "en"
+series: faster-code
+part: 2
 ---
 
 :::takeaways[In short]

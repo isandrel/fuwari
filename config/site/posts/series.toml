@@ -1,0 +1,6 @@
+# The series of this blog. Guide: docs/post-series.md
+[names]
+coding-agents = "Working With Coding Agents"
+agent-code = "Shipping Code Written by Agents"
+faster-code = "Making Slow Code Faster With an Agent"
+grok-bot = "Grok Bot in Practice"
