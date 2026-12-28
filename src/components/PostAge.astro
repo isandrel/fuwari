@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDateToYYYYMMDD } from "@utils/date-utils";
+import { postOptions } from "@utils/design-utils";
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "@/config";
+
+interface Props {
+	post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { enabled, after, text, tone, icon } = postOptions(post, "outdated");
+const { updated, published, lang } = post.data;
+---
+<!-- The site is built once, so src/scripts/post-age.ts shows this when the day has come. -->
+{enabled && (
+    <post-age hidden role="note" class="post-age" data-tone={tone} data-after={after} data-text={text}
+              data-from={formatDateToYYYYMMDD(updated ?? published)} data-lang={lang || siteConfig.lang}>
+        <Icon name={`material-symbols:${icon}`} />
+        <span></span>
+    </post-age>
+)}

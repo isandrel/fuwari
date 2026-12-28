@@ -8,6 +8,9 @@ tags: [Cloudflare, Bun, Wrangler, GitHub Actions, Email Routing, D1]
 category: "Development"
 draft: false
 lang: "en"
+design:
+  outdated:
+    enabled: true
 ---
 
 ## Introduction

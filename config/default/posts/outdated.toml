@@ -1,0 +1,6 @@
+# A line over a post that nobody has checked for a while. Guide: docs/outdated-note.md
+enabled = false  # each setup guide turns it on in its front matter
+after = 180      # days since `updated`, or `published` without it
+text = "This guide was last updated {ago}. Some steps may have changed since."
+tone = "amber"
+icon = "history-rounded"  # https://icon-sets.iconify.design/material-symbols/

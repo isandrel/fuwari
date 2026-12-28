@@ -100,6 +100,16 @@ const series = z
 	})
 	.strict();
 
+const outdated = z
+	.object({
+		enabled: z.boolean(),
+		after: z.number().int().positive(),
+		text: z.string(),
+		tone: z.string(),
+		icon: z.string(),
+	})
+	.strict();
+
 const pixels = z.number().positive();
 const sharePicture = z
 	.object({
@@ -165,6 +175,7 @@ const schema = z
 		markdown,
 		share: sharePicture,
 		series,
+		outdated,
 		code: z
 			.object({
 				radius: z.string(),
@@ -267,6 +278,7 @@ export function readDesign(layers: Layer[]): Design {
 	for (const [type, name] of Object.entries(data.admonition.types))
 		checkTones([name], "admonition", "types", type);
 	checkTones([data.share.tone], "share", "tone");
+	checkTones([data.outdated.tone], "outdated", "tone");
 	checkTones([data.code.prompt.tone], "code", "prompt", "tone");
 	for (const [name, { tone }] of Object.entries(data.code.syntax))
 		if (tone) checkTones([tone], "code", "syntax", name, "tone");

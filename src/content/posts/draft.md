@@ -4,6 +4,9 @@ published: 2022-07-01
 tags: [Markdown, Blogging, Demo]
 category: Examples
 draft: true
+design:
+  outdated:
+    enabled: true
 ---
 
 # This Article is a Draft
