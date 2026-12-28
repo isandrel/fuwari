@@ -32,6 +32,8 @@ async function openView(box: HTMLElement, settings: Settings): Promise<void> {
 	const stage = document.createElement("div");
 	stage.className = "mermaid";
 	stage.append(drawing);
+	// The keys of the zoom work from the start.
+	stage.tabIndex = -1;
 	const close = makeButton("vb-view-close", settings.close);
 	const view = document.createElement("dialog");
 	view.className = "vb-view";
@@ -43,6 +45,7 @@ async function openView(box: HTMLElement, settings: Settings): Promise<void> {
 	// Beside the diagram, where the same styles apply.
 	box.after(view);
 	view.showModal();
+	stage.focus();
 
 	const width = Number(drawing.getAttribute("width"));
 	const height = Number(drawing.getAttribute("height"));
