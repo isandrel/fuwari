@@ -159,6 +159,7 @@ test("wrong data stops the build with a reason", async () => {
 			"outside its range",
 		],
 		[table("split", "A | 50%", "B | 20%"), "adds up to 70%"],
+		[table("split", "**A** | 50%", "**B** | 50%"), "one part forward"],
 		[table('split{tone="blue"}', "A | 50%", "B | 50%"), "up to 1 parts"],
 		[table("funnel", "A | 5", "B | 6"), "goes up"],
 		[table("trend", "A | 5", "B | 6"), "at least three points"],
@@ -277,6 +278,45 @@ test("code takes its colors from the config", () => {
 	);
 	expect(() => css({ light: { surface: [97, 0] } })).toThrow(
 		"config/site/x.toml: code.light.surface.0",
+	);
+});
+
+test("bars know the columns for kind, note and detail by their names", async () => {
+	const chart = (options: string, ...rows: string[]) =>
+		`:::bars${options}\n| Item | KIND | Hours | Detail | Note |\n| - | - | - | - | - |\n${rows.map((row) => `| ${row} |`).join("\n")}\n:::`;
+	const rows = ["A | Old | 4 | Why | aside", "B | New | 2 | | "];
+
+	const all = await write(chart("", ...rows));
+	expect([...all.matchAll(/<li data-kind="(\w+)"/g)].map(([, k]) => k)).toEqual(
+		["Old", "New"],
+	);
+	expect(all).toContain('<span class="vb-side"> aside</span>');
+	expect(all.match(/class="vb-detail"/g)).toHaveLength(1);
+	expect(all).toContain('data-filter=""');
+
+	const still = await write(chart("{filter=false hover=false}", ...rows));
+	expect(still).not.toContain("data-filter");
+	expect(still).not.toContain("vb-hint");
+	expect(still).not.toContain("tabindex");
+
+	// Another language, or a table that has a column called Kind for something else
+	const design = withSite({
+		bars: { "note-column": "Remarque", "detail-hint": "" },
+	});
+	await expect(write(chart("", ...rows), { design })).rejects.toThrow(
+		"needs 2 or 4 columns, not 3",
+	);
+	expect(
+		await write(chart("", ...rows).replace("Note", "remarque"), { design }),
+	).toContain("aside");
+
+	for (const [row, problem] of [
+		["B | | 2 | | ", 'has a bar without a kind: "B"'],
+		["B | New | 2 | [x](https://x.example) | ", "cannot hold a link"],
+	])
+		await expect(write(chart("", rows[0], row))).rejects.toThrow(problem);
+	await expect(write(chart('{tone="blue"}', ...rows))).rejects.toThrow(
+		"up to 1 kinds",
 	);
 });
 
