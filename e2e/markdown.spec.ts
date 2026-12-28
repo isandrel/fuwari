@@ -209,8 +209,10 @@ test("the button is small and stays in its row", async ({ page }, {
 	]);
 	if (!outer || !inner) throw new Error("The button is missing");
 	expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width + 1);
-	expect(inner.height).toBeGreaterThanOrEqual(24);
-	expect(inner.height).toBeLessThanOrEqual(32);
+	// The browser can give 23.99998 for a button of 24 pixels.
+	const height = Math.round(inner.height);
+	expect(height).toBeGreaterThanOrEqual(24);
+	expect(height).toBeLessThanOrEqual(32);
 	for (const isDark of [false, true]) {
 		await page.evaluate(
 			(isDark) => document.documentElement.classList.toggle("dark", isDark),
