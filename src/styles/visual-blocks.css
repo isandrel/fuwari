@@ -471,7 +471,7 @@
        meets the point at --vb-at of the bar. */
     .vb-pointer {
         display: flex;
-        margin-bottom: 0.625rem;
+        margin-bottom: 0.5rem;
         font-size: var(--vb-caption);
         line-height: 1.5;
 
@@ -500,7 +500,7 @@
                 left: clamp(0.75rem, calc(var(--vb-at) * 1%), 100% - 0.75rem);
                 border: solid transparent;
                 border-width: 0.375rem 0.375rem 0;
-                border-top-color: var(--vb-color-tint);
+                border-top-color: var(--vb-color-mark);
                 translate: -50% 0;
             }
         }

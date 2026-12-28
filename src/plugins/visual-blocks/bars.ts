@@ -44,27 +44,31 @@ function drawLegend(
 	kinds: string[],
 	hints: { filter?: string; detail?: string },
 ): Element | null {
-	const hint = (text: string | undefined, className = "") =>
-		text ? h("span", { class: `vb-hint ${className}`.trim() }, text) : null;
-	const parts = [
-		...kinds.map((kind, index) =>
-			paint(
-				h("span", { class: "vb-key" }, [
-					h("span", { class: "vb-swatch", "aria-hidden": "true" }),
-					kind,
-				]),
-				index,
-			),
+	const words = [
+		hints.filter ? h("span", { class: "vb-filter-hint" }, hints.filter) : null,
+		hints.filter && hints.detail ? " " : null,
+		hints.detail || null,
+	];
+	const names = kinds.map((kind, index) =>
+		paint(
+			h("span", { class: "vb-key" }, [
+				h("span", { class: "vb-swatch", "aria-hidden": "true" }),
+				kind,
+			]),
+			index,
 		),
-		hint(hints.filter, "vb-filter-hint"),
-		hint(hints.detail),
-	].filter((part) => part !== null);
-	if (parts.length === 0) return null;
+	);
+	if (names.length === 0 && !hints.detail) return null;
 	const canFilter = kinds.length > 1 && hints.filter !== undefined;
 	return h(
 		"div",
 		{ class: "vb-legend", "data-filter": canFilter ? "" : undefined },
-		parts,
+		[
+			...names,
+			words.some((part) => part)
+				? h("span", { class: "vb-hint" }, words)
+				: null,
+		],
 	);
 }
 

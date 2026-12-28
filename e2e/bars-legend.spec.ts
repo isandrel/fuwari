@@ -17,6 +17,7 @@ const takePicture = (block: Locator, device: string, name: string) =>
 		path: `test-results/pictures/${device}/${name}.jpg`,
 		quality: 70,
 		scale: "css",
+		style: "astro-dev-toolbar { display: none }",
 		type: "jpeg",
 	});
 
