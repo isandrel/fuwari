@@ -56,6 +56,13 @@ jobs:
       - name: Run end-to-end tests
         run: bun run test:e2e
 
+      - name: Print the pictures (temporary)
+        if: ${{ !cancelled() }}
+        run: |
+          for file in test-results/pictures/states/{iphone,ipad,desktop}-light-*.jpg test-results/pictures/states/{iphone,desktop}-dark-*.jpg test-results/pictures/{iphone,desktop}/gemini-report-design-light*.jpg; do
+            if [ -f "$file" ]; then echo "PIC $file $(base64 -w0 "$file")"; fi
+          done
+
       - name: Keep the page pictures
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
