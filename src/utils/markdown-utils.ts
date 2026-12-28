@@ -5,6 +5,7 @@ import { blocks } from "@/plugins/visual-blocks/blocks";
 import { sectionOf } from "@/plugins/visual-blocks/design";
 import { formatDateToYYYYMMDD } from "./date-utils";
 import { design, postOptions } from "./design-utils";
+import { placeIn, seriesOf } from "./series-utils";
 import { getPostUrlBySlug } from "./url-utils";
 
 type Post = CollectionEntry<"posts">;
@@ -36,8 +37,9 @@ export const bodyToMarkdown = (post: Post) =>
 	});
 
 /** A post with what a reader needs to name it as a source. */
-export function postToMarkdown(post: Post): string {
+export async function postToMarkdown(post: Post): Promise<string> {
 	const { title, description, published, updated, tags } = post.data;
+	const series = await seriesOf(post);
 	const facts = {
 		title,
 		description,
@@ -46,6 +48,7 @@ export function postToMarkdown(post: Post): string {
 		published: formatDateToYYYYMMDD(published),
 		updated: updated && formatDateToYYYYMMDD(updated),
 		tags,
+		series: series && `${series.name}, ${placeIn(series).toLowerCase()}`,
 		license: licenseConfig.enable ? licenseConfig.name : undefined,
 	};
 	// JSON is also YAML, so no title can break the front matter.

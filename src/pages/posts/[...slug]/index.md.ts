@@ -9,9 +9,9 @@ export async function getStaticPaths() {
 		.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
-export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = ({
-	props,
-}) =>
-	new Response(postToMarkdown(props.post), {
+export const GET: APIRoute<
+	InferGetStaticPropsType<typeof getStaticPaths>
+> = async ({ props }) =>
+	new Response(await postToMarkdown(props.post), {
 		headers: { "Content-Type": "text/markdown; charset=utf-8" },
 	});

@@ -89,6 +89,17 @@ const markdown = z
 	})
 	.strict();
 
+const series = z
+	.object({
+		enabled: z.boolean(),
+		badge: z.boolean(),
+		"badge-text": z.string(),
+		label: z.string(),
+		icon: z.string(),
+		names: z.record(z.string()),
+	})
+	.strict();
+
 const pixels = z.number().positive();
 const sharePicture = z
 	.object({
@@ -153,6 +164,7 @@ const schema = z
 		kinds: z.record(kind),
 		markdown,
 		share: sharePicture,
+		series,
 		code: z
 			.object({
 				radius: z.string(),

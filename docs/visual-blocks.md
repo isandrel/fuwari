@@ -85,6 +85,7 @@ The name of a file is the name of its section, and a new file is found by itself
 | `blocks/<name>.toml` | One file for each block: the tones it takes, its limits, and its own sizes |
 | `posts/kinds.toml` | The kinds of post: name, icon and color, and the blocks it needs or goes without |
 | `posts/markdown.toml` | Posts as Markdown. See [Markdown for AI tools](markdown-for-ai.md) |
+| `posts/series.toml` | Posts that belong together. See [Post series](post-series.md) |
 | `posts/share.toml` | The picture beside a link to a post. See [Share pictures](share-pictures.md) |
 | `elements/diagram.toml` | Diagrams: size of text, room between boxes, a tone for each shape, the full screen |
 | `elements/table.toml` | Every table of a post |
