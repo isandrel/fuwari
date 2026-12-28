@@ -164,7 +164,10 @@ test("hidden line numbers leave no strip beside the code", async ({ page }) => {
 	// What cards did before: the numbers hidden by a style, and their line still there.
 	await page.goto(post);
 	expect(await findStrips(page)).toEqual([]);
-	await page.addStyleTag({ content: ".gutter { display: none }" });
+	await page.addStyleTag({
+		content: ".expressive-code .ec-line .gutter { display: none }",
+	});
+	await expect(page.locator(".gutter:visible")).toHaveCount(0);
 	expect(await findStrips(page)).toContainEqual(
 		expect.stringMatching(/^strip on code: /),
 	);
