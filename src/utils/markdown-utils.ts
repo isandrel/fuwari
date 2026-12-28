@@ -2,17 +2,13 @@ import type { CollectionEntry } from "astro:content";
 import { licenseConfig, profileConfig } from "@/config";
 import { toPlainMarkdown } from "@/plugins/plain-markdown";
 import { blocks } from "@/plugins/visual-blocks/blocks";
-import {
-	loadDesign,
-	readDesign,
-	sectionOf,
-} from "@/plugins/visual-blocks/design";
+import { sectionOf } from "@/plugins/visual-blocks/design";
 import { formatDateToYYYYMMDD } from "./date-utils";
+import { design, postOptions } from "./design-utils";
 import { getPostUrlBySlug } from "./url-utils";
 
 type Post = CollectionEntry<"posts">;
 
-const design = loadDesign();
 const names = Object.fromEntries(
 	Object.keys(blocks).map((name) => [
 		name,
@@ -21,14 +17,7 @@ const names = Object.fromEntries(
 );
 
 /** config/default/posts/markdown.toml, after config/site and the front matter of the post. */
-export const markdownOptions = ({ id, data }: Post) =>
-	readDesign([
-		...design.layers,
-		{
-			from: `${id}, design in the front matter`,
-			values: { markdown: data.design?.markdown ?? {} },
-		},
-	]).markdown;
+export const markdownOptions = (post: Post) => postOptions(post, "markdown");
 
 /** Where the Markdown of a post is, below the address of its page. */
 export const getMarkdownUrl = (slug: string) =>

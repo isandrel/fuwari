@@ -1,0 +1,25 @@
+# The picture that apps show beside a link to a post. Drawn from its title when the
+# site is built. A post with an `image` shows that instead.
+enabled = true
+width = 1200    # pixels; most apps expect 1200 x 630
+height = 630
+tone = "blue"
+border = 44     # pixels around the card
+padding = 64    # pixels between the card and its text
+radius = 28     # corners of the card, in pixels
+title = [92, 80, 68, 58]  # pixels: the first size at which the title fits
+site = 36       # pixels: the name of the site
+label = 30      # pixels: the kind of the post
+# The text needs its font as files: bold for the title and the site, regular for the
+# label. Letters that these do not have come from the machine that builds the site.
+family = "Roboto"
+bold = "node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff"
+regular = "node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff"
+
+# [lightness, chroma] in the tone, and one color without a tone
+[colors]
+back = [0.93, 0.03]
+card = [1, 0]
+title = [0.25, 0.02]
+site = [0.5, 0.13]
+label = [0.55, 0.02]

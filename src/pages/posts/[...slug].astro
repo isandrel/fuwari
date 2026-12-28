@@ -8,6 +8,7 @@ import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@utils/content-utils";
 import { getMarkdownUrl, markdownOptions } from "@utils/markdown-utils";
+import { postPicture } from "@utils/share-utils";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
 import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
@@ -55,6 +56,9 @@ if (entry.data.image && !entry.data.image.startsWith("data:")) {
 		}
 	}
 }
+const picture = coverUrl
+	? { src: coverUrl, alt: entry.data.title }
+	: postPicture(entry);
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -73,13 +77,13 @@ const jsonLd = {
 	dateModified: entry.data.updated
 		? formatDateToYYYYMMDD(entry.data.updated)
 		: undefined,
-	image: coverUrl ? [coverUrl] : undefined,
+	image: picture ? [new URL(picture.src, Astro.site).href] : undefined,
 	inLanguage: entry.data.lang
 		? entry.data.lang.replace("_", "-")
 		: siteConfig.lang.replace("_", "-"),
 };
 ---
-<MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
+<MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} picture={picture} headings={headings}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}></script>
     {markdownOptions(entry).enabled && <link slot="head" rel="alternate" type="text/markdown" href={new URL(getMarkdownUrl(entry.slug), Astro.site)} />}
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">

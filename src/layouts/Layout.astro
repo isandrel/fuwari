@@ -18,6 +18,7 @@ import {
 } from "../constants/constants";
 import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
+import { type SharePicture, sitePicture } from "../utils/share-utils";
 import { pathsEqual, url } from "../utils/url-utils";
 import "katex/dist/katex.css";
 
@@ -27,9 +28,17 @@ interface Props {
 	description?: string;
 	lang?: string;
 	setOGTypeArticle?: boolean;
+	picture?: SharePicture;
 }
 
-let { title, banner, description, lang, setOGTypeArticle } = Astro.props;
+let {
+	title,
+	banner,
+	description,
+	lang,
+	setOGTypeArticle,
+	picture = sitePicture(),
+} = Astro.props;
 
 // apply a class to the body element to decide the height of the banner, only used for initial page load
 // Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
@@ -106,6 +115,12 @@ const bannerOffset =
 		<meta property="twitter:url" content={canonicalUrl}>
 		<meta name="twitter:title" content={pageTitle}>
 		<meta name="twitter:description" content={pageDescription}>
+		{picture && (<>
+			<meta property="og:image" content={new URL(picture.src, Astro.site).href}>
+			<meta property="og:image:alt" content={picture.alt}>
+			{picture.width && <meta property="og:image:width" content={String(picture.width)}>}
+			{picture.height && <meta property="og:image:height" content={String(picture.height)}>}
+		</>)}
 
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
