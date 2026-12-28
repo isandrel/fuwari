@@ -7,6 +7,8 @@ tags: [Performance, Debugging, Coding Agents, AI Coding]
 category: "Development"
 draft: false
 lang: "en"
+series: faster-code
+part: 1
 ---
 
 When a trace shows one slow step, the usual next move is to make that step

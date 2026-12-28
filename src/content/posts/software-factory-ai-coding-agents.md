@@ -7,6 +7,8 @@ tags: [Software Factory, Coding Agents, AI Coding, Development Workflow]
 category: "Development"
 draft: false
 lang: "en"
+series: agent-code
+part: 1
 ---
 
 ## Introduction

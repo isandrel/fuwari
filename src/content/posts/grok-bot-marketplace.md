@@ -7,6 +7,8 @@ tags: [AI Agents, Automation, Development Workflow]
 category: "Development"
 draft: false
 lang: "en"
+series: grok-bot
+part: 2
 ---
 
 Grok Bot's [Marketplace](https://grok.com/marketplace) lists
